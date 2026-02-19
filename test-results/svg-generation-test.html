@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>SVG Generation Test Results</title>
+  <style>
+    body { font-family: system-ui; background: #1a1a2e; color: #eee; padding: 20px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; }
+    .card { background: #16213e; border-radius: 12px; padding: 20px; }
+    .card h3 { margin: 0 0 10px 0; color: #4ade80; }
+    .svg-container { background: #0f0f1a; border-radius: 8px; padding: 20px; display: flex; justify-content: center; }
+    .svg-container svg { max-width: 200px; max-height: 200px; }
+    .stats { font-size: 12px; color: #888; margin-top: 10px; }
+    h1 { text-align: center; color: #60a5fa; }
+    .summary { text-align: center; margin: 20px 0; padding: 20px; background: #16213e; border-radius: 12px; }
+  </style>
+</head>
+<body>
+  <h1>🧬 SVG Generation Test Results</h1>
+  <div class="summary">
+    <p>Testing if Claude can generate recognizable SVG paths for scientific structures</p>
+    <p>Generated: 2026-01-10T02:25:48.937Z</p>
+  </div>
+  <div class="grid">
+    
+      <div class="card">
+        <h3>hippocampus (brain region, seahorse-shaped)</h3>
+        <div class="svg-container">
+          <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+  <path d="M60 50 Q70 40 85 45 Q100 50 110 65 Q115 80 120 100 Q125 120 130 140 Q135 160 140 175 Q145 185 155 180 Q165 175 170 165 Q175 155 172 145 Q168 135 160 130 Q150 125 145 115 Q140 105 138 95 Q136 85 140 75 Q144 65 152 60 Q160 55 170 58 Q180 61 185 70 Q188 80 185 90 Q182 100 175 108 Q168 116 160 122 Q152 128 145 135 Q138 142 135 152 Q132 162 136 172 Q140 182 148 188 Q156 194 166 192 Q176 190 184 184 Q192 178 195 168 Q198 158 194 148 Q190 138 182 130" fill="#e8b4c8" stroke="#d4a4b8" stroke-width="2"/>
+  <ellipse cx="85" cy="50" rx="15" ry="8" fill="#f0c4d8"/>
+  <ellipse cx="160" cy="65" rx="12" ry="6" fill="#f0c4d8"/>
+  <ellipse cx="145" cy="120" rx="8" ry="4" fill="#f0c4d8"/>
+</svg>
+        </div>
+        <div class="stats">
+          Time: 7309ms | Tokens: 407
+        </div>
+      </div>
+    
+      <div class="card">
+        <h3>mitochondrion (with cristae/inner folds)</h3>
+        <div class="svg-container">
+          <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+  <!-- Outer membrane -->
+  <ellipse cx="100" cy="100" rx="80" ry="45" fill="#8B4513" stroke="#654321" stroke-width="2"/>
+  
+  <!-- Inner membrane space -->
+  <ellipse cx="100" cy="100" rx="72" ry="37" fill="#FFE4B5"/>
+  
+  <!-- Cristae (inner folds) -->
+  <path d="M 40 100 Q 65 85 90 100 Q 115 115 140 100" fill="none" stroke="#8B4513" stroke-width="3"/>
+  <path d="M 50 110 Q 75 95 100 110 Q 125 125 150 110" fill="none" stroke="#8B4513" stroke-width="3"/>
+  <path d="M 45 90 Q 70 75 95 90 Q 120 105 145 90" fill="none" stroke="#8B4513" stroke-width="3"/>
+  <path d="M 55 120 Q 80 105 105 120 Q 130 135 155 120" fill="none" stroke="#8B4513" stroke-width="3"/>
+  
+  <!-- Matrix (inner space between cristae) -->
+  <ellipse cx="70" cy="95" rx="15" ry="8" fill="#F0E68C" opacity="0.7"/>
+  <ellipse cx="130" cy="105" rx="12" ry="6" fill="#F0E68C" opacity="0.7"/>
+  <ellipse cx="100" cy="85" rx="10" ry="5" fill="#F0E68C" opacity="0.7"/>
+  <ellipse cx="85" cy="115" rx="14" ry="7" fill="#F0E68C" opacity="0.7"/>
+</svg>
+        </div>
+        <div class="stats">
+          Time: 6856ms | Tokens: 490
+        </div>
+      </div>
+    
+      <div class="card">
+        <h3>neuron cell (with dendrites, cell body, and axon)</h3>
+        <div class="svg-container">
+          <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+  <!-- Dendrites (left side) -->
+  <path d="M20 80 Q35 70 50 75 Q60 80 65 85" stroke="#8B4513" stroke-width="2" fill="none"/>
+  <path d="M25 95 Q40 85 55 90 Q65 95 70 100" stroke="#8B4513" stroke-width="2" fill="none"/>
+  <path d="M30 110 Q45 100 60 105 Q70 110 75 115" stroke="#8B4513" stroke-width="2" fill="none"/>
+  <path d="M25 125 Q40 115 55 120 Q65 125 70 130" stroke="#8B4513" stroke-width="2" fill="none"/>
+  
+  <!-- Dendrite branches -->
+  <path d="M40 75 Q35 65 30 60" stroke="#8B4513" stroke-width="1.5" fill="none"/>
+  <path d="M45 90 Q40 82 35 78" stroke="#8B4513" stroke-width="1.5" fill="none"/>
+  <path d="M50 105 Q45 95 40 90" stroke="#8B4513" stroke-width="1.5" fill="none"/>
+  <path d="M45 120 Q40 112 35 108" stroke="#8B4513" stroke-width="1.5" fill="none"/>
+  
+  <!-- Cell body (soma) -->
+  <ellipse cx="100" cy="100" rx="25" ry="20" fill="#FFB6C1" stroke="#D2691E" stroke-width="2"/>
+  
+  <!-- Nucleus -->
+  <circle cx="100" cy="100" r="8" fill="#4169E1" stroke="#191970" stroke-width="1"/>
+  
+  <!-- Axon hillock -->
+  <ellipse cx="125" cy="100" rx="8" ry="6" fill="#DDA0DD" stroke="#8B008B" stroke-width="1"/>
+  
+  <!-- Axon -->
+  <path d="M133 100 L180 100" stroke="#32CD32" stroke-width="4" fill="none"/>
+  
+  <!-- Axon terminals -->
+  <path d="M180 100 Q185 95 190 90" stroke="#32CD32" stroke-width="3" fill="none"/>
+  <path d="M180 100 Q185 100 190 100" stroke="#32CD32" stroke-width="3" fill="none"/>
+  <path d="M180 100 Q185 105 190 110" stroke="#32CD32" stroke-width="3" fill="none"/>
+  
+  <!-- Terminal boutons -->
+  <circle cx="190" cy="90" r="3" fill="#228B22"/>
+  <circle cx="190" cy="100" r="3" fill="#228B22"/>
+  <circle cx="190" cy="110" r="3" fill="#228B22"/>
+</svg>
+        </div>
+        <div class="stats">
+          Time: 9736ms | Tokens: 780
+        </div>
+      </div>
+    
+      <div class="card">
+        <h3>DNA double helix segment</h3>
+        <div class="svg-container">
+          <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+  <!-- Left strand -->
+  <path d="M60 20 Q40 60 60 100 Q80 140 60 180" stroke="#4A90E2" stroke-width="8" fill="none"/>
+  
+  <!-- Right strand -->
+  <path d="M140 20 Q160 60 140 100 Q120 140 140 180" stroke="#4A90E2" stroke-width="8" fill="none"/>
+  
+  <!-- Base pairs as connecting bars -->
+  <rect x="58" y="35" width="84" height="4" fill="#E74C3C" rx="2"/>
+  <rect x="62" y="55" width="76" height="4" fill="#F39C12" rx="2"/>
+  <rect x="66" y="75" width="68" height="4" fill="#E74C3C" rx="2"/>
+  <rect x="68" y="95" width="64" height="4" fill="#F39C12" rx="2"/>
+  <rect x="66" y="115" width="68" height="4" fill="#E74C3C" rx="2"/>
+  <rect x="62" y="135" width="76" height="4" fill="#F39C12" rx="2"/>
+  <rect x="58" y="155" width="84" height="4" fill="#E74C3C" rx="2"/>
+  
+  <!-- Phosphate groups as circles -->
+  <circle cx="60" cy="30" r="6" fill="#27AE60"/>
+  <circle cx="140" cy="30" r="6" fill="#27AE60"/>
+  <circle cx="50" cy="70" r="6" fill="#27AE60"/>
+  <circle cx="150" cy="70" r="6" fill="#27AE60"/>
+  <circle cx="70" cy="110" r="6" fill="#27AE60"/>
+  <circle cx="130" cy="110" r="6" fill="#27AE60"/>
+  <circle cx="60" cy="150" r="6" fill="#27AE60"/>
+  <circle cx="140" cy="150" r="6" fill="#27AE60"/>
+</svg>
+        </div>
+        <div class="stats">
+          Time: 7368ms | Tokens: 572
+        </div>
+      </div>
+    
+      <div class="card">
+        <h3>cell membrane with embedded proteins</h3>
+        <div class="svg-container">
+          <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+  <!-- Lipid bilayer background -->
+  <rect x="0" y="80" width="200" height="40" fill="#F4D03F"/>
+  
+  <!-- Lipid head groups (top layer) -->
+  <circle cx="10" cy="80" r="3" fill="#E8743B"/>
+  <circle cx="25" cy="80" r="3" fill="#E8743B"/>
+  <circle cx="40" cy="80" r="3" fill="#E8743B"/>
+  <circle cx="55" cy="80" r="3" fill="#E8743B"/>
+  <circle cx="70" cy="80" r="3" fill="#E8743B"/>
+  <circle cx="85" cy="80" r="3" fill="#E8743B"/>
+  <circle cx="100" cy="80" r="3" fill="#E8743B"/>
+  <circle cx="115" cy="80" r="3" fill="#E8743B"/>
+  <circle cx="130" cy="80" r="3" fill="#E8743B"/>
+  <circle cx="145" cy="80" r="3" fill="#E8743B"/>
+  <circle cx="160" cy="80" r="3" fill="#E8743B"/>
+  <circle cx="175" cy="80" r="3" fill="#E8743B"/>
+  <circle cx="190" cy="80" r="3" fill="#E8743B"/>
+  
+  <!-- Lipid head groups (bottom layer) -->
+  <circle cx="10" cy="120" r="3" fill="#E8743B"/>
+  <circle cx="25" cy="120" r="3" fill="#E8743B"/>
+  <circle cx="40" cy="120" r="3" fill="#E8743B"/>
+  <circle cx="55" cy="120" r="3" fill="#E8743B"/>
+  <circle cx="70" cy="120" r="3" fill="#E8743B"/>
+  <circle cx="85" cy="120" r="3" fill="#E8743B"/>
+  <circle cx="100" cy="120" r="3" fill="#E8743B"/>
+  <circle cx="115" cy="120" r="3" fill="#E8743B"/>
+  <circle cx="130" cy="120" r="3" fill="#E8743B"/>
+  <circle cx="145" cy="120" r="3" fill="#E8743B"/>
+  <circle cx="160" cy="120" r="3" fill="#E8743B"/>
+  <circle cx="175" cy="120" r="3" fill="#E8743B"/>
+  <circle cx="190" cy="120" r="3" fill="#E8743B"/>
+  
+  <!-- Transmembrane protein 1 -->
+  <ellipse cx="40" cy="100" rx="8" ry="25" fill="#8E44AD"/>
+  
+  <!-- Transmembrane protein 2 -->
+  <ellipse cx="100" cy="100" rx="10" ry="28" fill="#2E86C1"/>
+  
+  <!-- Transmembrane protein 3 -->
+  <ellipse cx="160" cy="100" rx="7" ry="22" fill="#28B463"/>
+  
+  <!-- Peripheral protein (top) -->
+  <ellipse cx="75" cy="65" rx="12" ry="8" fill="#D35400"/>
+  
+  <!-- Peripheral protein (bottom) -->
+  <ellipse cx="125" cy="135" rx="10" ry="6" fill="#B7950B"/>
+  
+  <!-- Channel protein with pore -->
+  <ellipse cx="140" cy="100" rx="6" ry="20" fill="#5D6D7E"/>
+  <ellipse cx="140" cy="100" rx="2" ry="15" fill="#EAEDED"/>
+</svg>
+        </div>
+        <div class="stats">
+          Time: 11107ms | Tokens: 983
+        </div>
+      </div>
+    
+  </div>
+</body>
+</html>

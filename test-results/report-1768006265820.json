@@ -1,0 +1,59 @@
+{
+  "timestamp": "2026-01-10T00:51:05.820Z",
+  "total": 1,
+  "passed": 0,
+  "warned": 0,
+  "failed": 1,
+  "avgDuration": 366,
+  "results": [
+    {
+      "paperId": "sample-abstract",
+      "status": "fail",
+      "duration": 366,
+      "stages": {
+        "extract": {
+          "status": "fail",
+          "duration": 365,
+          "error": "Unexpected token 'd', \"data: {\"st\"... is not valid JSON"
+        },
+        "generate": {
+          "status": "pending",
+          "duration": 0,
+          "error": null,
+          "panelCount": 0
+        },
+        "validate": {
+          "status": "pending",
+          "duration": 0,
+          "validPanels": 0,
+          "totalPanels": 0,
+          "errors": [],
+          "warnings": []
+        }
+      },
+      "panelCount": 0,
+      "errors": [
+        {
+          "stage": "extract",
+          "error": "Unexpected token 'd', \"data: {\"st\"... is not valid JSON"
+        }
+      ]
+    }
+  ],
+  "stageStats": {
+    "extract": {
+      "passed": 0,
+      "avgDuration": 365
+    },
+    "generate": {
+      "passed": 0,
+      "avgPanels": "0.0",
+      "avgDuration": 0
+    },
+    "validate": {
+      "totalValid": 0,
+      "totalPanels": 0,
+      "totalWarnings": 0
+    }
+  }
+}

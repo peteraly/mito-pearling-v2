@@ -1,0 +1,315 @@
+/* Scientific Visualization Component Styles */
+
+/* ========================================
+   VARIABLE SLIDER
+   ======================================== */
+.variable-slider {
+  @apply p-3 bg-gray-800/50 rounded-lg;
+}
+
+.variable-slider .slider-header {
+  @apply flex items-center justify-between mb-2;
+}
+
+.variable-slider .slider-input {
+  @apply w-full h-2 rounded-lg appearance-none cursor-pointer;
+  background: linear-gradient(to right, #3b82f6 0%, #3b82f6 50%, #374151 50%, #374151 100%);
+}
+
+.variable-slider .slider-input::-webkit-slider-thumb {
+  @apply appearance-none w-4 h-4 rounded-full bg-white shadow-lg cursor-pointer;
+  -webkit-appearance: none;
+}
+
+.variable-slider .slider-input::-moz-range-thumb {
+  @apply w-4 h-4 rounded-full bg-white shadow-lg cursor-pointer border-0;
+}
+
+.variable-slider.dragging .slider-input::-webkit-slider-thumb {
+  @apply scale-125;
+}
+
+/* ========================================
+   DATA TOOLTIPS
+   ======================================== */
+.data-tooltip {
+  @apply bg-gray-800 border border-gray-600 rounded-lg p-3 shadow-xl;
+  pointer-events: none;
+}
+
+.data-tooltip .label {
+  @apply text-white font-medium text-sm;
+}
+
+.data-tooltip .value {
+  @apply text-blue-400 font-mono text-lg mt-1;
+}
+
+.data-tooltip .source {
+  @apply text-gray-400 text-xs mt-2 flex items-center gap-1;
+}
+
+/* ========================================
+   PROCESS FLOW
+   ======================================== */
+.process-flow .step {
+  @apply relative flex items-center justify-center;
+  @apply bg-gray-700/50 border border-gray-600 rounded-xl;
+  @apply cursor-pointer transition-all duration-300;
+}
+
+.process-flow .step:hover {
+  @apply border-blue-400 shadow-lg;
+  box-shadow: 0 0 15px rgba(59, 130, 246, 0.2);
+}
+
+.process-flow .step.active {
+  @apply bg-blue-500/20 border-blue-500;
+}
+
+.process-flow .arrow {
+  @apply text-gray-500;
+}
+
+.process-flow .arrow.animated {
+  animation: arrow-pulse 1.5s ease-in-out infinite;
+}
+
+@keyframes arrow-pulse {
+  0%, 100% { opacity: 0.5; transform: translateX(0); }
+  50% { opacity: 1; transform: translateX(3px); }
+}
+
+/* ========================================
+   COMPARISON TOGGLE
+   ======================================== */
+.comparison-toggle .toggle-controls button {
+  @apply flex-1 px-4 py-2 rounded-lg font-medium transition-all duration-200;
+  @apply flex items-center justify-center gap-2;
+}
+
+.comparison-toggle .toggle-controls button.active {
+  @apply text-white shadow-lg;
+}
+
+.comparison-toggle .comparison-content {
+  @apply bg-gray-800 rounded-lg p-4 min-h-[200px];
+}
+
+.comparison-slider .slider-container {
+  @apply relative overflow-hidden rounded-lg;
+}
+
+.comparison-slider .draggable-divider {
+  @apply absolute top-0 bottom-0 w-1 bg-white cursor-ew-resize z-10;
+}
+
+/* ========================================
+   EQUATION SANDBOX
+   ======================================== */
+.equation-sandbox {
+  @apply bg-gray-800 rounded-xl p-6 border border-gray-700;
+}
+
+.equation-sandbox .equation-display {
+  @apply text-xl font-mono text-center py-4 px-6;
+  @apply bg-gray-900 rounded-lg border border-gray-600;
+}
+
+.equation-sandbox .variable-controls {
+  @apply space-y-4 my-6;
+}
+
+.equation-sandbox .result-display {
+  @apply p-4 rounded-lg text-center transition-all duration-300;
+  border-width: 2px;
+  border-style: solid;
+}
+
+.equation-sandbox .thresholds-legend {
+  @apply flex flex-wrap gap-3 mt-4 justify-center;
+}
+
+/* ========================================
+   SOURCE TRACE
+   ======================================== */
+.source-traceable {
+  @apply relative inline-block;
+}
+
+.source-traceable-inline {
+  @apply relative cursor-help border-b border-dashed border-gray-500;
+}
+
+.source-tooltip {
+  @apply bg-gray-800 border border-gray-600 rounded-lg px-3 py-2 shadow-xl;
+  @apply whitespace-nowrap z-50;
+}
+
+.source-tooltip .icon {
+  @apply text-gray-400;
+}
+
+.source-tooltip .text {
+  @apply text-gray-300;
+}
+
+/* ========================================
+   STRUCTURE DIAGRAM
+   ======================================== */
+.structure-diagram {
+  @apply relative;
+}
+
+.structure-element {
+  @apply cursor-pointer transition-all duration-200;
+}
+
+.structure-element:hover circle,
+.structure-element:hover rect,
+.structure-element:hover ellipse {
+  filter: brightness(1.2);
+}
+
+.structure-connection {
+  @apply transition-all duration-300;
+}
+
+/* ========================================
+   MECHANISM ANIMATION
+   ======================================== */
+.mechanism-animation .animation-viewport {
+  @apply bg-gray-900 rounded-lg overflow-hidden relative;
+}
+
+.mechanism-animation .animation-controls {
+  @apply mt-4 flex items-center gap-4;
+}
+
+.mechanism-animation .animated-element {
+  transition: transform 0.5s ease-in-out, opacity 0.5s;
+}
+
+/* ========================================
+   GENERIC VISUALIZATION
+   ======================================== */
+.generic-visualization .viz-tabs button {
+  @apply px-3 py-1 rounded text-sm transition-colors;
+}
+
+.generic-visualization .viz-tabs button.active {
+  @apply bg-blue-500 text-white;
+}
+
+.generic-visualization .key-concepts {
+  @apply flex flex-wrap gap-2 mb-4;
+}
+
+.generic-visualization .element-card {
+  @apply bg-gray-800 rounded-lg p-3 border border-gray-700;
+  @apply hover:border-gray-600 transition-colors;
+}
+
+/* ========================================
+   DATA VISUALIZATION
+   ======================================== */
+.data-point-circle {
+  @apply transition-all duration-200;
+}
+
+.data-point-glow {
+  animation: data-point-glow 2s ease-in-out infinite;
+}
+
+@keyframes data-point-glow {
+  0%, 100% { opacity: 0.3; }
+  50% { opacity: 0.5; }
+}
+
+.data-bar-group rect {
+  @apply transition-all duration-200;
+}
+
+.data-bar-group:hover rect {
+  filter: brightness(1.1);
+}
+
+/* ========================================
+   UTILITY ANIMATIONS
+   ======================================== */
+@keyframes pulse-glow {
+  0%, 100% {
+    box-shadow: 0 0 5px currentColor;
+    opacity: 1;
+  }
+  50% {
+    box-shadow: 0 0 20px currentColor;
+    opacity: 0.8;
+  }
+}
+
+@keyframes fade-in {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.animate-fade-in {
+  animation: fade-in 0.3s ease-out;
+}
+
+/* ========================================
+   TRACEABILITY FOOTER
+   ======================================== */
+.source-footer {
+  @apply px-4 py-3 bg-gray-900/50 border-t border-gray-700;
+  @apply text-xs text-gray-500;
+}
+
+.source-footer .icon {
+  @apply text-gray-500;
+}
+
+.source-list {
+  @apply bg-gray-800/50 rounded-lg p-3 mt-4;
+}
+
+.source-list .title {
+  @apply text-xs text-gray-500 mb-2 font-medium;
+}
+
+/* ========================================
+   RESPONSIVE ADJUSTMENTS
+   ======================================== */
+@media (max-width: 640px) {
+  .process-flow {
+    @apply flex-wrap;
+  }
+
+  .process-flow .step {
+    @apply min-w-[70px] p-2;
+  }
+
+  .comparison-toggle .toggle-controls {
+    @apply flex-col;
+  }
+
+  .equation-sandbox .variable-controls {
+    @apply space-y-3;
+  }
+}
+
+/* ========================================
+   PRINT STYLES
+   ======================================== */
+@media print {
+  .source-traceable::after {
+    content: " (" attr(data-source) ")";
+    font-size: 0.7em;
+    color: #666;
+  }
+
+  .animation-controls,
+  .toggle-controls {
+    display: none;
+  }
+}

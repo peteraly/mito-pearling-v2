@@ -1,0 +1,42 @@
+{
+  "panelId": 10,
+  "title": "Biophysical Model",
+  "paperFigure": "Figure 7",
+  "equation": {
+    "condition": "σ > κ / R²",
+    "variables": [
+      { "symbol": "σ", "name": "membrane tension", "unit": "mN/m" },
+      { "symbol": "κ", "name": "bending modulus", "unit": "kT", "typical": "10-20" },
+      { "symbol": "R", "name": "tubule radius", "unit": "nm", "typical": "~150" }
+    ]
+  },
+  "pathways": [
+    { "id": "osmotic", "name": "Osmotic Stress", "trigger": "Ca²⁺/K⁺ influx", "effect": "tension↑", "color": "#ef4444" },
+    { "id": "elasticity", "name": "Membrane Elasticity", "trigger": "MICOS knockout", "effect": "κ↓", "color": "#8b5cf6" },
+    { "id": "mechanical", "name": "Mechanical Force", "trigger": "Motor proteins / needle", "effect": "tension↑", "color": "#22c55e" }
+  ],
+  "content": {
+    "simple": {
+      "emoji": "⚖️",
+      "headline": "Pearling is a physics problem",
+      "analogy": "Like a garden hose forming bulges when water pressure exceeds wall strength",
+      "keyNumber": { "value": "σ > κ/R²", "label": "the instability condition" }
+    },
+    "standard": {
+      "mechanism": "Rayleigh-Plateau instability: when membrane tension exceeds the bending rigidity divided by radius squared, tubules spontaneously form periodic bulges to minimize surface energy.",
+      "findings": [
+        "Three pathways converge on one mechanism",
+        "Osmotic: ion influx increases tension",
+        "Genetic: MICOS loss decreases rigidity",
+        "Mechanical: force directly increases tension"
+      ],
+      "methods": "Mathematical modeling, validated against experimental data"
+    },
+    "expert": {
+      "technicalDetail": "Rayleigh-Plateau instability governs cylindrical fluid interfaces. For mitochondrial tubules: surface tension (σ) competes with bending energy (κ/R²). Pearling occurs when tension dominates, creating energetically favorable periodic constrictions.",
+      "statistics": "κ ≈ 10-20 kT for lipid bilayers, R ≈ 150nm for mitochondrial tubules",
+      "caveats": "Model assumes uniform tubule properties. Local heterogeneities (cristae, protein clusters) affect actual threshold.",
+      "citation": "Figure 7, Sturm et al."
+    }
+  }
+}

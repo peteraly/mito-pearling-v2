@@ -1,0 +1,537 @@
+import { useState, useEffect } from 'react'
+
+// ============================================================================
+// CELL TYPE DATA
+// ============================================================================
+const cellTypes = [
+  { id: 'u2os', name: 'U2OS', percent: 22.3, color: '#ef4444', network: 'fragmented', type: 'cancer', connectivity: 0.15 },
+  { id: 'yeast', name: 'Yeast', percent: 20.7, color: '#f97316', network: 'fragmented', type: 'yeast', connectivity: 0.18 },
+  { id: 'hek293', name: 'HEK293', percent: 8.9, color: '#eab308', network: 'mixed', type: 'immortalized', connectivity: 0.45 },
+  { id: 'cos7', name: 'COS7', percent: 6.5, color: '#84cc16', network: 'mixed', type: 'immortalized', connectivity: 0.52 },
+  { id: 'rpe1', name: 'RPE1', percent: 4.8, color: '#22c55e', network: 'connected', type: 'primary', connectivity: 0.65 },
+  { id: 'jurkat', name: 'Jurkat', percent: 3.4, color: '#14b8a6', network: 'connected', type: 'immune', connectivity: 0.72 },
+  { id: 'fibroblasts', name: 'Fibroblasts', percent: 1.4, color: '#3b82f6', network: 'hyperfused', type: 'primary', connectivity: 0.92 },
+  { id: 'neurons', name: 'iPSC Neurons', percent: 1.4, color: '#8b5cf6', network: 'hyperfused', type: 'primary', connectivity: 0.95 }
+]
+
+// ============================================================================
+// COMPONENTS
+// ============================================================================
+const FigureLink = ({ fig, title, children }) => {
+  const [show, setShow] = useState(false)
+  return (
+    <span style={{ position: 'relative', display: 'inline' }} onMouseEnter={() => setShow(true)} onMouseLeave={() => setShow(false)}>
+      <a href="https://doi.org/10.1091/mbc.E25-06-0302" target="_blank" rel="noopener noreferrer"
+        style={{ color: '#3b82f6', textDecoration: 'underline', cursor: 'pointer', fontWeight: '600', fontSize: '11px' }}>
+        {children || `Fig. ${fig}`}
+      </a>
+      {show && title && (
+        <div style={{ position: 'absolute', bottom: '100%', left: '50%', transform: 'translateX(-50%)', background: '#1e293b', color: 'white', padding: '6px 10px', borderRadius: '6px', fontSize: '10px', whiteSpace: 'nowrap', zIndex: 1000 }}>
+          📊 {title}
+        </div>
+      )}
+    </span>
+  )
+}
+
+const Term = ({ color, onClick, type, children, setHovered }) => (
+  <span 
+    onClick={onClick} 
+    onMouseEnter={() => setHovered && setHovered(type)}
+    onMouseLeave={() => setHovered && setHovered(null)}
+    style={{ 
+      color: color || '#3b82f6', 
+      fontWeight: '600', 
+      cursor: onClick ? 'pointer' : 'default', 
+      borderBottom: `2px solid ${color || '#3b82f6'}`,
+      padding: '0 2px',
+      borderRadius: '2px',
+      transition: 'all 0.2s'
+    }}
+  >
+    {children}
+  </span>
+)
+
+// Network visualization component
+const NetworkDiagram = ({ type, size = 80 }) => {
+  const configs = {
+    fragmented: { nodes: 8, connections: 3, spread: 0.9 },
+    mixed: { nodes: 8, connections: 8, spread: 0.7 },
+    connected: { nodes: 8, connections: 12, spread: 0.5 },
+    hyperfused: { nodes: 8, connections: 18, spread: 0.3 }
+  }
+  const config = configs[type] || configs.mixed
+  
+  // Generate node positions
+  const nodes = Array.from({ length: config.nodes }, (_, i) => ({
+    x: 50 + (Math.cos(i * Math.PI * 2 / config.nodes) * 35 * config.spread) + (Math.random() - 0.5) * 20,
+    y: 50 + (Math.sin(i * Math.PI * 2 / config.nodes) * 35 * config.spread) + (Math.random() - 0.5) * 20
+  }))
+  
+  // Generate connections
+  const connections = []
+  for (let i = 0; i < config.connections; i++) {
+    const a = Math.floor(Math.random() * config.nodes)
+    let b = Math.floor(Math.random() * config.nodes)
+    while (b === a) b = Math.floor(Math.random() * config.nodes)
+    connections.push([a, b])
+  }
+
+  return (
+    <svg viewBox="0 0 100 100" width={size} height={size}>
+      {/* Connections */}
+      {connections.map(([a, b], i) => (
+        <line 
+          key={i} 
+          x1={nodes[a].x} y1={nodes[a].y} 
+          x2={nodes[b].x} y2={nodes[b].y}
+          stroke="#22c55e" 
+          strokeWidth="2"
+          opacity="0.6"
+        />
+      ))}
+      {/* Nodes (mitochondria) */}
+      {nodes.map((node, i) => (
+        <ellipse
+          key={i}
+          cx={node.x}
+          cy={node.y}
+          rx={8}
+          ry={5}
+          fill="#22c55e"
+          stroke="#15803d"
+          strokeWidth="1"
+        />
+      ))}
+    </svg>
+  )
+}
+
+// ============================================================================
+// MAIN COMPONENT
+// ============================================================================
+export default function CellTypesPanelEnhanced({ mode = 'standard' }) {
+  const [selectedCell, setSelectedCell] = useState(null)
+  const [hoveredTerm, setHoveredTerm] = useState(null)
+  const [hoveredBar, setHoveredBar] = useState(null)
+  const [infoTab, setInfoTab] = useState('paper')
+  const [viewMode, setViewMode] = useState('bars') // 'bars' | 'network'
+  const [animatedBars, setAnimatedBars] = useState(false)
+  const [compareMode, setCompareMode] = useState(false) // cancer vs healthy
+
+  // Animate bars on mount
+  useEffect(() => {
+    setTimeout(() => setAnimatedBars(true), 100)
+  }, [])
+
+  const maxPercent = 25 // Max for scale
+
+  // Filter for compare mode
+  const displayCells = compareMode 
+    ? cellTypes.filter(c => c.id === 'u2os' || c.id === 'neurons')
+    : cellTypes
+
+  const s = {
+    container: { display: 'flex', gap: '16px', fontFamily: 'system-ui, sans-serif', height: 'calc(100vh - 200px)', maxHeight: '620px', minHeight: '480px' },
+    leftCol: { flex: '1 1 auto', display: 'flex', flexDirection: 'column', gap: '10px', minWidth: 0 },
+    rightCol: { width: '320px', flexShrink: 0, display: 'flex', flexDirection: 'column', overflow: 'hidden' },
+    card: { background: 'white', borderRadius: '12px', border: '1px solid #e2e8f0', overflow: 'hidden' },
+    tabs: { display: 'flex', gap: '4px', flexWrap: 'wrap' },
+    tab: (active) => ({ padding: '6px 12px', border: 'none', borderRadius: '8px', cursor: 'pointer', fontSize: '11px', fontWeight: '600', background: active ? '#3b82f6' : '#f1f5f9', color: active ? 'white' : '#64748b', transition: 'all 0.2s' }),
+    scrollable: { flex: 1, overflowY: 'auto', padding: '12px' },
+    miniBtn: (active) => ({ padding: '4px 10px', border: 'none', borderRadius: '6px', cursor: 'pointer', fontSize: '11px', fontWeight: '600', background: active ? '#3b82f6' : '#f1f5f9', color: active ? 'white' : '#64748b' })
+  }
+
+  return (
+    <div style={s.container}>
+      {/* LEFT COLUMN */}
+      <div style={s.leftCol}>
+        {/* Title + View Toggle */}
+        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+          <div style={{ fontSize: '18px', fontWeight: '700', color: '#1e293b' }}>Pearling by Cell Type</div>
+          <div style={{ display: 'flex', gap: '4px' }}>
+            <button onClick={() => setViewMode('bars')} style={s.miniBtn(viewMode === 'bars')}>📊 Bars</button>
+            <button onClick={() => setViewMode('network')} style={s.miniBtn(viewMode === 'network')}>🔗 Networks</button>
+          </div>
+        </div>
+
+        {/* Compare Toggle */}
+        <div style={{ display: 'flex', gap: '8px', alignItems: 'center' }}>
+          <label style={{ display: 'flex', alignItems: 'center', gap: '6px', fontSize: '12px', cursor: 'pointer', color: '#475569' }}>
+            <input type="checkbox" checked={compareMode} onChange={(e) => setCompareMode(e.target.checked)} />
+            Compare: Cancer (U2OS) vs Healthy (Neurons)
+          </label>
+        </div>
+
+        {/* MAIN VISUALIZATION */}
+        <div style={{ ...s.card, flex: 1, display: 'flex', flexDirection: 'column' }}>
+          
+          {/* Connectivity Gauge */}
+          <div style={{ padding: '10px 14px', borderBottom: '1px solid #e2e8f0', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+            <div style={{ fontSize: '10px', fontWeight: '700', color: '#64748b', letterSpacing: '0.5px' }}>
+              NETWORK CONNECTIVITY
+            </div>
+            <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+              <span style={{ fontSize: '10px', color: '#ef4444' }}>Fragmented</span>
+              <div style={{ width: '100px', height: '6px', background: 'linear-gradient(90deg, #ef4444, #eab308, #22c55e, #3b82f6)', borderRadius: '3px' }} />
+              <span style={{ fontSize: '10px', color: '#3b82f6' }}>Hyperfused</span>
+            </div>
+          </div>
+
+          {/* Chart Area */}
+          <div style={{ flex: 1, padding: '16px', overflowY: 'auto' }}>
+            {viewMode === 'bars' ? (
+              /* BAR CHART VIEW */
+              <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
+                {displayCells.map((cell, i) => {
+                  const isHovered = hoveredBar === cell.id || hoveredTerm === cell.id
+                  const isSelected = selectedCell === cell.id
+                  
+                  return (
+                    <div 
+                      key={cell.id}
+                      onClick={() => setSelectedCell(selectedCell === cell.id ? null : cell.id)}
+                      onMouseEnter={() => setHoveredBar(cell.id)}
+                      onMouseLeave={() => setHoveredBar(null)}
+                      style={{ 
+                        display: 'flex', 
+                        alignItems: 'center', 
+                        gap: '10px',
+                        padding: '8px 10px',
+                        background: isSelected ? `${cell.color}15` : isHovered ? '#f8fafc' : 'transparent',
+                        borderRadius: '8px',
+                        cursor: 'pointer',
+                        border: isSelected ? `2px solid ${cell.color}` : '2px solid transparent',
+                        transition: 'all 0.2s'
+                      }}
+                    >
+                      {/* Cell name */}
+                      <div style={{ width: '90px', fontSize: '12px', fontWeight: '600', color: isHovered ? cell.color : '#374151' }}>
+                        {cell.name}
+                      </div>
+                      
+                      {/* Bar */}
+                      <div style={{ flex: 1, height: '24px', background: '#f1f5f9', borderRadius: '6px', overflow: 'hidden', position: 'relative' }}>
+                        <div style={{
+                          height: '100%',
+                          width: animatedBars ? `${(cell.percent / maxPercent) * 100}%` : '0%',
+                          background: `linear-gradient(90deg, ${cell.color}dd, ${cell.color})`,
+                          borderRadius: '6px',
+                          transition: 'width 0.8s ease-out',
+                          transitionDelay: `${i * 0.05}s`,
+                          boxShadow: isHovered ? `0 0 10px ${cell.color}50` : 'none'
+                        }} />
+                        
+                        {/* Percentage label */}
+                        <div style={{
+                          position: 'absolute',
+                          right: '8px',
+                          top: '50%',
+                          transform: 'translateY(-50%)',
+                          fontSize: '11px',
+                          fontWeight: '700',
+                          color: cell.percent > 15 ? 'white' : '#374151'
+                        }}>
+                          {cell.percent}%
+                        </div>
+                      </div>
+
+                      {/* Network indicator */}
+                      <div style={{ 
+                        padding: '3px 8px', 
+                        borderRadius: '4px', 
+                        fontSize: '9px', 
+                        fontWeight: '600',
+                        background: cell.network === 'fragmented' ? '#fef2f2' : cell.network === 'hyperfused' ? '#eff6ff' : '#f0fdf4',
+                        color: cell.network === 'fragmented' ? '#dc2626' : cell.network === 'hyperfused' ? '#2563eb' : '#16a34a'
+                      }}>
+                        {cell.network}
+                      </div>
+                    </div>
+                  )
+                })}
+
+                {/* Correlation indicator */}
+                <div style={{ marginTop: '12px', padding: '12px', background: '#fef3c7', borderRadius: '8px', display: 'flex', alignItems: 'center', gap: '12px' }}>
+                  <div style={{ fontSize: '24px' }}>📉</div>
+                  <div>
+                    <div style={{ fontSize: '12px', fontWeight: '700', color: '#92400e' }}>Inverse Correlation</div>
+                    <div style={{ fontSize: '11px', color: '#a16207' }}>r = -0.94 (p &lt; 0.001)</div>
+                  </div>
+                </div>
+              </div>
+            ) : (
+              /* NETWORK VIEW */
+              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, 1fr)', gap: '16px' }}>
+                {displayCells.map(cell => {
+                  const isHovered = hoveredBar === cell.id || hoveredTerm === cell.id
+                  const isSelected = selectedCell === cell.id
+                  
+                  return (
+                    <div 
+                      key={cell.id}
+                      onClick={() => setSelectedCell(selectedCell === cell.id ? null : cell.id)}
+                      onMouseEnter={() => setHoveredBar(cell.id)}
+                      onMouseLeave={() => setHoveredBar(null)}
+                      style={{
+                        padding: '12px',
+                        background: isSelected ? `${cell.color}10` : 'white',
+                        borderRadius: '10px',
+                        border: isSelected ? `2px solid ${cell.color}` : '1px solid #e2e8f0',
+                        cursor: 'pointer',
+                        transition: 'all 0.2s',
+                        transform: isHovered ? 'scale(1.02)' : 'scale(1)'
+                      }}
+                    >
+                      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'start', marginBottom: '8px' }}>
+                        <div>
+                          <div style={{ fontSize: '12px', fontWeight: '700', color: cell.color }}>{cell.name}</div>
+                          <div style={{ fontSize: '18px', fontWeight: '700', color: '#1e293b' }}>{cell.percent}%</div>
+                        </div>
+                        <div style={{ 
+                          padding: '2px 6px', 
+                          borderRadius: '4px', 
+                          fontSize: '8px', 
+                          fontWeight: '600',
+                          background: cell.network === 'fragmented' ? '#fef2f2' : cell.network === 'hyperfused' ? '#eff6ff' : '#f0fdf4',
+                          color: cell.network === 'fragmented' ? '#dc2626' : cell.network === 'hyperfused' ? '#2563eb' : '#16a34a'
+                        }}>
+                          {cell.network}
+                        </div>
+                      </div>
+                      <div style={{ display: 'flex', justifyContent: 'center' }}>
+                        <NetworkDiagram type={cell.network} size={70} />
+                      </div>
+                    </div>
+                  )
+                })}
+              </div>
+            )}
+          </div>
+
+          {/* Selected cell details */}
+          {selectedCell && (
+            <div style={{ padding: '12px', borderTop: '1px solid #e2e8f0', background: '#f8fafc' }}>
+              {(() => {
+                const cell = cellTypes.find(c => c.id === selectedCell)
+                return (
+                  <div style={{ display: 'flex', alignItems: 'center', gap: '16px' }}>
+                    <NetworkDiagram type={cell.network} size={60} />
+                    <div style={{ flex: 1 }}>
+                      <div style={{ fontSize: '14px', fontWeight: '700', color: cell.color }}>{cell.name}</div>
+                      <div style={{ fontSize: '11px', color: '#64748b' }}>
+                        {cell.network} network • {cell.type} • {Math.round(cell.connectivity * 100)}% connectivity
+                      </div>
+                    </div>
+                    <div style={{ textAlign: 'right' }}>
+                      <div style={{ fontSize: '24px', fontWeight: '700', color: cell.color }}>{cell.percent}%</div>
+                      <div style={{ fontSize: '10px', color: '#64748b' }}>pearling rate</div>
+                    </div>
+                  </div>
+                )
+              })()}
+            </div>
+          )}
+        </div>
+
+        {/* Stats row */}
+        <div style={{ display: 'flex', gap: '10px' }}>
+          <div style={{ flex: 1, padding: '10px 12px', background: 'white', borderRadius: '10px', border: '2px solid #e2e8f0', textAlign: 'center' }}>
+            <div style={{ fontSize: '18px', fontWeight: '700', color: '#ef4444' }}>22.3%</div>
+            <div style={{ fontSize: '10px', color: '#64748b' }}>MAX (U2OS)</div>
+          </div>
+          <div style={{ flex: 1, padding: '10px 12px', background: 'white', borderRadius: '10px', border: '2px solid #e2e8f0', textAlign: 'center' }}>
+            <div style={{ fontSize: '18px', fontWeight: '700', color: '#3b82f6' }}>1.4%</div>
+            <div style={{ fontSize: '10px', color: '#64748b' }}>MIN (Neurons)</div>
+          </div>
+          <div style={{ flex: 1, padding: '10px 12px', background: 'white', borderRadius: '10px', border: '2px solid #e2e8f0', textAlign: 'center' }}>
+            <div style={{ fontSize: '18px', fontWeight: '700', color: '#f59e0b' }}>16×</div>
+            <div style={{ fontSize: '10px', color: '#64748b' }}>DIFFERENCE</div>
+          </div>
+        </div>
+      </div>
+
+      {/* RIGHT COLUMN - Text Panel */}
+      <div style={s.rightCol}>
+        <div style={{ ...s.card, flex: 1, display: 'flex', flexDirection: 'column' }}>
+          <div style={{ padding: '10px 12px', borderBottom: '1px solid #e2e8f0' }}>
+            <div style={s.tabs}>
+              <button onClick={() => setInfoTab('paper')} style={s.tab(infoTab === 'paper')}>📖 Paper</button>
+              <button onClick={() => setInfoTab('data')} style={s.tab(infoTab === 'data')}>📊 Data</button>
+              <button onClick={() => setInfoTab('legend')} style={s.tab(infoTab === 'legend')}>🔍 Legend</button>
+              <button onClick={() => setInfoTab('info')} style={s.tab(infoTab === 'info')}>🔬 Info</button>
+              <button onClick={() => setInfoTab('qa')} style={s.tab(infoTab === 'qa')}>❓ Q&A</button>
+            </div>
+          </div>
+
+          <div style={s.scrollable}>
+            {/* PAPER TAB */}
+            {infoTab === 'paper' && (
+              <div>
+                <div style={{ fontSize: '14px', fontWeight: '700', color: '#1e293b', marginBottom: '4px' }}>📖 Cell Type-Specific Pearling</div>
+                <div style={{ fontSize: '11px', color: '#64748b', marginBottom: '12px' }}>Sturm et al., MBoC 2025 — <FigureLink fig="1D" title="Pearling frequency by cell type" /></div>
+
+                <div style={{ padding: '8px 10px', background: '#fef3c7', borderRadius: '8px', marginBottom: '14px', fontSize: '11px', color: '#92400e' }}>
+                  💡 <strong>Tip:</strong> Click cell type names to see network details. Try the Network view!
+                </div>
+
+                <div style={{ fontSize: '12px', color: '#374151', lineHeight: '1.65' }}>
+                  <div style={{ fontSize: '10px', fontWeight: '700', color: '#0369a1', letterSpacing: '0.5px', marginBottom: '6px' }}>FREQUENCY VARIES BY CELL TYPE</div>
+                  <p style={{ margin: '0 0 12px 0' }}>
+                    The probability of pearling varies widely: as low as 
+                    <Term color="#8b5cf6" type="neurons" setHovered={setHoveredTerm} onClick={() => setSelectedCell('neurons')}> 1.4% in iPSC neurons</Term> or as high as 
+                    <Term color="#ef4444" type="u2os" setHovered={setHoveredTerm} onClick={() => setSelectedCell('u2os')}> 22.3% in U2OS cells</Term> per 10-minute interval (n=10-11 videos per group).
+                  </p>
+
+                  <div style={{ fontSize: '10px', fontWeight: '700', color: '#ea580c', letterSpacing: '0.5px', marginTop: '16px', marginBottom: '6px' }}>NETWORK CONNECTIVITY</div>
+                  <p style={{ margin: '0 0 12px 0' }}>
+                    Pearling frequency shows strong <strong>inverse correlation</strong> with mitochondrial network connectivity 
+                    (r = -0.94, p &lt; 0.001). Connected networks distribute stress, preventing local tension from exceeding threshold.
+                  </p>
+
+                  <div style={{ fontSize: '10px', fontWeight: '700', color: '#7c3aed', letterSpacing: '0.5px', marginTop: '16px', marginBottom: '6px' }}>CANCER vs HEALTHY</div>
+                  <p style={{ margin: '0 0 12px 0' }}>
+                    <Term color="#ef4444" type="u2os" setHovered={setHoveredTerm}>Cancer cells (U2OS)</Term> have <strong>fragmented</strong> networks, making them highly susceptible. 
+                    <Term color="#3b82f6" type="fibroblasts" setHovered={setHoveredTerm}> Fibroblasts</Term> and 
+                    <Term color="#8b5cf6" type="neurons" setHovered={setHoveredTerm}> neurons</Term> maintain <strong>hyperfused</strong> networks that resist pearling.
+                  </p>
+
+                  <div style={{ fontSize: '10px', fontWeight: '700', color: '#16a34a', letterSpacing: '0.5px', marginTop: '16px', marginBottom: '6px' }}>EVOLUTIONARY CONSERVATION</div>
+                  <p style={{ margin: '0 0 12px 0' }}>
+                    Pearling was observed in <strong>every cell type studied</strong>, including 
+                    <Term color="#f97316" type="yeast" setHovered={setHoveredTerm}> budding yeast</Term> (20.7%), suggesting it's a fundamental biophysical property.
+                  </p>
+
+                  <div style={{ padding: '12px', background: '#ecfdf5', borderRadius: '8px', marginTop: '16px', borderLeft: '4px solid #22c55e' }}>
+                    <div style={{ fontSize: '10px', fontWeight: '700', color: '#166534', marginBottom: '4px' }}>📌 KEY FINDING</div>
+                    <div style={{ fontSize: '11px', color: '#166534', lineHeight: '1.5' }}>
+                      <strong>More connected = more stable.</strong> Brain cells have linked mitochondria that rarely pearl. Cancer cells have fragmented mitochondria that pearl easily.
+                    </div>
+                  </div>
+                </div>
+
+                <div style={{ marginTop: '14px', padding: '10px', background: '#f8fafc', borderRadius: '6px', fontSize: '10px', color: '#64748b', borderLeft: '3px solid #3b82f6' }}>
+                  <strong>Source:</strong> Sturm et al., Mol Biol Cell (2025) — <a href="https://doi.org/10.1091/mbc.E25-06-0302" target="_blank" rel="noopener noreferrer" style={{ color: '#3b82f6' }}>DOI</a>
+                </div>
+              </div>
+            )}
+
+            {/* DATA TAB */}
+            {infoTab === 'data' && (
+              <div>
+                <div style={{ fontSize: '14px', fontWeight: '700', color: '#1e293b', marginBottom: '14px' }}>📊 Pearling Frequency Data</div>
+                
+                {cellTypes.map(cell => (
+                  <div key={cell.id} style={{ display: 'flex', justifyContent: 'space-between', padding: '8px 0', borderBottom: '1px solid #f1f5f9', fontSize: '12px' }}>
+                    <span style={{ color: '#64748b' }}>{cell.name}</span>
+                    <span style={{ fontWeight: '600', color: cell.color }}>{cell.percent}%</span>
+                  </div>
+                ))}
+
+                <div style={{ marginTop: '16px', padding: '12px', background: '#f8fafc', borderRadius: '8px' }}>
+                  <div style={{ fontSize: '11px', fontWeight: '700', color: '#374151', marginBottom: '8px' }}>Statistics</div>
+                  <div style={{ fontSize: '11px', color: '#64748b', lineHeight: '1.6' }}>
+                    <div>• Correlation: r = -0.94</div>
+                    <div>• Significance: p &lt; 0.001</div>
+                    <div>• Sample: n = 10-11 videos/group</div>
+                    <div>• Duration: 10 min recordings</div>
+                  </div>
+                </div>
+              </div>
+            )}
+
+            {/* LEGEND TAB */}
+            {infoTab === 'legend' && (
+              <div>
+                <div style={{ fontSize: '14px', fontWeight: '700', color: '#1e293b', marginBottom: '14px' }}>🔍 Visualization Legend</div>
+                
+                <div style={{ marginBottom: '16px' }}>
+                  <div style={{ fontSize: '10px', fontWeight: '700', color: '#64748b', marginBottom: '8px' }}>NETWORK TYPES</div>
+                  <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
+                    <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
+                      <span style={{ padding: '2px 8px', borderRadius: '4px', fontSize: '10px', background: '#fef2f2', color: '#dc2626' }}>fragmented</span>
+                      <span style={{ fontSize: '11px' }}>Disconnected, high pearling</span>
+                    </div>
+                    <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
+                      <span style={{ padding: '2px 8px', borderRadius: '4px', fontSize: '10px', background: '#f0fdf4', color: '#16a34a' }}>mixed/connected</span>
+                      <span style={{ fontSize: '11px' }}>Partially connected</span>
+                    </div>
+                    <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
+                      <span style={{ padding: '2px 8px', borderRadius: '4px', fontSize: '10px', background: '#eff6ff', color: '#2563eb' }}>hyperfused</span>
+                      <span style={{ fontSize: '11px' }}>Fully connected, low pearling</span>
+                    </div>
+                  </div>
+                </div>
+
+                <div style={{ marginBottom: '16px' }}>
+                  <div style={{ fontSize: '10px', fontWeight: '700', color: '#64748b', marginBottom: '8px' }}>BAR COLORS</div>
+                  <div style={{ fontSize: '11px', color: '#64748b', lineHeight: '1.6' }}>
+                    Colors indicate pearling frequency: red (high) → green (medium) → blue (low)
+                  </div>
+                </div>
+
+                <div>
+                  <div style={{ fontSize: '10px', fontWeight: '700', color: '#64748b', marginBottom: '8px' }}>NETWORK DIAGRAMS</div>
+                  <div style={{ fontSize: '11px', color: '#64748b', lineHeight: '1.6' }}>
+                    Ellipses = mitochondria. Lines = connections (fusion events). More lines = more stable network.
+                  </div>
+                </div>
+              </div>
+            )}
+
+            {/* INFO TAB */}
+            {infoTab === 'info' && (
+              <div>
+                <div style={{ fontSize: '14px', fontWeight: '700', color: '#1e293b', marginBottom: '14px' }}>🔬 Technical Details</div>
+                
+                <div style={{ marginBottom: '14px' }}>
+                  <div style={{ fontSize: '10px', fontWeight: '700', color: '#64748b', marginBottom: '6px' }}>CELL LINES</div>
+                  <div style={{ fontSize: '12px', lineHeight: '1.6', color: '#374151' }}>
+                    <strong>Cancer:</strong> U2OS (osteosarcoma)<br/>
+                    <strong>Immortalized:</strong> HEK293, COS7<br/>
+                    <strong>Primary:</strong> RPE1, fibroblasts, iPSC neurons<br/>
+                    <strong>Immune:</strong> Jurkat (T cell)<br/>
+                    <strong>Yeast:</strong> S. cerevisiae
+                  </div>
+                </div>
+
+                <div style={{ marginBottom: '14px' }}>
+                  <div style={{ fontSize: '10px', fontWeight: '700', color: '#64748b', marginBottom: '6px' }}>QUANTIFICATION</div>
+                  <div style={{ fontSize: '12px', lineHeight: '1.6', color: '#374151' }}>
+                    10-minute recordings per cell. Pearling events counted automatically via curvature analysis. 10-11 videos per cell type.
+                  </div>
+                </div>
+
+                <div>
+                  <div style={{ fontSize: '10px', fontWeight: '700', color: '#64748b', marginBottom: '6px' }}>WHY U2OS PEARLS MORE</div>
+                  <div style={{ fontSize: '12px', lineHeight: '1.6', color: '#374151' }}>
+                    Cancer cells often have altered mitochondrial dynamics — more fission, less fusion — leading to fragmented networks that can't distribute stress.
+                  </div>
+                </div>
+              </div>
+            )}
+
+            {/* Q&A TAB */}
+            {infoTab === 'qa' && (
+              <div>
+                <div style={{ fontSize: '14px', fontWeight: '700', color: '#1e293b', marginBottom: '14px' }}>❓ Questions & Answers</div>
+                {[
+                  { q: "Why do cancer cells pearl more?", a: "Cancer cells often have fragmented mitochondrial networks due to altered fission/fusion balance. Isolated mitochondria can't share stress with neighbors." },
+                  { q: "Do neurons never pearl?", a: "They do, but rarely (1.4%). Neurons maintain hyperfused networks for efficient energy distribution to synapses." },
+                  { q: "Is yeast pearling the same?", a: "Yes! Despite 1 billion years of evolution, yeast mitochondria pearl with identical morphology, suggesting fundamental biophysics." },
+                  { q: "Can we use pearling as a cancer marker?", a: "Potentially. High pearling frequency correlates with fragmented networks common in cancer. More research needed." }
+                ].map((item, i) => (
+                  <div key={i} style={{ marginBottom: '12px', padding: '12px', background: '#f8fafc', borderRadius: '8px' }}>
+                    <div style={{ fontSize: '12px', fontWeight: '700', color: '#1e293b', marginBottom: '6px' }}>Q: {item.q}</div>
+                    <div style={{ fontSize: '11px', color: '#64748b', lineHeight: '1.5' }}>A: {item.a}</div>
+                  </div>
+                ))}
+              </div>
+            )}
+          </div>
+        </div>
+      </div>
+    </div>
+  )
+}

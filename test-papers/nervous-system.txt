@@ -1,0 +1,21 @@
+Brain Structure and Function: A Comprehensive Overview
+
+Abstract
+The human brain is a complex organ consisting of three main regions: the cerebrum, cerebellum, and brainstem. Each region has distinct structural features and functional roles. The cerebrum, the largest part of the brain, is divided into two hemispheres and is responsible for higher cognitive functions including memory, language, and consciousness. The cerebellum, located at the back of the brain, coordinates movement and balance. The brainstem connects the brain to the spinal cord and controls vital autonomic functions such as breathing and heart rate.
+
+Introduction
+Understanding brain structure is fundamental to neuroscience. The brain contains approximately 86 billion neurons (n=86 billion, Azevedo et al., 2009) interconnected through an estimated 100 trillion synapses. Figure 1 shows the major anatomical regions and their relative positions.
+
+Results
+Structural analysis revealed distinct morphological characteristics for each brain region:
+
+1. Cerebrum: The largest brain structure, comprising approximately 85% of total brain mass. Its convoluted surface (cortex) contains 16 billion neurons. The gray matter thickness averages 2.5mm (SD=0.3mm, p<0.001 vs white matter).
+
+2. Cerebellum: Contains more neurons than the rest of the brain combined (approximately 69 billion). Its foliated structure provides a large surface area despite its small volume (only 10% of brain volume).
+
+3. Brainstem: Consists of the midbrain, pons, and medulla oblongata. Contains critical nuclei for autonomic regulation. The medulla is approximately 3cm in length.
+
+Figure 2 demonstrates the connectivity between these regions through major white matter tracts.
+
+Discussion
+The structural organization of the brain reflects its evolutionary development and functional specialization. The cerebrum's expansion in humans compared to other primates correlates with enhanced cognitive abilities.

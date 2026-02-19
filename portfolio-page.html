@@ -1,0 +1,671 @@
+<!-- MITOCHONDRIAL PEARLING DIGITAL TWIN - PORTFOLIO PAGE -->
+
+<style>
+  .mito-portfolio * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  .mito-portfolio {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    background: linear-gradient(180deg, #ffffff 0%, #f8f6f4 40%, #f4f1ee 100%);
+    color: #1d1c1d;
+    line-height: 1.6;
+    padding: 40px 20px;
+    min-height: 100vh;
+  }
+
+  .mt-container {
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  /* Hero */
+  .mt-hero {
+    text-align: center;
+    padding: 60px 20px;
+    margin-bottom: 40px;
+  }
+
+  .mt-hero h1 {
+    font-size: clamp(1.8rem, 5vw, 3rem);
+    font-weight: 700;
+    color: #1d1c1d;
+    margin-bottom: 16px;
+    letter-spacing: -0.5px;
+  }
+
+  .mt-hero .mt-subtitle {
+    font-size: clamp(1rem, 2.5vw, 1.2rem);
+    color: #616061;
+    max-width: 700px;
+    margin: 0 auto 24px;
+  }
+
+  .mt-badges {
+    display: flex;
+    gap: 12px;
+    justify-content: center;
+    flex-wrap: wrap;
+    margin-top: 24px;
+  }
+
+  .mt-badge {
+    background: #f8f8f8;
+    border: 1px solid #e0e0e0;
+    padding: 8px 16px;
+    border-radius: 20px;
+    font-size: 0.85rem;
+    color: #1d1c1d;
+    font-weight: 500;
+  }
+
+  /* Key Insight */
+  .mt-insight {
+    background: #fafafa;
+    border-left: 4px solid #1d1c1d;
+    padding: 24px;
+    margin-bottom: 40px;
+    border-radius: 0 12px 12px 0;
+  }
+
+  .mt-insight-label {
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    color: #616061;
+    margin-bottom: 8px;
+    font-weight: 600;
+  }
+
+  .mt-insight-text {
+    font-size: 1.1rem;
+    color: #1d1c1d;
+    font-weight: 500;
+  }
+
+  .mt-insight-detail {
+    font-size: 0.9rem;
+    color: #616061;
+    margin-top: 12px;
+  }
+
+  /* Stats */
+  .mt-stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    gap: 16px;
+    margin-bottom: 40px;
+  }
+
+  .mt-stat {
+    background: #ffffff;
+    border: 1px solid #e8e8e8;
+    border-radius: 12px;
+    padding: 20px;
+    text-align: center;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+  }
+
+  .mt-stat-value {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: #1d1c1d;
+  }
+
+  .mt-stat-label {
+    font-size: 0.8rem;
+    color: #616061;
+    margin-top: 4px;
+  }
+
+  /* Sections */
+  .mt-section {
+    background: #ffffff;
+    border: 1px solid #e8e8e8;
+    border-radius: 12px;
+    margin-bottom: 16px;
+    overflow: hidden;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+  }
+
+  .mt-section-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 24px;
+    cursor: pointer;
+    transition: background 0.2s;
+  }
+
+  .mt-section-header:hover {
+    background: #fafafa;
+  }
+
+  .mt-section-title {
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: #1d1c1d;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .mt-section-icon {
+    width: 32px;
+    height: 32px;
+    background: #f4f4f4;
+    border: 1px solid #e0e0e0;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.9rem;
+    color: #1d1c1d;
+    font-weight: 600;
+  }
+
+  .mt-toggle {
+    width: 24px;
+    height: 24px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #616061;
+    transition: transform 0.3s;
+  }
+
+  .mt-section.open .mt-toggle {
+    transform: rotate(180deg);
+  }
+
+  .mt-section-content {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.3s ease-out;
+  }
+
+  .mt-section.open .mt-section-content {
+    max-height: 4000px;
+  }
+
+  .mt-section-inner {
+    padding: 0 24px 24px;
+    border-top: 1px solid #f0f0f0;
+  }
+
+  /* Content */
+  .mt-text {
+    color: #454245;
+    margin-bottom: 16px;
+    padding-top: 16px;
+  }
+
+  .mt-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 16px;
+    margin-top: 16px;
+  }
+
+  .mt-card {
+    background: #fafafa;
+    border: 1px solid #ebebeb;
+    border-radius: 10px;
+    padding: 20px;
+  }
+
+  .mt-card-title {
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: #1d1c1d;
+    margin-bottom: 8px;
+  }
+
+  .mt-card-text {
+    font-size: 0.85rem;
+    color: #616061;
+  }
+
+  .mt-list {
+    list-style: none;
+    padding: 0;
+    padding-top: 8px;
+  }
+
+  .mt-list li {
+    padding: 12px 0;
+    border-bottom: 1px solid #f0f0f0;
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    color: #454245;
+    font-size: 0.9rem;
+  }
+
+  .mt-list li:last-child {
+    border-bottom: none;
+  }
+
+  .mt-list-icon {
+    color: #1d1c1d;
+    font-size: 0.85rem;
+    font-weight: 600;
+    flex-shrink: 0;
+    margin-top: 2px;
+    width: 20px;
+    height: 20px;
+    background: #f4f4f4;
+    border-radius: 4px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  /* Subsection headers */
+  .mt-subsection {
+    margin-top: 20px;
+  }
+
+  .mt-subsection-title {
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: #1d1c1d;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 12px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid #e8e8e8;
+  }
+
+  /* Code */
+  .mt-code {
+    background: #1d1c1d;
+    border-radius: 8px;
+    padding: 16px;
+    font-family: 'SF Mono', Monaco, 'Courier New', monospace;
+    font-size: 0.8rem;
+    color: #e8e8e8;
+    overflow-x: auto;
+    margin: 16px 0;
+  }
+
+  /* Embed */
+  .mt-embed-container {
+    margin: 40px 0;
+    background: #ffffff;
+    border: 1px solid #e8e8e8;
+    border-radius: 12px;
+    padding: 24px;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+  }
+
+  .mt-embed-label {
+    text-align: center;
+    font-size: 0.75rem;
+    color: #616061;
+    margin-bottom: 16px;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    font-weight: 600;
+  }
+
+  .mt-embed-wrapper {
+    position: relative;
+    width: 100%;
+    border-radius: 10px;
+    overflow: hidden;
+    background: #1a1a2e;
+    border: 1px solid #e0e0e0;
+  }
+
+  .mt-embed-wrapper iframe {
+    width: 100%;
+    height: 700px;
+    border: none;
+    display: block;
+  }
+
+  .mt-embed-hint {
+    text-align: center;
+    font-size: 0.75rem;
+    color: #94a3b8;
+    margin-top: 12px;
+  }
+
+  /* Footer */
+  .mt-footer {
+    text-align: center;
+    padding: 40px 20px;
+    color: #616061;
+    font-size: 0.85rem;
+  }
+
+  .mt-footer a {
+    color: #1d1c1d;
+    text-decoration: underline;
+    text-underline-offset: 2px;
+  }
+
+  /* Mobile */
+  @media (max-width: 768px) {
+    .mito-portfolio { padding: 20px 12px; }
+    .mt-hero { padding: 40px 16px; }
+    .mt-section-header { padding: 16px; }
+    .mt-section-inner { padding: 0 16px 16px; }
+    .mt-embed-wrapper iframe { height: 500px; }
+    .mt-insight { padding: 16px; }
+  }
+</style>
+
+<div class="mito-portfolio">
+  <div class="mt-container">
+
+    <!-- Hero -->
+    <div class="mt-hero">
+      <h1>Mitochondrial Pearling Digital Twin</h1>
+      <p class="mt-subtitle">Interactive 3D visualization of the Rayleigh-Plateau instability in mitochondria. Transform scientific papers into explorable 3D scenes with full source provenance.</p>
+      <div class="mt-badges">
+        <span class="mt-badge">Three.js</span>
+        <span class="mt-badge">WebGL Shaders</span>
+        <span class="mt-badge">Source Provenance</span>
+        <span class="mt-badge">PDF Sync</span>
+      </div>
+    </div>
+
+    <!-- Key Insight -->
+    <div class="mt-insight">
+      <div class="mt-insight-label">Key Insight</div>
+      <div class="mt-insight-text">The visualization is not the product. The traceability is the product.</div>
+      <div class="mt-insight-detail">A scientist must be able to click any 3D shape and read the exact sentence from the paper that justifies it. Everything else — shaders, animations, UI — serves that single purpose.</div>
+    </div>
+
+    <!-- Stats -->
+    <div class="mt-stats">
+      <div class="mt-stat">
+        <div class="mt-stat-value">10</div>
+        <div class="mt-stat-label">Panel Views</div>
+      </div>
+      <div class="mt-stat">
+        <div class="mt-stat-value">100%</div>
+        <div class="mt-stat-label">Source Traced</div>
+      </div>
+      <div class="mt-stat">
+        <div class="mt-stat-value">GLSL</div>
+        <div class="mt-stat-label">Custom Shaders</div>
+      </div>
+      <div class="mt-stat">
+        <div class="mt-stat-value">PDF</div>
+        <div class="mt-stat-label">Side-by-Side</div>
+      </div>
+    </div>
+
+    <!-- Live Tool -->
+    <div class="mt-embed-container">
+      <div class="mt-embed-label">Live Interactive Visualization</div>
+      <div class="mt-embed-wrapper">
+        <iframe src="https://portfolio-mito-deploy.vercel.app" loading="lazy" title="Mitochondrial Pearling Digital Twin"></iframe>
+      </div>
+      <div class="mt-embed-hint">Drag to rotate · Scroll to zoom · Click presets to simulate biological conditions</div>
+    </div>
+
+    <!-- Goal -->
+    <div class="mt-section open">
+      <div class="mt-section-header" onclick="this.parentElement.classList.toggle('open')">
+        <div class="mt-section-title">
+          <span class="mt-section-icon">*</span>
+          Goal
+        </div>
+        <span class="mt-toggle">&#x25BC;</span>
+      </div>
+      <div class="mt-section-content">
+        <div class="mt-section-inner">
+          <p class="mt-text">Transform scientific papers into interactive 3D visualizations where every visual element traces back to its source text, enabling researchers and students to explore complex spatial concepts with verifiable accuracy.</p>
+          <div class="mt-grid">
+            <div class="mt-card">
+              <div class="mt-card-title">The Problem</div>
+              <div class="mt-card-text">Scientific papers describe spatial and temporal phenomena in text. Readers must mentally reconstruct 3D processes from 2D descriptions. A sentence like "cylindrical tubes undergo shape changes to a string of pearls" requires readers to imagine something most have never seen.</div>
+            </div>
+            <div class="mt-card">
+              <div class="mt-card-title">The Solution</div>
+              <div class="mt-card-text">Interactive 3D visualization with provenance — click any shape, read the exact sentence that justifies it. The cognitive burden shifts from imagination to exploration.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- What Worked -->
+    <div class="mt-section">
+      <div class="mt-section-header" onclick="this.parentElement.classList.toggle('open')">
+        <div class="mt-section-title">
+          <span class="mt-section-icon">+</span>
+          Concepts That Work
+        </div>
+        <span class="mt-toggle">&#x25BC;</span>
+      </div>
+      <div class="mt-section-content">
+        <div class="mt-section-inner">
+          <ul class="mt-list">
+            <li>
+              <span class="mt-list-icon">1</span>
+              <div><strong>Provenance Tracking:</strong> Links every visual element to source text, creating trust. Click any 3D object to see the paper sentence that justifies it.</div>
+            </li>
+            <li>
+              <span class="mt-list-icon">2</span>
+              <div><strong>Emphasis Scoring:</strong> Allocates visual complexity by scientific importance. Key concepts get more detail; supporting elements stay simple.</div>
+            </li>
+            <li>
+              <span class="mt-list-icon">3</span>
+              <div><strong>Causality Layout:</strong> LEFT → CENTER → RIGHT spatial logic matches how processes unfold. Cause on left, effect on right.</div>
+            </li>
+            <li>
+              <span class="mt-list-icon">4</span>
+              <div><strong>Trigger-Response Maps:</strong> Encodes cause-effect relationships as data, enabling interactive exploration of biological cascades.</div>
+            </li>
+            <li>
+              <span class="mt-list-icon">5</span>
+              <div><strong>Story Mode:</strong> Sequential reveal makes complex processes digestible. Users step through the science at their own pace.</div>
+            </li>
+            <li>
+              <span class="mt-list-icon">6</span>
+              <div><strong>Manifest-Driven Architecture:</strong> Separates content from presentation, enabling flexibility. Same renderer, different data.</div>
+            </li>
+            <li>
+              <span class="mt-list-icon">7</span>
+              <div><strong>Domain Ontology Separation:</strong> Same engine works across biology, physics, economics. The visualization layer is domain-agnostic.</div>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- Challenges -->
+    <div class="mt-section">
+      <div class="mt-section-header" onclick="this.parentElement.classList.toggle('open')">
+        <div class="mt-section-title">
+          <span class="mt-section-icon">!</span>
+          Challenges
+        </div>
+        <span class="mt-toggle">&#x25BC;</span>
+      </div>
+      <div class="mt-section-content">
+        <div class="mt-section-inner">
+          <div class="mt-grid">
+            <div class="mt-card">
+              <div class="mt-card-title">Monolithic Codebase</div>
+              <div class="mt-card-text">Difficult to maintain, debug, or extend. Single files grew to thousands of lines.</div>
+            </div>
+            <div class="mt-card">
+              <div class="mt-card-title">LLM Extraction Variability</div>
+              <div class="mt-card-text">Same paper produces different results each run. Non-deterministic outputs complicated testing.</div>
+            </div>
+            <div class="mt-card">
+              <div class="mt-card-title">Scope Creep</div>
+              <div class="mt-card-text">Built features (audit systems, 10+ states) that were never used. Over-engineered before validating core value.</div>
+            </div>
+            <div class="mt-card">
+              <div class="mt-card-title">No Error Boundaries</div>
+              <div class="mt-card-text">One bad input crashes the entire application. No graceful degradation.</div>
+            </div>
+            <div class="mt-card">
+              <div class="mt-card-title">Misleading Terminology</div>
+              <div class="mt-card-text">Called shader animations "physics simulation" — created false expectations about fidelity.</div>
+            </div>
+            <div class="mt-card">
+              <div class="mt-card-title">Missing Infrastructure</div>
+              <div class="mt-card-text">No tests, no documentation, no design system. Technical debt accumulated from day one.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Next Steps -->
+    <div class="mt-section">
+      <div class="mt-section-header" onclick="this.parentElement.classList.toggle('open')">
+        <div class="mt-section-title">
+          <span class="mt-section-icon">&#8594;</span>
+          Next Steps
+        </div>
+        <span class="mt-toggle">&#x25BC;</span>
+      </div>
+      <div class="mt-section-content">
+        <div class="mt-section-inner">
+
+          <div class="mt-subsection">
+            <div class="mt-subsection-title">Architecture</div>
+            <ul class="mt-list">
+              <li><span class="mt-list-icon">+</span><div>Modular file structure with single-responsibility components</div></li>
+              <li><span class="mt-list-icon">+</span><div>Manifest-driven rendering (no hardcoded visuals)</div></li>
+              <li><span class="mt-list-icon">+</span><div>Explicit dependency passing (no global state)</div></li>
+              <li><span class="mt-list-icon">+</span><div>Error boundaries at every pipeline stage</div></li>
+            </ul>
+          </div>
+
+          <div class="mt-subsection">
+            <div class="mt-subsection-title">Extraction</div>
+            <ul class="mt-list">
+              <li><span class="mt-list-icon">+</span><div>Deterministic baseline extraction (reliable without LLM)</div></li>
+              <li><span class="mt-list-icon">+</span><div>Optional LLM enhancement layer</div></li>
+              <li><span class="mt-list-icon">+</span><div>Human review interface for production use</div></li>
+              <li><span class="mt-list-icon">+</span><div>Documented unit conversion formulas</div></li>
+            </ul>
+          </div>
+
+          <div class="mt-subsection">
+            <div class="mt-subsection-title">Quality</div>
+            <ul class="mt-list">
+              <li><span class="mt-list-icon">+</span><div>Automated testing (unit, integration, visual regression)</div></li>
+              <li><span class="mt-list-icon">+</span><div>JSON Schema validation for all manifests</div></li>
+              <li><span class="mt-list-icon">+</span><div>Performance budgets (frame rate, load time)</div></li>
+              <li><span class="mt-list-icon">+</span><div>Accessibility compliance (keyboard navigation, screen readers)</div></li>
+            </ul>
+          </div>
+
+          <div class="mt-subsection">
+            <div class="mt-subsection-title">Documentation</div>
+            <ul class="mt-list">
+              <li><span class="mt-list-icon">+</span><div>Architecture decision records</div></li>
+              <li><span class="mt-list-icon">+</span><div>Manifest authoring guide</div></li>
+              <li><span class="mt-list-icon">+</span><div>API documentation per module</div></li>
+              <li><span class="mt-list-icon">+</span><div>Domain ontology expansion guides</div></li>
+            </ul>
+          </div>
+
+          <div class="mt-subsection">
+            <div class="mt-subsection-title">User Experience</div>
+            <ul class="mt-list">
+              <li><span class="mt-list-icon">+</span><div>Coherent visual design system</div></li>
+              <li><span class="mt-list-icon">+</span><div>Responsive layout for multiple devices</div></li>
+              <li><span class="mt-list-icon">+</span><div>Export capabilities (static HTML, video, images)</div></li>
+              <li><span class="mt-list-icon">+</span><div>Shareable URLs with state</div></li>
+            </ul>
+          </div>
+
+        </div>
+      </div>
+    </div>
+
+    <!-- MVP -->
+    <div class="mt-section">
+      <div class="mt-section-header" onclick="this.parentElement.classList.toggle('open')">
+        <div class="mt-section-title">
+          <span class="mt-section-icon">M</span>
+          MVP Scope
+        </div>
+        <span class="mt-toggle">&#x25BC;</span>
+      </div>
+      <div class="mt-section-content">
+        <div class="mt-section-inner">
+          <div class="mt-grid">
+            <div class="mt-card">
+              <div class="mt-card-title">Requirements (Shipped)</div>
+              <div class="mt-card-text">
+                Load manifest → render 3D scene<br>
+                Click entity → show source sentence<br>
+                Causality layout (left-to-right flow)<br>
+                Story mode (sequential reveal)<br>
+                PDF panel (side-by-side reference)
+              </div>
+            </div>
+            <div class="mt-card">
+              <div class="mt-card-title">Deferred</div>
+              <div class="mt-card-text">
+                Automatic LLM extraction<br>
+                Real physics simulation<br>
+                Advanced interaction modes<br>
+                Collaboration features<br>
+                Mobile optimization
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Tech Stack -->
+    <div class="mt-section">
+      <div class="mt-section-header" onclick="this.parentElement.classList.toggle('open')">
+        <div class="mt-section-title">
+          <span class="mt-section-icon">&lt;/&gt;</span>
+          Technology Stack
+        </div>
+        <span class="mt-toggle">&#x25BC;</span>
+      </div>
+      <div class="mt-section-content">
+        <div class="mt-section-inner">
+          <div class="mt-grid">
+            <div class="mt-card">
+              <div class="mt-card-title">3D Rendering</div>
+              <div class="mt-card-text">Three.js for scene management, camera controls, and mesh rendering.</div>
+            </div>
+            <div class="mt-card">
+              <div class="mt-card-title">Shaders</div>
+              <div class="mt-card-text">Custom GLSL (WebGL 2) for pearling deformation, membrane dynamics, and provenance highlighting.</div>
+            </div>
+            <div class="mt-card">
+              <div class="mt-card-title">PDF Display</div>
+              <div class="mt-card-text">PDF.js for side-by-side paper reference with synchronized highlighting.</div>
+            </div>
+            <div class="mt-card">
+              <div class="mt-card-title">Build System</div>
+              <div class="mt-card-text">Vite for fast development and optimized production builds.</div>
+            </div>
+            <div class="mt-card">
+              <div class="mt-card-title">Language</div>
+              <div class="mt-card-text">TypeScript for type safety and better tooling support.</div>
+            </div>
+            <div class="mt-card">
+              <div class="mt-card-title">Hosting</div>
+              <div class="mt-card-text">Vercel for static deployment with global CDN.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Footer -->
+    <div class="mt-footer">
+      <p>Based on Sturm et al., <em>Mol Biol Cell</em> 2025 &bull; <a href="https://portfolio-mito-deploy.vercel.app" target="_blank">Live Visualization</a></p>
+    </div>
+
+  </div>
+</div>

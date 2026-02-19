@@ -1,0 +1,38 @@
+{
+  "panelId": 9,
+  "title": "Mechanical Induction",
+  "paperFigure": "Figure 6",
+  "conditions": [
+    { "id": "untreated", "label": "Normal", "needleForce": "~1nN", "outcome": "local_pearling", "description": "Pearling at contact site" },
+    { "id": "fccp", "label": "FCCP-treated", "needleForce": "~1nN", "outcome": "fission", "description": "Cuts instead of pearling" },
+    { "id": "latB", "label": "LatB-treated", "needleForce": "~1nN", "outcome": "reduced", "description": "Reduced pearling response" }
+  ],
+  "measurements": {
+    "precision": "56nm",
+    "forceThreshold": "~1nN",
+    "responseTime": "<5s"
+  },
+  "content": {
+    "simple": {
+      "emoji": "📍",
+      "headline": "Poking mitochondria makes them pearl",
+      "analogy": "Like pressing your finger into a water balloon—the pressure creates bulges",
+      "keyNumber": { "value": "56nm", "label": "precision of mechanical probe" }
+    },
+    "standard": {
+      "mechanism": "Microneedle applies local mechanical stress (~1nN), triggering pearling at the contact point. This proves pearling can be mechanically induced, not just chemically.",
+      "findings": [
+        "Direct force triggers local pearling",
+        "FCCP blocks pearling → causes fission instead",
+        "Actin disruption reduces response"
+      ],
+      "methods": "Atomic force microscopy with glass microneedle"
+    },
+    "expert": {
+      "technicalDetail": "AFM microneedle (56nm precision) applies localized tension, exceeding the σ > κ/R² threshold at contact site. FCCP-treated mitochondria have reduced membrane potential and cannot maintain structural integrity.",
+      "statistics": "Force threshold ~1nN, response within 5s of contact",
+      "caveats": "In vitro manipulation; in vivo forces from motor proteins differ in magnitude and distribution.",
+      "citation": "Figure 6, Sturm et al."
+    }
+  }
+}

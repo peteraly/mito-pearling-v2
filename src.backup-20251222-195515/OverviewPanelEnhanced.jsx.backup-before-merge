@@ -1,0 +1,413 @@
+import { useState, useEffect } from 'react'
+
+// ============================================================================
+// VERBATIM PAPER TEXT - Direct quotes from Sturm et al. (2025) Figure 1
+// ============================================================================
+const paperText = {
+  morphology: {
+    verbatim: '"The shape of these pearls across cell types was highly conserved with an average width (i.e., cross-diameter) of 320–480 nm and peak-to-peak distance between pearls of 0.8–1.3 μm."',
+    figure: '1F-G',
+    figureTitle: 'Pearl morphology measurements'
+  },
+  duration: {
+    verbatim: '"Full cylinder-pearl-cylinder transitions occurred in as little as 2 s (0.5 Hz). Based on these dynamics, a typical confocal microscope (<0.2 Hz) would miss up to 27% of pearling events."',
+    figure: '1C',
+    figureTitle: 'Temporal dynamics'
+  },
+  mechanism: {
+    verbatim: '"Any cylindrical tube of membranes, including double membranes such as cellular membranes, will undergo a spontaneous shape transition when the energy stored by membrane stretching exceeds the elastic energy stored by membrane bending."',
+    figure: '1A',
+    figureTitle: 'Rayleigh-Plateau instability'
+  },
+  threshold: {
+    verbatim: '"The membrane can reach this threshold from 1) increased internal osmotic pressure, 2) increased external mechanical tension, or 3) reduced bending elasticity."',
+    figure: '1A'
+  }
+}
+
+// ============================================================================
+// FIGURE LINK COMPONENT
+// ============================================================================
+const FigureLink = ({ fig, title, children }) => {
+  const [show, setShow] = useState(false)
+  return (
+    <span style={{ position: 'relative', display: 'inline' }} onMouseEnter={() => setShow(true)} onMouseLeave={() => setShow(false)}>
+      <a href="https://doi.org/10.1091/mbc.E25-06-0302" target="_blank" rel="noopener noreferrer"
+        style={{ color: '#3b82f6', textDecoration: 'underline', cursor: 'pointer', fontWeight: '600', fontSize: '11px' }}>
+        {children || `Fig. ${fig}`}
+      </a>
+      {show && title && (
+        <div style={{ position: 'absolute', bottom: '100%', left: '50%', transform: 'translateX(-50%)', background: '#1e293b', color: 'white', padding: '6px 10px', borderRadius: '6px', fontSize: '10px', whiteSpace: 'nowrap', zIndex: 1000 }}>
+          📊 {title}
+        </div>
+      )}
+    </span>
+  )
+}
+
+// ============================================================================
+// CLICKABLE TERM
+// ============================================================================
+const Term = ({ color, onClick, type, children, setHovered }) => (
+  <span 
+    onClick={onClick} 
+    onMouseEnter={() => setHovered && setHovered(type)}
+    onMouseLeave={() => setHovered && setHovered(null)}
+    style={{ 
+      color: color || '#3b82f6', 
+      fontWeight: '600', 
+      cursor: onClick ? 'pointer' : 'default', 
+      borderBottom: `2px solid ${color || '#3b82f6'}`,
+      padding: '0 2px',
+      borderRadius: '2px',
+      transition: 'all 0.2s'
+    }}
+  >
+    {children}
+  </span>
+)
+
+// ============================================================================
+// MAIN COMPONENT
+// ============================================================================
+export default function OverviewPanelEnhanced({ mode = 'standard' }) {
+  const [animProgress, setAnimProgress] = useState(0)
+  const [isPlaying, setIsPlaying] = useState(true)
+  const [showCristae, setShowCristae] = useState(false)
+  const [infoTab, setInfoTab] = useState('paper')
+  const [hoveredTerm, setHoveredTerm] = useState(null)
+
+  // Animation loop
+  useEffect(() => {
+    if (!isPlaying) return
+    const interval = setInterval(() => {
+      setAnimProgress(p => (p + 1) % 100)
+    }, 50)
+    return () => clearInterval(interval)
+  }, [isPlaying])
+
+  // Calculate pearl state based on animation
+  const phase = animProgress < 33 ? 'tubule' : animProgress < 66 ? 'constricting' : 'pearled'
+  const pearlIntensity = animProgress < 33 ? 0 : animProgress < 66 ? (animProgress - 33) / 33 : 1
+
+  // Compact styles matching Panel 7
+  const s = {
+    container: { 
+      display: 'flex', 
+      gap: '12px', 
+      fontFamily: 'system-ui, sans-serif',
+      height: 'calc(100vh - 200px)',
+      maxHeight: '580px',
+      minHeight: '400px'
+    },
+    leftCol: { flex: '1 1 auto', display: 'flex', flexDirection: 'column', gap: '10px', minWidth: 0, overflow: 'hidden' },
+    rightCol: { width: '320px', flexShrink: 0, display: 'flex', flexDirection: 'column', overflow: 'hidden' },
+    card: { background: 'white', borderRadius: '12px', border: '1px solid #e2e8f0', overflow: 'hidden' },
+    cardHeader: { padding: '8px 12px', background: '#f8fafc', borderBottom: '1px solid #e2e8f0', display: 'flex', justifyContent: 'space-between', alignItems: 'center' },
+    cardTitle: { fontSize: '10px', fontWeight: '700', color: '#64748b', textTransform: 'uppercase', letterSpacing: '0.5px' },
+    scrollable: { flex: 1, overflowY: 'auto', minHeight: 0 },
+    tabs: { display: 'flex', gap: '2px', background: '#e2e8f0', borderRadius: '8px', padding: '3px' },
+    tab: (active) => ({ padding: '6px 10px', border: 'none', borderRadius: '6px', cursor: 'pointer', fontSize: '10px', fontWeight: '600', background: active ? '#3b82f6' : 'transparent', color: active ? 'white' : '#64748b', whiteSpace: 'nowrap' }),
+    meter: { display: 'flex', alignItems: 'center', gap: '8px', padding: '6px 10px', background: '#f8fafc', borderRadius: '6px', fontSize: '11px' },
+    dataRow: { display: 'flex', justifyContent: 'space-between', padding: '8px 12px', borderBottom: '1px solid #f1f5f9', fontSize: '12px' },
+    highlight: (active) => ({ background: active ? '#fef3c7' : 'transparent', transition: 'background 0.3s' })
+  }
+
+  return (
+    <div style={s.container}>
+      {/* LEFT COLUMN - Visualization */}
+      <div style={s.leftCol}>
+        {/* Controls Header */}
+        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexShrink: 0 }}>
+          <div style={{ fontSize: '14px', fontWeight: '700', color: '#1e293b' }}>The Pearling Transformation</div>
+          <div style={{ display: 'flex', gap: '6px', alignItems: 'center' }}>
+            <button onClick={() => setIsPlaying(!isPlaying)} style={{ padding: '6px 12px', border: '1px solid #e2e8f0', borderRadius: '6px', background: 'white', cursor: 'pointer', fontSize: '12px' }}>
+              {isPlaying ? '❚❚' : '▶'}
+            </button>
+            <span style={{ fontSize: '11px', color: '#64748b' }}>{animProgress}%</span>
+          </div>
+        </div>
+
+        {/* Main Visualization Card */}
+        <div style={{ ...s.card, flex: 1, display: 'flex', flexDirection: 'column' }}>
+          <div style={s.cardHeader}>
+            <span style={s.cardTitle}>Mitochondrial Tubule → Pearl Transition</span>
+            <div style={{ display: 'flex', gap: '8px', fontSize: '10px' }}>
+              <span style={{ color: phase === 'tubule' ? '#22c55e' : '#94a3b8' }}>● Tubule</span>
+              <span style={{ color: phase === 'constricting' ? '#f59e0b' : '#94a3b8' }}>◐ Constricting</span>
+              <span style={{ color: phase === 'pearled' ? '#ef4444' : '#94a3b8' }}>○ Pearled</span>
+            </div>
+          </div>
+          
+          {/* SVG Visualization */}
+          <div style={{ flex: 1, display: 'flex', alignItems: 'center', justifyContent: 'center', padding: '20px', background: '#0f172a' }}>
+            <svg viewBox="0 0 400 120" style={{ width: '100%', maxWidth: '500px' }}>
+              {/* Outer membrane */}
+              <path
+                d={pearlIntensity < 0.5 
+                  ? "M 50 40 Q 125 40, 200 40 Q 275 40, 350 40 L 350 80 Q 275 80, 200 80 Q 125 80, 50 80 Z"
+                  : `M 50 ${40 - pearlIntensity * 15} Q 100 ${60 + pearlIntensity * 10}, 125 ${40 - pearlIntensity * 10} Q 150 ${30 - pearlIntensity * 5}, 200 ${40 - pearlIntensity * 15} Q 250 ${30 - pearlIntensity * 5}, 275 ${40 - pearlIntensity * 10} Q 300 ${60 + pearlIntensity * 10}, 350 ${40 - pearlIntensity * 15} L 350 ${80 + pearlIntensity * 15} Q 300 ${60 - pearlIntensity * 10}, 275 ${80 + pearlIntensity * 10} Q 250 ${90 + pearlIntensity * 5}, 200 ${80 + pearlIntensity * 15} Q 150 ${90 + pearlIntensity * 5}, 125 ${80 + pearlIntensity * 10} Q 100 ${60 - pearlIntensity * 10}, 50 ${80 + pearlIntensity * 15} Z`
+                }
+                fill="none"
+                stroke={hoveredTerm === 'width' ? '#fbbf24' : '#22c55e'}
+                strokeWidth="3"
+                style={{ transition: 'all 0.3s' }}
+              />
+              
+              {/* Inner membrane / Cristae */}
+              {showCristae && (
+                <>
+                  <ellipse cx="125" cy="60" rx={15 + pearlIntensity * 10} ry={12 + pearlIntensity * 8} fill="none" stroke="#4ade80" strokeWidth="1.5" strokeDasharray="3,2" />
+                  <ellipse cx="200" cy="60" rx={15 + pearlIntensity * 10} ry={12 + pearlIntensity * 8} fill="none" stroke="#4ade80" strokeWidth="1.5" strokeDasharray="3,2" />
+                  <ellipse cx="275" cy="60" rx={15 + pearlIntensity * 10} ry={12 + pearlIntensity * 8} fill="none" stroke="#4ade80" strokeWidth="1.5" strokeDasharray="3,2" />
+                </>
+              )}
+              
+              {/* Dimension annotations */}
+              {pearlIntensity > 0.5 && (
+                <>
+                  {/* Width annotation */}
+                  <line x1="115" y1="95" x2="135" y2="95" stroke={hoveredTerm === 'width' ? '#fbbf24' : '#94a3b8'} strokeWidth="1" />
+                  <text x="125" y="108" fill={hoveredTerm === 'width' ? '#fbbf24' : '#94a3b8'} fontSize="9" textAnchor="middle">320-480nm</text>
+                  
+                  {/* Spacing annotation */}
+                  <line x1="125" y1="25" x2="200" y2="25" stroke={hoveredTerm === 'spacing' ? '#fbbf24' : '#94a3b8'} strokeWidth="1" />
+                  <text x="162" y="18" fill={hoveredTerm === 'spacing' ? '#fbbf24' : '#94a3b8'} fontSize="9" textAnchor="middle">0.8-1.3μm</text>
+                </>
+              )}
+              
+              {/* Phase label */}
+              <text x="200" y="115" fill="#64748b" fontSize="10" textAnchor="middle" fontWeight="600">
+                {phase === 'tubule' ? 'Cylindrical Tubule' : phase === 'constricting' ? 'Constricting...' : 'Pearled State'}
+              </text>
+            </svg>
+          </div>
+
+          {/* Controls */}
+          <div style={{ padding: '10px 12px', borderTop: '1px solid #e2e8f0', display: 'flex', gap: '12px', alignItems: 'center' }}>
+            <label style={{ display: 'flex', alignItems: 'center', gap: '6px', fontSize: '11px', cursor: 'pointer' }}>
+              <input type="checkbox" checked={showCristae} onChange={(e) => setShowCristae(e.target.checked)} />
+              Show cristae
+            </label>
+          </div>
+        </div>
+
+        {/* Metrics Row */}
+        <div style={{ display: 'flex', gap: '8px', flexShrink: 0 }}>
+          <div style={{ ...s.meter, flex: 1, ...s.highlight(hoveredTerm === 'width') }}>
+            <span style={{ fontWeight: '700', color: '#22c55e' }}>320-480nm</span>
+            <span style={{ color: '#64748b' }}>Pearl Width</span>
+          </div>
+          <div style={{ ...s.meter, flex: 1, ...s.highlight(hoveredTerm === 'spacing') }}>
+            <span style={{ fontWeight: '700', color: '#3b82f6' }}>0.8-1.3μm</span>
+            <span style={{ color: '#64748b' }}>Spacing</span>
+          </div>
+          <div style={{ ...s.meter, flex: 1, ...s.highlight(hoveredTerm === 'duration') }}>
+            <span style={{ fontWeight: '700', color: '#f59e0b' }}>2-120s</span>
+            <span style={{ color: '#64748b' }}>Duration</span>
+          </div>
+        </div>
+      </div>
+
+      {/* RIGHT COLUMN - Text Panel */}
+      <div style={s.rightCol}>
+        <div style={{ ...s.card, flex: 1, display: 'flex', flexDirection: 'column' }}>
+          {/* Tab Buttons */}
+          <div style={{ padding: '8px', borderBottom: '1px solid #e2e8f0', flexShrink: 0 }}>
+            <div style={s.tabs}>
+              <button onClick={() => setInfoTab('paper')} style={s.tab(infoTab === 'paper')}>📖 Paper</button>
+              <button onClick={() => setInfoTab('data')} style={s.tab(infoTab === 'data')}>📊 Data</button>
+              <button onClick={() => setInfoTab('legend')} style={s.tab(infoTab === 'legend')}>🔍 Legend</button>
+              <button onClick={() => setInfoTab('info')} style={s.tab(infoTab === 'info')}>🔬 Info</button>
+              <button onClick={() => setInfoTab('qa')} style={s.tab(infoTab === 'qa')}>❓ Q&A</button>
+            </div>
+          </div>
+
+          {/* Tab Content */}
+          <div style={s.scrollable}>
+            {/* PAPER TAB */}
+            {infoTab === 'paper' && (
+              <div style={{ padding: '12px' }}>
+                <div style={{ fontSize: '13px', fontWeight: '700', color: '#1e293b', marginBottom: '4px' }}>
+                  📖 The Rayleigh-Plateau Instability
+                </div>
+                <div style={{ fontSize: '10px', color: '#64748b', marginBottom: '12px' }}>
+                  Sturm et al., MBoC 2025 — <FigureLink fig="1A-G" title="Morphology & dynamics" />
+                </div>
+
+                <div style={{ padding: '8px 10px', background: '#fef3c7', borderRadius: '6px', marginBottom: '12px', fontSize: '10px', color: '#92400e' }}>
+                  💡 <strong>Tip:</strong> Hover colored terms to highlight them in the visualization.
+                </div>
+
+                <div style={{ fontSize: '11px', color: '#374151', lineHeight: '1.6' }}>
+                  <div style={{ fontSize: '10px', fontWeight: '700', color: '#0369a1', letterSpacing: '0.5px', marginBottom: '6px' }}>MORPHOLOGY</div>
+                  <p style={{ margin: '0 0 12px 0' }}>
+                    Mitochondria transition from cylindrical tubules to "beads-on-a-string" morphology. 
+                    <Term color="#22c55e" type="width" setHovered={setHoveredTerm}>Pearl width</Term> is conserved at 320–480 nm, 
+                    with <Term color="#3b82f6" type="spacing" setHovered={setHoveredTerm}>spacing</Term> of 0.8–1.3 μm 
+                    (n=13-25 events per cell type).
+                  </p>
+
+                  <div style={{ fontSize: '10px', fontWeight: '700', color: '#ea580c', letterSpacing: '0.5px', marginTop: '14px', marginBottom: '6px' }}>TEMPORAL DYNAMICS</div>
+                  <p style={{ margin: '0 0 12px 0' }}>
+                    Full transitions occur in as little as <Term color="#f59e0b" type="duration" setHovered={setHoveredTerm}>2 seconds</Term>. 
+                    Events last 5s to 2min. Confocal microscopes (&lt;0.2 Hz) miss up to <strong>27%</strong> of events.
+                  </p>
+
+                  <div style={{ fontSize: '10px', fontWeight: '700', color: '#7c3aed', letterSpacing: '0.5px', marginTop: '14px', marginBottom: '6px' }}>INSTABILITY MECHANISM</div>
+                  <p style={{ margin: '0 0 12px 0' }}>
+                    Pearling occurs when <Term color="#8b5cf6" type="tension" setHovered={setHoveredTerm}>membrane tension</Term> (σ) 
+                    exceeds <Term color="#8b5cf6" type="bending" setHovered={setHoveredTerm}>bending modulus</Term> (κ) divided by R²:
+                  </p>
+                  <div style={{ fontFamily: 'serif', fontSize: '14px', textAlign: 'center', margin: '10px 0', padding: '10px', background: '#f8fafc', borderRadius: '6px' }}>
+                    <strong>σ &gt; κ/R²</strong>
+                  </div>
+                  <p style={{ margin: '0 0 12px 0', fontSize: '10px', color: '#64748b' }}>
+                    Threshold reached via: (1) osmotic pressure, (2) mechanical tension, or (3) reduced elasticity.
+                  </p>
+
+                  <div style={{ padding: '10px', background: '#ecfdf5', borderRadius: '6px', marginTop: '14px', borderLeft: '3px solid #22c55e' }}>
+                    <div style={{ fontSize: '9px', fontWeight: '700', color: '#166534', marginBottom: '4px' }}>📌 KEY FINDING</div>
+                    <div style={{ fontSize: '10px', color: '#166534', lineHeight: '1.4' }}>
+                      <strong>Any membrane tube</strong> undergoes spontaneous shape transition when stretching energy exceeds bending energy.
+                    </div>
+                  </div>
+                </div>
+
+                <div style={{ marginTop: '12px', padding: '8px', background: '#f8fafc', borderRadius: '6px', fontSize: '9px', color: '#64748b', borderLeft: '2px solid #3b82f6' }}>
+                  <strong>Source:</strong> Sturm et al., Mol Biol Cell (2025) — <a href="https://doi.org/10.1091/mbc.E25-06-0302" target="_blank" rel="noopener noreferrer" style={{ color: '#3b82f6' }}>DOI</a>
+                </div>
+              </div>
+            )}
+
+            {/* DATA TAB */}
+            {infoTab === 'data' && (
+              <div style={{ padding: '12px' }}>
+                <div style={{ fontSize: '13px', fontWeight: '700', color: '#1e293b', marginBottom: '12px' }}>📊 Quantitative Measurements</div>
+                
+                <div style={s.dataRow}>
+                  <span style={{ color: '#64748b' }}>Pearl width</span>
+                  <span style={{ fontWeight: '600' }}>320–480 nm</span>
+                </div>
+                <div style={s.dataRow}>
+                  <span style={{ color: '#64748b' }}>Peak-to-peak spacing</span>
+                  <span style={{ fontWeight: '600' }}>0.8–1.3 μm</span>
+                </div>
+                <div style={s.dataRow}>
+                  <span style={{ color: '#64748b' }}>Min transition time</span>
+                  <span style={{ fontWeight: '600' }}>2 seconds</span>
+                </div>
+                <div style={s.dataRow}>
+                  <span style={{ color: '#64748b' }}>Duration range</span>
+                  <span style={{ fontWeight: '600' }}>5s – 2min</span>
+                </div>
+                <div style={s.dataRow}>
+                  <span style={{ color: '#64748b' }}>Missed by confocal</span>
+                  <span style={{ fontWeight: '600' }}>27%</span>
+                </div>
+                <div style={s.dataRow}>
+                  <span style={{ color: '#64748b' }}>Sample size</span>
+                  <span style={{ fontWeight: '600' }}>n=13-25 per cell type</span>
+                </div>
+
+                <div style={{ marginTop: '12px', padding: '10px', background: '#f8fafc', borderRadius: '6px', fontSize: '10px', color: '#64748b' }}>
+                  <strong>Methods:</strong> SOLS microscopy at 2 Hz (2 vol/s), 3D imaging with minimal phototoxicity.
+                </div>
+              </div>
+            )}
+
+            {/* LEGEND TAB */}
+            {infoTab === 'legend' && (
+              <div style={{ padding: '12px' }}>
+                <div style={{ fontSize: '13px', fontWeight: '700', color: '#1e293b', marginBottom: '12px' }}>🔍 Visualization Legend</div>
+                
+                <div style={{ marginBottom: '12px' }}>
+                  <div style={{ fontSize: '10px', fontWeight: '700', color: '#64748b', marginBottom: '6px' }}>MEMBRANE</div>
+                  <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '6px' }}>
+                    <div style={{ width: '24px', height: '3px', background: '#22c55e', borderRadius: '2px' }}></div>
+                    <span style={{ fontSize: '11px' }}>Outer mitochondrial membrane (OMM)</span>
+                  </div>
+                  <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '6px' }}>
+                    <div style={{ width: '24px', height: '2px', background: '#4ade80', borderRadius: '2px', borderStyle: 'dashed' }}></div>
+                    <span style={{ fontSize: '11px' }}>Inner membrane / cristae (when enabled)</span>
+                  </div>
+                </div>
+
+                <div style={{ marginBottom: '12px' }}>
+                  <div style={{ fontSize: '10px', fontWeight: '700', color: '#64748b', marginBottom: '6px' }}>PHASES</div>
+                  <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '4px' }}>
+                    <span style={{ color: '#22c55e' }}>●</span>
+                    <span style={{ fontSize: '11px' }}>Tubule (0-33%)</span>
+                  </div>
+                  <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '4px' }}>
+                    <span style={{ color: '#f59e0b' }}>◐</span>
+                    <span style={{ fontSize: '11px' }}>Constricting (33-66%)</span>
+                  </div>
+                  <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '4px' }}>
+                    <span style={{ color: '#ef4444' }}>○</span>
+                    <span style={{ fontSize: '11px' }}>Pearled (66-100%)</span>
+                  </div>
+                </div>
+
+                <div>
+                  <div style={{ fontSize: '10px', fontWeight: '700', color: '#64748b', marginBottom: '6px' }}>ANNOTATIONS</div>
+                  <div style={{ fontSize: '11px', color: '#64748b', lineHeight: '1.5' }}>
+                    Dimension labels appear when pearling &gt;50%. Yellow highlight indicates term being hovered in text.
+                  </div>
+                </div>
+              </div>
+            )}
+
+            {/* INFO TAB */}
+            {infoTab === 'info' && (
+              <div style={{ padding: '12px' }}>
+                <div style={{ fontSize: '13px', fontWeight: '700', color: '#1e293b', marginBottom: '12px' }}>🔬 Technical Details</div>
+                
+                <div style={{ marginBottom: '12px' }}>
+                  <div style={{ fontSize: '10px', fontWeight: '700', color: '#64748b', marginBottom: '6px' }}>IMAGING METHOD</div>
+                  <div style={{ fontSize: '11px', lineHeight: '1.5', color: '#374151' }}>
+                    Single-objective light-sheet (SOLS) microscopy, also known as "Snouty" (Millett-Sikking and York, 2019). 
+                    Images whole-cell mitochondrial networks in 3D at 2 Hz with minimal phototoxicity.
+                  </div>
+                </div>
+
+                <div style={{ marginBottom: '12px' }}>
+                  <div style={{ fontSize: '10px', fontWeight: '700', color: '#64748b', marginBottom: '6px' }}>CELL TYPES STUDIED</div>
+                  <div style={{ fontSize: '11px', lineHeight: '1.5', color: '#374151' }}>
+                    U2OS, HEK293, COS7, RPE1, Jurkat, primary human CD8 T-cells, primary fibroblasts, iPSC-derived neurons, budding yeast.
+                  </div>
+                </div>
+
+                <div>
+                  <div style={{ fontSize: '10px', fontWeight: '700', color: '#64748b', marginBottom: '6px' }}>MARKERS USED</div>
+                  <div style={{ fontSize: '11px', lineHeight: '1.5', color: '#374151' }}>
+                    COX8a-mEmerald, COX8a-StayGold (IMM), pre-COX4-mNeonGreen (yeast), Mito-R-GECO1 (Ca²⁺).
+                  </div>
+                </div>
+              </div>
+            )}
+
+            {/* Q&A TAB */}
+            {infoTab === 'qa' && (
+              <div style={{ padding: '12px' }}>
+                <div style={{ fontSize: '13px', fontWeight: '700', color: '#1e293b', marginBottom: '12px' }}>❓ Questions & Answers</div>
+                
+                {[
+                  { q: "Why 'pearling' and not 'beading'?", a: "The term comes from the Rayleigh-Plateau instability in physics, where cylindrical fluid columns break into 'pearls'. This connects the biological phenomenon to its physical mechanism." },
+                  { q: "Is pearling the same as fission?", a: "No! Pearling is a shape change where tubules remain connected by thin membrane tethers. Fission is complete severing. FRAP shows >70% of pearls maintain matrix connectivity." },
+                  { q: "Why do mitochondria pearl spontaneously?", a: "Random fluctuations in Ca²⁺ (Class I) or cytoskeletal pulling forces (Class II) can temporarily push membrane tension above the instability threshold." },
+                  { q: "Is pearling bad for the cell?", a: "Not necessarily. It's a transient, reversible shape change that may help buffer ionic flux or respond to mechanical stress. Persistent pearling may indicate dysfunction." }
+                ].map((item, i) => (
+                  <div key={i} style={{ marginBottom: '12px', padding: '10px', background: '#f8fafc', borderRadius: '6px' }}>
+                    <div style={{ fontSize: '11px', fontWeight: '700', color: '#1e293b', marginBottom: '4px' }}>Q: {item.q}</div>
+                    <div style={{ fontSize: '10px', color: '#64748b', lineHeight: '1.5' }}>A: {item.a}</div>
+                  </div>
+                ))}
+              </div>
+            )}
+          </div>
+        </div>
+      </div>
+    </div>
+  )
+}

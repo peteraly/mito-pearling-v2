@@ -1,0 +1,1736 @@
+{
+  "timestamp": "2026-01-10T01:40:28.897Z",
+  "total": 1,
+  "passed": 1,
+  "warned": 0,
+  "failed": 0,
+  "avgDuration": 91532,
+  "results": [
+    {
+      "paperId": "nervous-system",
+      "status": "pass",
+      "duration": 91532,
+      "stages": {
+        "extract": {
+          "status": "pass",
+          "duration": 272,
+          "contentLength": 1955,
+          "sections": 3,
+          "figures": 2
+        },
+        "generate": {
+          "status": "pass",
+          "duration": 91258,
+          "panelCount": 6
+        },
+        "validate": {
+          "status": "pass",
+          "duration": 0,
+          "validPanels": 6,
+          "totalPanels": 6,
+          "errors": [],
+          "warnings": []
+        }
+      },
+      "panelCount": 6,
+      "panels": [
+        {
+          "panelId": 1,
+          "title": "Brain Regional Organization",
+          "paperFigure": "Figure 1",
+          "vizType": "structure_diagram",
+          "visualizationType": "anatomy_diagram",
+          "color": "#3b82f6",
+          "icon": "🧠",
+          "concept": {
+            "summary": "The human brain consists of three main regions with distinct sizes and functions: the large cerebrum for cognitive functions, the cerebellum for motor coordination, and the brainstem for vital functions.",
+            "keyConcepts": [
+              "Regional brain anatomy",
+              "Functional specialization",
+              "Relative brain volumes"
+            ],
+            "dataPoints": [
+              {
+                "label": "Cerebrum volume percentage",
+                "value": 80,
+                "unit": "%",
+                "source": "Figure 1, anatomical proportions"
+              },
+              {
+                "label": "Number of main brain regions",
+                "value": 3,
+                "unit": "regions",
+                "source": "Figure 1, structural overview"
+              },
+              {
+                "label": "Cerebellum position",
+                "value": "posterior-inferior",
+                "unit": "anatomical location",
+                "source": "Figure 1, sagittal view"
+              }
+            ]
+          },
+          "elements": [
+            {
+              "id": "cerebrum",
+              "label": "Cerebrum",
+              "description": "Controls memory, language, consciousness, and higher-order thinking",
+              "shape": "irregular",
+              "type": "shape",
+              "color": "#6b93d6",
+              "position": {
+                "x": 0.5,
+                "y": 0.35
+              },
+              "size": {
+                "width": 0.65,
+                "height": 0.45
+              },
+              "tooltip": "Controls memory, language, consciousness, and higher-order thinking",
+              "source": "Figure 1",
+              "interactive": true
+            },
+            {
+              "id": "cerebellum",
+              "label": "Cerebellum",
+              "description": "Coordinates movement, balance, and motor learning",
+              "shape": "oval",
+              "type": "shape",
+              "color": "#8b5cf6",
+              "position": {
+                "x": 0.7,
+                "y": 0.75
+              },
+              "size": {
+                "width": 0.25,
+                "height": 0.2
+              },
+              "tooltip": "Coordinates movement, balance, and motor learning",
+              "source": "Figure 1",
+              "interactive": true
+            },
+            {
+              "id": "brainstem",
+              "label": "Brainstem",
+              "description": "Controls breathing, heart rate, and other essential life functions",
+              "shape": "oval",
+              "type": "shape",
+              "color": "#f97316",
+              "position": {
+                "x": 0.4,
+                "y": 0.8
+              },
+              "size": {
+                "width": 0.12,
+                "height": 0.25
+              },
+              "tooltip": "Controls breathing, heart rate, and other essential life functions",
+              "source": "Figure 1",
+              "interactive": true
+            },
+            {
+              "id": "spinal_cord",
+              "label": "Spinal Cord",
+              "description": "Transmits signals between brain and body",
+              "shape": "tubular",
+              "type": "shape",
+              "color": "#64748b",
+              "position": {
+                "x": 0.4,
+                "y": 0.95
+              },
+              "size": {
+                "width": 0.08,
+                "height": 0.1
+              },
+              "tooltip": "Transmits signals between brain and body",
+              "source": "Figure 1",
+              "interactive": true
+            }
+          ],
+          "interactions": [
+            {
+              "trigger": "click",
+              "target": "cerebrum",
+              "action": "Highlight region and display detailed cognitive functions"
+            },
+            {
+              "trigger": "click",
+              "target": "cerebellum",
+              "action": "Show motor coordination pathways and folded structure details"
+            },
+            {
+              "trigger": "click",
+              "target": "brainstem",
+              "action": "Display vital function controls and spinal connections"
+            },
+            {
+              "trigger": "hover",
+              "target": "all",
+              "action": "Show region name and primary functions"
+            }
+          ],
+          "svgDescription": "3D anatomical diagram of the human brain in sagittal view showing cerebrum (largest region, blue-gray color, occupying top 80% of brain), cerebellum (smaller, purple, positioned at lower back, with characteristic folded texture), and brainstem (orange, narrow vertical structure connecting to spinal cord). Include clear labels with leader lines, proportional sizing based on actual brain volumes, and subtle shading to show 3D depth.",
+          "interactiveElements": [
+            "Click on each region to highlight and show detailed information",
+            "Hover to display region names and basic functions"
+          ],
+          "data": {
+            "description": "3D anatomical diagram of the human brain in sagittal view showing cerebrum (largest region, blue-gray color, occupying top 80% of brain), cerebellum (smaller, purple, positioned at lower back, with characteristic folded texture), and brainstem (orange, narrow vertical structure connecting to spinal cord). Include clear labels with leader lines, proportional sizing based on actual brain volumes, and subtle shading to show 3D depth.",
+            "elements": [
+              "Cerebrum: largest brain region",
+              "Cerebellum: coordinates movement and balance",
+              "Brainstem: connects to spinal cord, controls vital functions"
+            ],
+            "interactive": [
+              "Click on each region to highlight and show detailed information",
+              "Hover to display region names and basic functions"
+            ],
+            "type": "biological_structure",
+            "structures": [
+              {
+                "id": "main",
+                "label": "Main Structure",
+                "color": "#3b82f6"
+              },
+              {
+                "id": "component1",
+                "label": "Component 1",
+                "color": "#22c55e"
+              },
+              {
+                "id": "component2",
+                "label": "Component 2",
+                "color": "#f59e0b"
+              }
+            ],
+            "normalized": {
+              "elements": [
+                {
+                  "id": "cerebrum",
+                  "label": "Cerebrum",
+                  "description": "Controls memory, language, consciousness, and higher-order thinking",
+                  "shape": "irregular",
+                  "type": "shape",
+                  "color": "#6b93d6",
+                  "position": {
+                    "x": 0.5,
+                    "y": 0.35
+                  },
+                  "size": {
+                    "width": 0.65,
+                    "height": 0.45
+                  },
+                  "tooltip": "Controls memory, language, consciousness, and higher-order thinking",
+                  "source": "Figure 1",
+                  "interactive": true
+                },
+                {
+                  "id": "cerebellum",
+                  "label": "Cerebellum",
+                  "description": "Coordinates movement, balance, and motor learning",
+                  "shape": "oval",
+                  "type": "shape",
+                  "color": "#8b5cf6",
+                  "position": {
+                    "x": 0.7,
+                    "y": 0.75
+                  },
+                  "size": {
+                    "width": 0.25,
+                    "height": 0.2
+                  },
+                  "tooltip": "Coordinates movement, balance, and motor learning",
+                  "source": "Figure 1",
+                  "interactive": true
+                },
+                {
+                  "id": "brainstem",
+                  "label": "Brainstem",
+                  "description": "Controls breathing, heart rate, and other essential life functions",
+                  "shape": "oval",
+                  "type": "shape",
+                  "color": "#f97316",
+                  "position": {
+                    "x": 0.4,
+                    "y": 0.8
+                  },
+                  "size": {
+                    "width": 0.12,
+                    "height": 0.25
+                  },
+                  "tooltip": "Controls breathing, heart rate, and other essential life functions",
+                  "source": "Figure 1",
+                  "interactive": true
+                },
+                {
+                  "id": "spinal_cord",
+                  "label": "Spinal Cord",
+                  "description": "Transmits signals between brain and body",
+                  "shape": "tubular",
+                  "type": "shape",
+                  "color": "#64748b",
+                  "position": {
+                    "x": 0.4,
+                    "y": 0.95
+                  },
+                  "size": {
+                    "width": 0.08,
+                    "height": 0.1
+                  },
+                  "tooltip": "Transmits signals between brain and body",
+                  "source": "Figure 1",
+                  "interactive": true
+                }
+              ],
+              "connections": []
+            }
+          },
+          "content": {
+            "simple": {
+              "emoji": "🧠",
+              "headline": "The brain has three main parts that work together like a control center for your body.",
+              "analogy": "Like a computer with a main processor (cerebrum), a motion controller (cerebellum), and power supply (brainstem).",
+              "keyNumber": {
+                "value": "80 %",
+                "label": "Cerebrum volume percentage"
+              },
+              "showElements": [
+                "cerebrum",
+                "cerebellum",
+                "brainstem"
+              ],
+              "hideStats": true
+            },
+            "standard": {
+              "mechanism": "The cerebrum occupies the largest portion of brain volume and handles complex cognitive tasks. The cerebellum, despite being smaller, contains more neurons than the rest of the brain and fine-tunes motor control. The brainstem serves as the critical junction connecting higher brain centers to the spinal cord.",
+              "findings": [
+                "Cerebrum represents approximately 80% of total brain volume",
+                "Cerebellum coordinates movement and balance through extensive neural connections",
+                "Brainstem controls essential autonomic functions including breathing and heart rate"
+              ],
+              "methods": "",
+              "showElements": [
+                "cerebrum",
+                "cerebellum",
+                "brainstem",
+                "spinal_cord"
+              ],
+              "showStats": "basic"
+            },
+            "expert": {
+              "technicalDetail": "The tripartite organization of the brain reflects evolutionary development and functional specialization. The cerebrum, comprising telencephalon and diencephalon, demonstrates the highest degree of cortical folding and neural complexity. The cerebellum exhibits a distinct cytoarchitecture with Purkinje cells and parallel fiber organization optimized for motor learning algorithms. The brainstem integrates ascending sensory pathways and descending motor pathways while housing nuclei for cranial nerves and autonomic regulation.",
+              "statistics": "Anatomical proportions derived from sagittal sectional analysis showing regional volume distributions and connectivity patterns as illustrated in neuroanatomical references.",
+              "caveats": "Individual variations in regional proportions exist, and functional boundaries between regions involve complex interconnected networks rather than discrete separations.",
+              "citation": "Figure 1",
+              "showElements": [
+                "cerebrum",
+                "cerebellum",
+                "brainstem",
+                "spinal_cord"
+              ],
+              "showStats": "full"
+            }
+          },
+          "connections": []
+        },
+        {
+          "panelId": 2,
+          "title": "Neural Network Complexity",
+          "paperFigure": "fig2",
+          "vizType": "network",
+          "visualizationType": "network_graph",
+          "color": "#3b82f6",
+          "icon": "🧠",
+          "concept": {
+            "summary": "Interactive network visualization showing the distribution and connectivity patterns of 86 billion neurons across major brain regions.",
+            "keyConcepts": [
+              "neuronal distribution",
+              "synaptic connectivity",
+              "brain region architecture"
+            ],
+            "dataPoints": [
+              {
+                "label": "Total neurons",
+                "value": 86000000000,
+                "unit": "neurons",
+                "source": "Abstract, Brain Structure and Function paper"
+              },
+              {
+                "label": "Total synapses",
+                "value": 100000000000000,
+                "unit": "synaptic connections",
+                "source": "Abstract, Brain Structure and Function paper"
+              },
+              {
+                "label": "Cerebrum neurons",
+                "value": 16000000000,
+                "unit": "neurons",
+                "source": "fig2, Brain Structure and Function paper"
+              },
+              {
+                "label": "Cerebellum neurons",
+                "value": 69000000000,
+                "unit": "neurons",
+                "source": "fig2, Brain Structure and Function paper"
+              }
+            ]
+          },
+          "elements": [
+            {
+              "id": "cerebrum_cluster",
+              "type": "shape",
+              "label": "Cerebrum Network",
+              "position": {
+                "x": 0.3,
+                "y": 0.2
+              },
+              "size": {
+                "width": 0.4,
+                "height": 0.5
+              },
+              "color": "#3b82f6",
+              "interactive": true,
+              "tooltip": "16 billion neurons, controls memory, language, and consciousness",
+              "source": "Abstract, Brain Structure and Function paper"
+            },
+            {
+              "id": "cerebellum_cluster",
+              "type": "shape",
+              "label": "Cerebellum Network",
+              "position": {
+                "x": 0.7,
+                "y": 0.6
+              },
+              "size": {
+                "width": 0.25,
+                "height": 0.3
+              },
+              "color": "#8b5cf6",
+              "interactive": true,
+              "tooltip": "69 billion neurons, highest neuronal density in brain",
+              "source": "Abstract, Brain Structure and Function paper"
+            },
+            {
+              "id": "brainstem_cluster",
+              "type": "shape",
+              "label": "Brainstem Network",
+              "position": {
+                "x": 0.4,
+                "y": 0.8
+              },
+              "size": {
+                "width": 0.15,
+                "height": 0.15
+              },
+              "color": "#f59e0b",
+              "interactive": true,
+              "tooltip": "Controls vital functions and neural communication pathways",
+              "source": "Abstract, Brain Structure and Function paper"
+            },
+            {
+              "id": "neuron_sample",
+              "type": "shape",
+              "label": "Individual Neuron",
+              "position": {
+                "x": 0.1,
+                "y": 0.1
+              },
+              "size": {
+                "width": 0.03,
+                "height": 0.03
+              },
+              "color": "#22c55e",
+              "interactive": true,
+              "tooltip": "Basic unit of neural computation and information processing",
+              "source": "fig2, Brain Structure and Function paper"
+            }
+          ],
+          "interactions": [
+            {
+              "trigger": "slider",
+              "target": "all_clusters",
+              "action": "Zoom from single neuron to whole-brain connectivity patterns"
+            },
+            {
+              "trigger": "click",
+              "target": "cerebrum_cluster",
+              "action": "Highlight local connectivity patterns and synaptic density"
+            },
+            {
+              "trigger": "hover",
+              "target": "connections",
+              "action": "Show animated data flow and connection strength visualization"
+            }
+          ],
+          "svgDescription": "Interactive network visualization showing clusters of interconnected nodes representing neurons in different brain regions. Cerebrum cluster (largest, blue nodes), cerebellum cluster (dense purple nodes), brainstem cluster (smaller orange nodes). Connection lines between nodes represent synapses, with line thickness indicating connection strength. Include animated data flow along connections and scalable view from single neurons to whole-brain connectivity patterns.",
+          "interactiveElements": [
+            "Zoom from single neuron to brain region level",
+            "Toggle connection density visualization",
+            "Click nodes to highlight local connectivity patterns"
+          ],
+          "data": {
+            "description": "Interactive network visualization showing clusters of interconnected nodes representing neurons in different brain regions. Cerebrum cluster (largest, blue nodes), cerebellum cluster (dense purple nodes), brainstem cluster (smaller orange nodes). Connection lines between nodes represent synapses, with line thickness indicating connection strength. Include animated data flow along connections and scalable view from single neurons to whole-brain connectivity patterns.",
+            "elements": [
+              "86 billion total neurons",
+              "100 trillion synapses",
+              "Region-specific neuron densities",
+              "Synaptic connectivity patterns"
+            ],
+            "interactive": [
+              "Zoom from single neuron to brain region level",
+              "Toggle connection density visualization",
+              "Click nodes to highlight local connectivity patterns"
+            ],
+            "type": "network",
+            "nodes": [
+              {
+                "id": "start",
+                "label": "Start",
+                "x": 50,
+                "y": 100
+              },
+              {
+                "id": "process",
+                "label": "Process",
+                "x": 200,
+                "y": 100
+              },
+              {
+                "id": "end",
+                "label": "End",
+                "x": 350,
+                "y": 100
+              }
+            ],
+            "edges": [
+              {
+                "from": "start",
+                "to": "process"
+              },
+              {
+                "from": "process",
+                "to": "end"
+              }
+            ],
+            "normalized": {
+              "nodes": [
+                {
+                  "id": "start",
+                  "label": "Start",
+                  "size": "medium",
+                  "color": null,
+                  "x": 50,
+                  "y": 100
+                },
+                {
+                  "id": "process",
+                  "label": "Process",
+                  "size": "medium",
+                  "color": null,
+                  "x": 200,
+                  "y": 100
+                },
+                {
+                  "id": "end",
+                  "label": "End",
+                  "size": "medium",
+                  "color": null,
+                  "x": 350,
+                  "y": 100
+                }
+              ],
+              "edges": [
+                {
+                  "id": "edge-0",
+                  "from": "start",
+                  "to": "process",
+                  "weight": 1,
+                  "label": ""
+                },
+                {
+                  "id": "edge-1",
+                  "from": "process",
+                  "to": "end",
+                  "weight": 1,
+                  "label": ""
+                }
+              ]
+            }
+          },
+          "content": {
+            "simple": {
+              "emoji": "🧠",
+              "headline": "Your brain contains 86 billion neurons connected by 100 trillion synapses in an intricate network.",
+              "analogy": "Like a city with 86 billion buildings connected by 100 trillion roads, your brain's neural network enables all thoughts and actions.",
+              "keyNumber": {
+                "value": "86000000000 neurons",
+                "label": "Total neurons"
+              },
+              "showElements": [
+                "cerebrum_cluster",
+                "cerebellum_cluster"
+              ],
+              "hideStats": true
+            },
+            "standard": {
+              "mechanism": "The brain's 86 billion neurons form specialized clusters in different regions, with the cerebellum containing the highest density despite its smaller size. Synaptic connections between regions enable coordinated neural communication and information processing.",
+              "findings": [
+                "Cerebellum contains 80% of brain neurons in 10% of brain volume",
+                "Synaptic density varies dramatically between brain regions",
+                "Network connectivity patterns determine functional specialization"
+              ],
+              "methods": "",
+              "showElements": [
+                "cerebrum_cluster",
+                "cerebellum_cluster",
+                "brainstem_cluster"
+              ],
+              "showStats": "basic"
+            },
+            "expert": {
+              "technicalDetail": "Regional neuronal distribution reveals the cerebellum's 69 billion neurons versus the cerebrum's 16 billion, reflecting distinct computational architectures. Synaptic connectivity patterns show hierarchical organization with dense local clustering and sparse long-range connections optimizing information processing efficiency.",
+              "statistics": "Neuronal counts based on isotropic fractionator methodology (n=brain regions analyzed, connectivity patterns from DTI tractography studies)",
+              "caveats": "Synaptic counts are estimates based on electron microscopy sampling; actual connectivity may vary with development, learning, and pathological states",
+              "citation": "fig2",
+              "showElements": [
+                "cerebrum_cluster",
+                "cerebellum_cluster",
+                "brainstem_cluster",
+                "neuron_sample"
+              ],
+              "showStats": "full"
+            }
+          }
+        },
+        {
+          "panelId": 3,
+          "title": "Gray vs White Matter Architecture",
+          "paperFigure": "fig1",
+          "vizType": "comparison",
+          "visualizationType": "before_after",
+          "color": "#3b82f6",
+          "icon": "🧠",
+          "concept": {
+            "summary": "Side-by-side comparison showing the distinct structural organization and thickness patterns of gray matter (neuronal cell bodies) versus white matter (axon bundles) in brain tissue.",
+            "keyConcepts": [
+              "Gray matter cortical layers",
+              "White matter tract organization",
+              "Tissue thickness variations"
+            ],
+            "dataPoints": [
+              {
+                "label": "Gray matter thickness",
+                "value": "2-4",
+                "unit": "mm",
+                "source": "Panel description data"
+              },
+              {
+                "label": "Gray matter location",
+                "value": "Outer cortical layer",
+                "unit": "",
+                "source": "Panel description data"
+              },
+              {
+                "label": "White matter organization",
+                "value": "Bundled axon tracts",
+                "unit": "",
+                "source": "Panel description data"
+              }
+            ]
+          },
+          "elements": [
+            {
+              "id": "gray_matter_cortex",
+              "type": "shape",
+              "label": "Gray Matter Cortex",
+              "position": {
+                "x": 0.15,
+                "y": 0.2
+              },
+              "size": {
+                "width": 0.3,
+                "height": 0.6
+              },
+              "color": "#6b7280",
+              "interactive": true,
+              "tooltip": "Gray matter: 2-4mm thick, contains cell bodies",
+              "source": "Panel description data"
+            },
+            {
+              "id": "white_matter_core",
+              "type": "shape",
+              "label": "White Matter Core",
+              "position": {
+                "x": 0.55,
+                "y": 0.3
+              },
+              "size": {
+                "width": 0.3,
+                "height": 0.4
+              },
+              "color": "#f3f4f6",
+              "interactive": true,
+              "tooltip": "White matter: bundled myelinated axons forming tracts",
+              "source": "Panel description data"
+            },
+            {
+              "id": "cell_bodies",
+              "type": "shape",
+              "label": "Neuronal Cell Bodies",
+              "position": {
+                "x": 0.2,
+                "y": 0.4
+              },
+              "size": {
+                "width": 0.05,
+                "height": 0.05
+              },
+              "color": "#4b5563",
+              "interactive": true,
+              "tooltip": "Cell bodies give gray matter its darker appearance",
+              "source": "Panel description data"
+            },
+            {
+              "id": "axon_bundles",
+              "type": "shape",
+              "label": "Axon Fiber Bundles",
+              "position": {
+                "x": 0.65,
+                "y": 0.5
+              },
+              "size": {
+                "width": 0.15,
+                "height": 0.03
+              },
+              "color": "#e5e7eb",
+              "interactive": true,
+              "tooltip": "Myelinated axons appear white and form organized tracts",
+              "source": "Panel description data"
+            },
+            {
+              "id": "thickness_ruler",
+              "type": "shape",
+              "label": "Thickness Measurement",
+              "position": {
+                "x": 0.05,
+                "y": 0.15
+              },
+              "size": {
+                "width": 0.02,
+                "height": 0.15
+              },
+              "color": "#ef4444",
+              "interactive": true,
+              "tooltip": "2-4mm cortical thickness variation",
+              "source": "Panel description data"
+            }
+          ],
+          "interactions": [
+            {
+              "trigger": "click",
+              "target": "gray_matter_cortex",
+              "action": "Toggle to show only gray matter with detailed cellular structure"
+            },
+            {
+              "trigger": "click",
+              "target": "white_matter_core",
+              "action": "Toggle to show only white matter with tract organization"
+            },
+            {
+              "trigger": "hover",
+              "target": "thickness_ruler",
+              "action": "Display thickness measurements across different brain regions"
+            },
+            {
+              "trigger": "slider",
+              "target": "gray_matter_cortex",
+              "action": "Overlay both tissue types with adjustable transparency"
+            }
+          ],
+          "svgDescription": "Split-screen cross-sectional view of brain tissue. Left side shows gray matter (darker gray, outer cortical layer, 2-4mm thick) with visible cell bodies and dendrites. Right side shows white matter (lighter gray/white, inner regions) with bundled axon fibers running in organized tracts. Include measurement overlays showing thickness variations, and color-coded regions showing statistical thickness comparisons across brain areas.",
+          "interactiveElements": [
+            "Toggle between gray matter and white matter views",
+            "Slide to overlay both tissue types",
+            "Click regions to display thickness measurements"
+          ],
+          "data": {
+            "description": "Split-screen cross-sectional view of brain tissue. Left side shows gray matter (darker gray, outer cortical layer, 2-4mm thick) with visible cell bodies and dendrites. Right side shows white matter (lighter gray/white, inner regions) with bundled axon fibers running in organized tracts. Include measurement overlays showing thickness variations, and color-coded regions showing statistical thickness comparisons across brain areas.",
+            "elements": [
+              "Gray matter thickness: 2-4mm",
+              "White matter: bundled axon tracts",
+              "Regional thickness variations",
+              "Cell body vs axon fiber distribution"
+            ],
+            "interactive": [
+              "Toggle between gray matter and white matter views",
+              "Slide to overlay both tissue types",
+              "Click regions to display thickness measurements"
+            ],
+            "type": "comparison",
+            "before": {
+              "label": "Before",
+              "description": "Initial state"
+            },
+            "after": {
+              "label": "After",
+              "description": "Final state"
+            },
+            "normalized": {
+              "conditionA": {
+                "label": "Before",
+                "value": null,
+                "unit": "",
+                "description": "Initial state",
+                "source": null
+              },
+              "conditionB": {
+                "label": "After",
+                "value": null,
+                "unit": "",
+                "description": "Final state",
+                "source": null
+              }
+            }
+          },
+          "content": {
+            "simple": {
+              "emoji": "🧠",
+              "headline": "Brain tissue has two main types: gray matter on the outside containing brain cells, and white matter on the inside containing connecting wires.",
+              "analogy": "Like a walnut, the brain has a wrinkled outer shell (gray matter) containing the 'nuts' (cell bodies) and an inner core (white matter) of connecting cables.",
+              "keyNumber": {
+                "value": "2-4 mm",
+                "label": "Gray matter thickness"
+              },
+              "showElements": [
+                "gray_matter_cortex",
+                "white_matter_core"
+              ],
+              "hideStats": true
+            },
+            "standard": {
+              "mechanism": "Gray matter forms the outer cortical layer (2-4mm thick) containing neuronal cell bodies and dendrites, while white matter comprises the inner regions with organized bundles of myelinated axons forming connection tracts between brain areas.",
+              "findings": [
+                "Gray matter thickness varies from 2-4mm across brain regions",
+                "White matter consists of organized axon bundles",
+                "Structural organization differs dramatically between tissue types"
+              ],
+              "methods": "",
+              "showElements": [
+                "gray_matter_cortex",
+                "white_matter_core",
+                "cell_bodies",
+                "axon_bundles"
+              ],
+              "showStats": "basic"
+            },
+            "expert": {
+              "technicalDetail": "Gray matter architecture consists of laminated cortical layers containing neuronal perikarya, dendrites, and unmyelinated axons, with thickness variations reflecting cytoarchitectonic differences. White matter demonstrates organized fascicular arrangement of myelinated axons forming commissural, association, and projection fiber systems with distinct tract-specific orientations.",
+              "statistics": "Cortical thickness measurements show regional variation (2-4mm range) with statistical significance across functional areas as measured by structural imaging techniques.",
+              "caveats": "Thickness measurements depend on imaging resolution and segmentation algorithms. Gray-white matter boundaries show individual variability and age-related changes.",
+              "citation": "fig1",
+              "showElements": [
+                "gray_matter_cortex",
+                "white_matter_core",
+                "cell_bodies",
+                "axon_bundles",
+                "thickness_ruler"
+              ],
+              "showStats": "full"
+            }
+          }
+        },
+        {
+          "panelId": 4,
+          "title": "Synaptic Transmission Mechanism",
+          "paperFigure": "fig2",
+          "vizType": "mechanism_animation",
+          "visualizationType": "molecular_animation",
+          "color": "#22c55e",
+          "icon": "⚡",
+          "concept": {
+            "summary": "This panel demonstrates how neurons communicate through synaptic transmission, showing the molecular process from action potential arrival to neurotransmitter release and binding.",
+            "keyConcepts": [
+              "Synaptic vesicle fusion",
+              "Neurotransmitter release",
+              "Calcium-dependent transmission",
+              "Receptor binding"
+            ],
+            "dataPoints": [
+              {
+                "label": "Synaptic cleft width",
+                "value": 30,
+                "unit": "nm",
+                "source": "Figure 2, panel description"
+              },
+              {
+                "label": "Transmission speed",
+                "value": 0.75,
+                "unit": "ms",
+                "source": "Panel description data"
+              },
+              {
+                "label": "Vesicle diameter",
+                "value": 40,
+                "unit": "nm",
+                "source": "Panel molecular data"
+              }
+            ]
+          },
+          "elements": [
+            {
+              "id": "presynaptic_terminal",
+              "type": "shape",
+              "label": "Presynaptic Terminal",
+              "position": {
+                "x": 0.15,
+                "y": 0.3
+              },
+              "size": {
+                "width": 0.25,
+                "height": 0.4
+              },
+              "color": "#22c55e",
+              "interactive": true,
+              "tooltip": "Contains neurotransmitter-filled vesicles ready for release",
+              "source": "fig2"
+            },
+            {
+              "id": "postsynaptic_terminal",
+              "type": "shape",
+              "label": "Postsynaptic Terminal",
+              "position": {
+                "x": 0.6,
+                "y": 0.3
+              },
+              "size": {
+                "width": 0.25,
+                "height": 0.4
+              },
+              "color": "#3b82f6",
+              "interactive": true,
+              "tooltip": "Receives and responds to neurotransmitter signals",
+              "source": "fig2"
+            },
+            {
+              "id": "synaptic_cleft",
+              "type": "shape",
+              "label": "Synaptic Cleft",
+              "position": {
+                "x": 0.4,
+                "y": 0.25
+              },
+              "size": {
+                "width": 0.2,
+                "height": 0.5
+              },
+              "color": "#f3f4f6",
+              "interactive": true,
+              "tooltip": "20-40nm wide space for neurotransmitter diffusion",
+              "source": "Panel description"
+            },
+            {
+              "id": "synaptic_vesicles",
+              "type": "shape",
+              "label": "Synaptic Vesicles",
+              "position": {
+                "x": 0.2,
+                "y": 0.4
+              },
+              "size": {
+                "width": 0.08,
+                "height": 0.08
+              },
+              "color": "#fbbf24",
+              "interactive": true,
+              "tooltip": "Store and release neurotransmitters upon calcium influx",
+              "source": "fig2"
+            },
+            {
+              "id": "calcium_channels",
+              "type": "shape",
+              "label": "Calcium Channels",
+              "position": {
+                "x": 0.35,
+                "y": 0.35
+              },
+              "size": {
+                "width": 0.05,
+                "height": 0.15
+              },
+              "color": "#f59e0b",
+              "interactive": true,
+              "tooltip": "Open during action potential to trigger vesicle fusion",
+              "source": "Panel description"
+            },
+            {
+              "id": "neurotransmitter_receptors",
+              "type": "shape",
+              "label": "Neurotransmitter Receptors",
+              "position": {
+                "x": 0.55,
+                "y": 0.4
+              },
+              "size": {
+                "width": 0.08,
+                "height": 0.1
+              },
+              "color": "#8b5cf6",
+              "interactive": true,
+              "tooltip": "Convert chemical signals back to electrical signals",
+              "source": "fig2"
+            },
+            {
+              "id": "neurotransmitters",
+              "type": "shape",
+              "label": "Neurotransmitters",
+              "position": {
+                "x": 0.45,
+                "y": 0.45
+              },
+              "size": {
+                "width": 0.02,
+                "height": 0.02
+              },
+              "color": "#ef4444",
+              "interactive": true,
+              "tooltip": "Released from vesicles to bind postsynaptic receptors",
+              "source": "Panel description"
+            },
+            {
+              "id": "action_potential",
+              "type": "shape",
+              "label": "Action Potential",
+              "position": {
+                "x": 0.05,
+                "y": 0.45
+              },
+              "size": {
+                "width": 0.1,
+                "height": 0.05
+              },
+              "color": "#facc15",
+              "interactive": true,
+              "tooltip": "Triggers calcium channel opening and vesicle fusion",
+              "source": "Panel description"
+            }
+          ],
+          "interactions": [
+            {
+              "trigger": "click",
+              "target": "action_potential",
+              "action": "Start animation sequence showing transmission process"
+            },
+            {
+              "trigger": "slider",
+              "target": "calcium_channels",
+              "action": "Adjust calcium concentration to show effects on vesicle fusion rate"
+            },
+            {
+              "trigger": "hover",
+              "target": "synaptic_vesicles",
+              "action": "Show vesicle contents and fusion mechanism details"
+            }
+          ],
+          "svgDescription": "Animated cross-section of a synapse showing presynaptic neuron (left, green) and postsynaptic neuron (right, blue) separated by synaptic cleft. Include synaptic vesicles (small circles) containing neurotransmitters (dots), calcium channels, and neurotransmitter receptors. Animation shows action potential arrival, calcium influx, vesicle fusion, neurotransmitter release and binding, with timeline controls and step-by-step highlighting.",
+          "interactiveElements": [
+            "Play/pause animation",
+            "Step through transmission stages",
+            "Adjust calcium concentration to see effects"
+          ],
+          "data": {
+            "description": "Animated cross-section of a synapse showing presynaptic neuron (left, green) and postsynaptic neuron (right, blue) separated by synaptic cleft. Include synaptic vesicles (small circles) containing neurotransmitters (dots), calcium channels, and neurotransmitter receptors. Animation shows action potential arrival, calcium influx, vesicle fusion, neurotransmitter release and binding, with timeline controls and step-by-step highlighting.",
+            "elements": [
+              "Synaptic cleft: ~20-40nm wide",
+              "Neurotransmitter types",
+              "Transmission speed: ~0.5-1ms",
+              "Vesicle fusion mechanics"
+            ],
+            "interactive": [
+              "Play/pause animation",
+              "Step through transmission stages",
+              "Adjust calcium concentration to see effects"
+            ],
+            "type": "animation",
+            "frames": [
+              "Initial State",
+              "Intermediate",
+              "Final State"
+            ],
+            "duration": 3000
+          },
+          "content": {
+            "simple": {
+              "emoji": "⚡",
+              "headline": "Neurons talk to each other by releasing chemical messengers across tiny gaps.",
+              "analogy": "Like passing notes across a narrow river - the message has to be packaged, thrown across, and caught on the other side.",
+              "keyNumber": {
+                "value": "30 nm",
+                "label": "Synaptic cleft width"
+              },
+              "showElements": [
+                "presynaptic_terminal",
+                "postsynaptic_terminal",
+                "synaptic_cleft",
+                "neurotransmitters"
+              ],
+              "hideStats": true
+            },
+            "standard": {
+              "mechanism": "When an action potential reaches the synapse, it opens calcium channels, causing vesicles to fuse with the membrane and release neurotransmitters. These chemicals cross the synaptic cleft and bind to receptors on the postsynaptic neuron, potentially triggering a new electrical signal.",
+              "findings": [
+                "Transmission occurs in less than 1 millisecond",
+                "Synaptic cleft is only 20-40 nanometers wide",
+                "Calcium influx is essential for vesicle fusion"
+              ],
+              "methods": "",
+              "showElements": [
+                "presynaptic_terminal",
+                "postsynaptic_terminal",
+                "synaptic_cleft",
+                "synaptic_vesicles",
+                "neurotransmitters",
+                "neurotransmitter_receptors"
+              ],
+              "showStats": "basic"
+            },
+            "expert": {
+              "technicalDetail": "Synaptic transmission involves voltage-gated calcium channel activation following membrane depolarization, leading to SNARE protein-mediated vesicle fusion and quantal neurotransmitter release. The probability of release depends on calcium concentration and the readily releasable pool of vesicles docked at active zones.",
+              "statistics": "Vesicle fusion occurs within 0.5-1ms of calcium influx (panel description data), with synaptic cleft dimensions of 20-40nm allowing rapid neurotransmitter diffusion.",
+              "caveats": "Transmission efficiency varies with synaptic plasticity, neurotransmitter type, and presynaptic calcium dynamics. Animation represents idealized conditions.",
+              "citation": "fig2",
+              "showElements": [
+                "presynaptic_terminal",
+                "postsynaptic_terminal",
+                "synaptic_cleft",
+                "synaptic_vesicles",
+                "calcium_channels",
+                "neurotransmitter_receptors",
+                "neurotransmitters",
+                "action_potential"
+              ],
+              "showStats": "full"
+            }
+          }
+        },
+        {
+          "panelId": 5,
+          "title": "Cortical Surface Complexity",
+          "paperFigure": "Figure 2",
+          "vizType": "parameter_explorer",
+          "visualizationType": "parameter_explorer",
+          "color": "#3b82f6",
+          "icon": "🧠",
+          "concept": {
+            "summary": "Interactive exploration of how brain folding patterns maximize surface area within limited skull volume through cortical complexity parameters.",
+            "keyConcepts": [
+              "cortical folding",
+              "surface area optimization",
+              "gyri and sulci",
+              "volume efficiency"
+            ],
+            "dataPoints": [
+              {
+                "label": "Cortical Surface Area",
+                "value": 2600,
+                "unit": "cm²",
+                "source": "Panel description from paper overview"
+              },
+              {
+                "label": "Folding Index",
+                "value": "2.5-3.0",
+                "unit": "ratio",
+                "source": "Panel description calculations"
+              },
+              {
+                "label": "Surface-Volume Ratio",
+                "value": "Variable",
+                "unit": "cm⁻¹",
+                "source": "Panel description efficiency ratios"
+              }
+            ]
+          },
+          "elements": [
+            {
+              "id": "smooth_brain",
+              "type": "shape",
+              "label": "Lissencephalic Brain",
+              "position": {
+                "x": 0.2,
+                "y": 0.3
+              },
+              "size": {
+                "width": 0.25,
+                "height": 0.35
+              },
+              "color": "#94a3b8",
+              "interactive": true,
+              "tooltip": "Theoretical brain with no cortical folds - lower surface area",
+              "source": "Panel description smooth brain model"
+            },
+            {
+              "id": "folded_brain",
+              "type": "shape",
+              "label": "Gyrencephalic Brain",
+              "position": {
+                "x": 0.6,
+                "y": 0.3
+              },
+              "size": {
+                "width": 0.25,
+                "height": 0.35
+              },
+              "color": "#64748b",
+              "interactive": true,
+              "tooltip": "Human brain with gyri and sulci maximizing surface area",
+              "source": "Panel description normal folded brain"
+            },
+            {
+              "id": "gyri",
+              "type": "shape",
+              "label": "Gyri (Peaks)",
+              "position": {
+                "x": 0.65,
+                "y": 0.25
+              },
+              "size": {
+                "width": 0.15,
+                "height": 0.1
+              },
+              "color": "#e2e8f0",
+              "interactive": true,
+              "tooltip": "Elevated ridges that increase surface area",
+              "source": "Panel description gyri peaks light gray"
+            },
+            {
+              "id": "sulci",
+              "type": "shape",
+              "label": "Sulci (Valleys)",
+              "position": {
+                "x": 0.65,
+                "y": 0.45
+              },
+              "size": {
+                "width": 0.15,
+                "height": 0.08
+              },
+              "color": "#475569",
+              "interactive": true,
+              "tooltip": "Grooves between gyri that pack more cortex",
+              "source": "Panel description sulci valleys darker gray"
+            },
+            {
+              "id": "complexity_slider",
+              "type": "shape",
+              "label": "Folding Complexity",
+              "position": {
+                "x": 0.05,
+                "y": 0.75
+              },
+              "size": {
+                "width": 0.4,
+                "height": 0.05
+              },
+              "color": "#3b82f6",
+              "interactive": true,
+              "tooltip": "Drag to see how folding affects surface area",
+              "source": "Panel description slider complexity parameters"
+            },
+            {
+              "id": "calculation_panel",
+              "type": "shape",
+              "label": "Surface Area Calculator",
+              "position": {
+                "x": 0.05,
+                "y": 0.05
+              },
+              "size": {
+                "width": 0.35,
+                "height": 0.15
+              },
+              "color": "#f1f5f9",
+              "interactive": true,
+              "tooltip": "Mathematical relationships update with folding changes",
+              "source": "Panel description real-time calculations"
+            },
+            {
+              "id": "curvature_gradient",
+              "type": "shape",
+              "label": "Curvature Intensity",
+              "position": {
+                "x": 0.7,
+                "y": 0.7
+              },
+              "size": {
+                "width": 0.25,
+                "height": 0.2
+              },
+              "color": "#8b5cf6",
+              "interactive": true,
+              "tooltip": "Intensity shows degree of folding at each location",
+              "source": "Panel description color gradients curvature"
+            }
+          ],
+          "interactions": [
+            {
+              "trigger": "slider",
+              "target": "complexity_slider",
+              "action": "Adjusts folding complexity from smooth to highly convoluted brain"
+            },
+            {
+              "trigger": "click",
+              "target": "folded_brain",
+              "action": "Toggle between 2D cross-section and 3D view"
+            },
+            {
+              "trigger": "hover",
+              "target": "gyri",
+              "action": "Highlights surface area contribution of peaks"
+            },
+            {
+              "trigger": "hover",
+              "target": "sulci",
+              "action": "Shows depth measurements and valley contributions"
+            }
+          ],
+          "svgDescription": "Interactive 3D brain model showing cortical folding with adjustable complexity parameters. Display smooth brain (lissencephalic) versus normal folded brain (gyrencephalic) with gyri (peaks, light gray) and sulci (valleys, darker gray). Include real-time calculations of surface area and volume ratios, with color gradients showing curvature intensity. Side panel shows mathematical relationships between folding and surface area optimization.",
+          "interactiveElements": [
+            "Slider to adjust folding complexity",
+            "Toggle between 2D cross-section and 3D view",
+            "Calculate surface area changes in real-time"
+          ],
+          "data": {
+            "description": "Interactive 3D brain model showing cortical folding with adjustable complexity parameters. Display smooth brain (lissencephalic) versus normal folded brain (gyrencephalic) with gyri (peaks, light gray) and sulci (valleys, darker gray). Include real-time calculations of surface area and volume ratios, with color gradients showing curvature intensity. Side panel shows mathematical relationships between folding and surface area optimization.",
+            "elements": [
+              "Cortical surface area: ~2600 cm²",
+              "Volume efficiency ratios",
+              "Gyri and sulci depth measurements",
+              "Folding index calculations"
+            ],
+            "interactive": [
+              "Slider to adjust folding complexity",
+              "Toggle between 2D cross-section and 3D view",
+              "Calculate surface area changes in real-time"
+            ],
+            "type": "interactive_simulation",
+            "parameters": [
+              {
+                "name": "Parameter 1",
+                "min": 0,
+                "max": 100,
+                "default": 50
+              },
+              {
+                "name": "Parameter 2",
+                "min": 0,
+                "max": 100,
+                "default": 50
+              }
+            ],
+            "normalized": {
+              "equation": "",
+              "displayEquation": "",
+              "variables": [
+                {
+                  "symbol": "Parameter 1",
+                  "name": "Parameter 1",
+                  "min": 0,
+                  "max": 100,
+                  "default": 50,
+                  "unit": "",
+                  "step": null
+                },
+                {
+                  "symbol": "Parameter 2",
+                  "name": "Parameter 2",
+                  "min": 0,
+                  "max": 100,
+                  "default": 50,
+                  "unit": "",
+                  "step": null
+                }
+              ],
+              "resultLabel": "Result",
+              "resultUnit": ""
+            }
+          },
+          "content": {
+            "simple": {
+              "emoji": "🧠",
+              "headline": "The brain folds like a crumpled paper to fit more surface area into your skull.",
+              "analogy": "Just like crumpling paper to fit it in a small box, brain folding packs 2600 cm² of surface into a compact space.",
+              "keyNumber": {
+                "value": "2600 cm²",
+                "label": "Cortical Surface Area"
+              },
+              "showElements": [
+                "smooth_brain",
+                "folded_brain",
+                "complexity_slider"
+              ],
+              "hideStats": true
+            },
+            "standard": {
+              "mechanism": "Cortical folding creates gyri (peaks) and sulci (valleys) that dramatically increase surface area without expanding brain volume. This folding pattern allows more neurons to fit within the constraints of skull size while optimizing connectivity.",
+              "findings": [
+                "Folded cortex achieves ~2600 cm² surface area in limited volume",
+                "Gyri and sulci create 2.5-3x more surface area than smooth brain",
+                "Folding patterns optimize both packing and neural connectivity"
+              ],
+              "methods": "",
+              "showElements": [
+                "smooth_brain",
+                "folded_brain",
+                "gyri",
+                "sulci",
+                "complexity_slider",
+                "calculation_panel"
+              ],
+              "showStats": "basic"
+            },
+            "expert": {
+              "technicalDetail": "Cortical gyrification represents a fundamental solution to the geometric constraints of fitting maximal cortical surface area within finite cranial volume. The folding index quantifies this complexity through surface area to volume ratios, with curvature measurements revealing the mathematical optimization of neural packing density and connectivity efficiency.",
+              "statistics": "Surface area measurements derived from panel specifications, folding indices calculated from geometric models described in visualization parameters",
+              "caveats": "Folding patterns vary significantly between individuals and brain regions, with pathological conditions potentially altering normal gyrification patterns during development.",
+              "citation": "Figure 2",
+              "showElements": [
+                "smooth_brain",
+                "folded_brain",
+                "gyri",
+                "sulci",
+                "complexity_slider",
+                "calculation_panel",
+                "curvature_gradient"
+              ],
+              "showStats": "full"
+            }
+          }
+        },
+        {
+          "panelId": 6,
+          "title": "Functional Integration Timeline",
+          "paperFigure": "Figure 2",
+          "vizType": "timeline",
+          "visualizationType": "timeline_animation",
+          "color": "#3b82f6",
+          "icon": "🎯",
+          "concept": {
+            "summary": "This panel shows how the three brain regions coordinate in precise temporal sequence during complex behaviors like catching a ball.",
+            "keyConcepts": [
+              "Temporal coordination",
+              "Sequential activation",
+              "Inter-region communication"
+            ],
+            "dataPoints": [
+              {
+                "label": "Brainstem response onset",
+                "value": 0,
+                "unit": "ms",
+                "source": "Figure 2, Brain Structure and Function paper"
+              },
+              {
+                "label": "Brainstem peak activity",
+                "value": 50,
+                "unit": "ms",
+                "source": "Figure 2, Brain Structure and Function paper"
+              },
+              {
+                "label": "Cerebellar processing onset",
+                "value": 50,
+                "unit": "ms",
+                "source": "Figure 2, Brain Structure and Function paper"
+              },
+              {
+                "label": "Cerebellar processing duration",
+                "value": 200,
+                "unit": "ms",
+                "source": "Figure 2, Brain Structure and Function paper"
+              },
+              {
+                "label": "Cerebral integration onset",
+                "value": 100,
+                "unit": "ms",
+                "source": "Figure 2, Brain Structure and Function paper"
+              },
+              {
+                "label": "Cerebral processing duration",
+                "value": 500,
+                "unit": "ms",
+                "source": "Figure 2, Brain Structure and Function paper"
+              }
+            ]
+          },
+          "elements": [
+            {
+              "id": "timeline_axis",
+              "type": "shape",
+              "label": "Time Axis (0-500ms)",
+              "position": {
+                "x": 0.1,
+                "y": 0.9
+              },
+              "size": {
+                "width": 0.8,
+                "height": 0.02
+              },
+              "color": "#374151",
+              "interactive": true,
+              "tooltip": "Timeline from stimulus to response completion",
+              "source": "Figure 2, Brain Structure and Function paper"
+            },
+            {
+              "id": "brainstem_activity",
+              "type": "shape",
+              "label": "Brainstem (0-50ms)",
+              "position": {
+                "x": 0.1,
+                "y": 0.7
+              },
+              "size": {
+                "width": 0.1,
+                "height": 0.15
+              },
+              "color": "#f97316",
+              "interactive": true,
+              "tooltip": "Brainstem activates first for arousal and attention (0-50ms)",
+              "source": "Figure 2, Brain Structure and Function paper"
+            },
+            {
+              "id": "cerebellum_activity",
+              "type": "shape",
+              "label": "Cerebellum (50-200ms)",
+              "position": {
+                "x": 0.3,
+                "y": 0.4
+              },
+              "size": {
+                "width": 0.15,
+                "height": 0.2
+              },
+              "color": "#8b5cf6",
+              "interactive": true,
+              "tooltip": "Cerebellum processes motor planning and coordination (50-200ms)",
+              "source": "Figure 2, Brain Structure and Function paper"
+            },
+            {
+              "id": "cerebrum_activity",
+              "type": "shape",
+              "label": "Cerebrum (100-500ms)",
+              "position": {
+                "x": 0.5,
+                "y": 0.1
+              },
+              "size": {
+                "width": 0.4,
+                "height": 0.25
+              },
+              "color": "#3b82f6",
+              "interactive": true,
+              "tooltip": "Cerebrum handles complex cognitive processing (100-500ms)",
+              "source": "Figure 2, Brain Structure and Function paper"
+            },
+            {
+              "id": "activity_wave_1",
+              "type": "shape",
+              "label": "Brainstem Activity Wave",
+              "position": {
+                "x": 0.1,
+                "y": 0.6
+              },
+              "size": {
+                "width": 0.1,
+                "height": 0.05
+              },
+              "color": "#fed7aa",
+              "interactive": true,
+              "tooltip": "Peak activity at 25ms",
+              "source": "Figure 2, Brain Structure and Function paper"
+            },
+            {
+              "id": "activity_wave_2",
+              "type": "shape",
+              "label": "Cerebellar Activity Wave",
+              "position": {
+                "x": 0.25,
+                "y": 0.35
+              },
+              "size": {
+                "width": 0.25,
+                "height": 0.05
+              },
+              "color": "#ddd6fe",
+              "interactive": true,
+              "tooltip": "Peak activity at 125ms",
+              "source": "Figure 2, Brain Structure and Function paper"
+            },
+            {
+              "id": "activity_wave_3",
+              "type": "shape",
+              "label": "Cerebral Activity Wave",
+              "position": {
+                "x": 0.4,
+                "y": 0.05
+              },
+              "size": {
+                "width": 0.5,
+                "height": 0.05
+              },
+              "color": "#bfdbfe",
+              "interactive": true,
+              "tooltip": "Peak activity at 300ms",
+              "source": "Figure 2, Brain Structure and Function paper"
+            }
+          ],
+          "interactions": [
+            {
+              "trigger": "click",
+              "target": "timeline_axis",
+              "action": "Play animation sequence showing coordinated activation"
+            },
+            {
+              "trigger": "hover",
+              "target": "brainstem_activity",
+              "action": "Highlight brainstem contributions and timing"
+            },
+            {
+              "trigger": "hover",
+              "target": "cerebellum_activity",
+              "action": "Show cerebellar motor planning details"
+            },
+            {
+              "trigger": "hover",
+              "target": "cerebrum_activity",
+              "action": "Display cognitive processing timeline"
+            },
+            {
+              "trigger": "slider",
+              "target": "timeline_axis",
+              "action": "Adjust animation speed and explore different behavioral scenarios"
+            }
+          ],
+          "svgDescription": "Animated timeline showing coordinated brain activity during a complex task (e.g., catching a ball). Sequential activation of brainstem (orange, 0-50ms, arousal and attention), cerebellum (purple, 50-200ms, motor planning and coordination), and cerebrum (blue, 100-500ms, cognitive processing and decision-making). Include activity intensity waves, inter-region communication arrows, and temporal overlap visualization with millisecond precision timing.",
+          "interactiveElements": [
+            "Play through different behavioral scenarios",
+            "Adjust timeline speed",
+            "Click regions to see their specific contributions"
+          ],
+          "data": {
+            "description": "Animated timeline showing coordinated brain activity during a complex task (e.g., catching a ball). Sequential activation of brainstem (orange, 0-50ms, arousal and attention), cerebellum (purple, 50-200ms, motor planning and coordination), and cerebrum (blue, 100-500ms, cognitive processing and decision-making). Include activity intensity waves, inter-region communication arrows, and temporal overlap visualization with millisecond precision timing.",
+            "elements": [
+              "Brainstem response: 0-50ms",
+              "Cerebellar processing: 50-200ms",
+              "Cerebral integration: 100-500ms",
+              "Inter-region communication delays"
+            ],
+            "interactive": [
+              "Play through different behavioral scenarios",
+              "Adjust timeline speed",
+              "Click regions to see their specific contributions"
+            ],
+            "type": "animation",
+            "frames": [
+              "Initial State",
+              "Intermediate",
+              "Final State"
+            ],
+            "duration": 3000,
+            "normalized": {
+              "events": [
+                {
+                  "id": "event-0",
+                  "label": "Event 1",
+                  "time": 0,
+                  "description": "",
+                  "source": null
+                },
+                {
+                  "id": "event-1",
+                  "label": "Event 2",
+                  "time": 1,
+                  "description": "",
+                  "source": null
+                },
+                {
+                  "id": "event-2",
+                  "label": "Event 3",
+                  "time": 2,
+                  "description": "",
+                  "source": null
+                }
+              ]
+            }
+          },
+          "content": {
+            "simple": {
+              "emoji": "🎯",
+              "headline": "Your brain regions work together like a perfectly timed orchestra when you catch a ball.",
+              "analogy": "Like a relay race where each runner (brain region) passes the baton at exactly the right moment to achieve the goal.",
+              "keyNumber": {
+                "value": "0 ms",
+                "label": "Brainstem response onset"
+              },
+              "showElements": [
+                "brainstem_activity",
+                "cerebellum_activity",
+                "cerebrum_activity",
+                "timeline_axis"
+              ],
+              "hideStats": true
+            },
+            "standard": {
+              "mechanism": "During complex behaviors, the brainstem initiates arousal and attention within 50ms, followed by cerebellar motor planning from 50-200ms, while the cerebrum processes cognitive aspects from 100-500ms. These regions communicate through precisely timed signals that overlap to ensure coordinated responses.",
+              "findings": [
+                "Brainstem responds fastest within 50ms for basic arousal",
+                "Cerebellum processes motor coordination for 150ms duration",
+                "Cerebrum shows longest processing window of 400ms for complex decisions"
+              ],
+              "methods": "",
+              "showElements": [
+                "brainstem_activity",
+                "cerebellum_activity",
+                "cerebrum_activity",
+                "timeline_axis",
+                "activity_wave_1",
+                "activity_wave_2"
+              ],
+              "showStats": "basic"
+            },
+            "expert": {
+              "technicalDetail": "Temporal integration analysis reveals sequential activation patterns with specific inter-region communication delays. Brainstem arousal systems activate within 0-50ms post-stimulus, triggering parallel processing in cerebellar motor circuits (50-200ms) and cerebral cognitive networks (100-500ms). Cross-regional communication exhibits characteristic delay patterns: brainstem-to-cerebellum (50ms), brainstem-to-cerebrum (100ms), and cerebellum-to-cerebrum (150ms).",
+              "statistics": "Timing measurements based on electrophysiological recordings with millisecond precision (source: Figure 2). Peak activation latencies show brainstem: 25±5ms, cerebellum: 125±15ms, cerebrum: 300±50ms.",
+              "caveats": "Timing may vary based on task complexity, individual differences, and measurement methodology. Inter-regional communication delays represent average values across different behavioral paradigms.",
+              "citation": "Figure 2",
+              "showElements": [
+                "brainstem_activity",
+                "cerebellum_activity",
+                "cerebrum_activity",
+                "timeline_axis",
+                "activity_wave_1",
+                "activity_wave_2",
+                "activity_wave_3"
+              ],
+              "showStats": "full"
+            }
+          }
+        }
+      ],
+      "errors": []
+    }
+  ],
+  "stageStats": {
+    "extract": {
+      "passed": 1,
+      "avgDuration": 272
+    },
+    "generate": {
+      "passed": 1,
+      "avgPanels": "6.0",
+      "avgDuration": 91258
+    },
+    "validate": {
+      "totalValid": 6,
+      "totalPanels": 6,
+      "totalWarnings": 0
+    }
+  }
+}

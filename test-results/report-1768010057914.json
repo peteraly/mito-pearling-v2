@@ -1,0 +1,3843 @@
+{
+  "timestamp": "2026-01-10T01:54:17.909Z",
+  "total": 2,
+  "passed": 2,
+  "warned": 0,
+  "failed": 0,
+  "avgDuration": 114078,
+  "results": [
+    {
+      "paperId": "nervous-system",
+      "status": "pass",
+      "duration": 115416,
+      "stages": {
+        "extract": {
+          "status": "pass",
+          "duration": 410,
+          "contentLength": 1955,
+          "sections": 3,
+          "figures": 2
+        },
+        "generate": {
+          "status": "pass",
+          "duration": 115005,
+          "panelCount": 6
+        },
+        "validate": {
+          "status": "pass",
+          "duration": 1,
+          "validPanels": 6,
+          "totalPanels": 6,
+          "errors": [],
+          "warnings": []
+        }
+      },
+      "panelCount": 6,
+      "panels": [
+        {
+          "panelId": 1,
+          "title": "Brain Regional Anatomy Overview",
+          "paperFigure": "fig1",
+          "vizType": "structure_diagram",
+          "visualizationType": "anatomy_diagram",
+          "color": "#3b82f6",
+          "icon": "🧠",
+          "concept": {
+            "summary": "The human brain consists of three main anatomical regions with distinct structural features and functional roles in cognition and motor control.",
+            "keyConcepts": [
+              "Brain anatomy",
+              "Regional organization",
+              "Functional specialization"
+            ],
+            "dataPoints": [
+              {
+                "label": "Cerebrum volume proportion",
+                "value": 70,
+                "unit": "%",
+                "source": "Figure 1, Brain Structure and Function paper"
+              },
+              {
+                "label": "Cerebellum volume proportion",
+                "value": 10,
+                "unit": "%",
+                "source": "Figure 1, Brain Structure and Function paper"
+              },
+              {
+                "label": "Brainstem volume proportion",
+                "value": 5,
+                "unit": "%",
+                "source": "Figure 1, Brain Structure and Function paper"
+              }
+            ]
+          },
+          "elements": [
+            {
+              "id": "cerebrum",
+              "label": "Cerebrum",
+              "description": "Controls memory, language, consciousness, and higher-order thinking",
+              "shape": "irregular",
+              "type": "shape",
+              "color": "#ffc0cb",
+              "position": {
+                "x": 0.5,
+                "y": 0.35
+              },
+              "size": {
+                "width": 0.65,
+                "height": 0.45
+              },
+              "tooltip": "Controls memory, language, consciousness, and higher-order thinking",
+              "source": "Figure 1, Brain Structure and Function paper",
+              "interactive": true
+            },
+            {
+              "id": "cerebral_hemispheres",
+              "label": "Cerebral Hemispheres",
+              "description": "Left and right hemispheres with specialized functions",
+              "shape": "circle",
+              "type": "shape",
+              "color": "#ffb3ba",
+              "position": {
+                "x": 0.5,
+                "y": 0.3
+              },
+              "size": {
+                "width": 0.6,
+                "height": 0.35
+              },
+              "tooltip": "Left and right hemispheres with specialized functions",
+              "source": "Figure 1, Brain Structure and Function paper",
+              "interactive": true
+            },
+            {
+              "id": "cerebellum",
+              "label": "Cerebellum",
+              "description": "Fine-tunes motor control and maintains equilibrium",
+              "shape": "oval",
+              "type": "shape",
+              "color": "#ffff99",
+              "position": {
+                "x": 0.7,
+                "y": 0.75
+              },
+              "size": {
+                "width": 0.25,
+                "height": 0.2
+              },
+              "tooltip": "Fine-tunes motor control and maintains equilibrium",
+              "source": "Figure 1, Brain Structure and Function paper",
+              "interactive": true
+            },
+            {
+              "id": "brainstem",
+              "label": "Brainstem",
+              "description": "Regulates breathing, heart rate, and consciousness",
+              "shape": "oval",
+              "type": "shape",
+              "color": "#87ceeb",
+              "position": {
+                "x": 0.45,
+                "y": 0.8
+              },
+              "size": {
+                "width": 0.15,
+                "height": 0.3
+              },
+              "tooltip": "Regulates breathing, heart rate, and consciousness",
+              "source": "Figure 1, Brain Structure and Function paper",
+              "interactive": true
+            },
+            {
+              "id": "spinal_cord_connection",
+              "label": "Spinal Cord Connection",
+              "description": "Neural pathway between brain and body",
+              "shape": "tubular",
+              "type": "shape",
+              "color": "#708090",
+              "position": {
+                "x": 0.45,
+                "y": 0.95
+              },
+              "size": {
+                "width": 0.08,
+                "height": 0.1
+              },
+              "tooltip": "Neural pathway between brain and body",
+              "source": "Figure 1, Brain Structure and Function paper",
+              "interactive": true
+            }
+          ],
+          "interactions": [
+            {
+              "trigger": "click",
+              "target": "cerebrum",
+              "action": "Highlight and display higher cognitive functions details"
+            },
+            {
+              "trigger": "click",
+              "target": "cerebellum",
+              "action": "Highlight and show movement coordination information"
+            },
+            {
+              "trigger": "click",
+              "target": "brainstem",
+              "action": "Highlight and display vital function control details"
+            },
+            {
+              "trigger": "hover",
+              "target": "cerebral_hemispheres",
+              "action": "Show central fissure division and hemisphere specialization"
+            }
+          ],
+          "svgDescription": "3D sagittal view of brain showing cerebrum (light pink, largest region, top 70%), cerebellum (yellow, folded structure, bottom-back 10%), and brainstem (blue-gray, central column connecting to spinal cord, 5%). Include labels pointing to each region with clear anatomical boundaries. Show cerebral hemispheres divided by central fissure.",
+          "interactiveElements": [
+            "Click regions to highlight and show function descriptions",
+            "Rotate 3D view to see different angles",
+            "Toggle region visibility on/off"
+          ],
+          "data": {
+            "description": "3D sagittal view of brain showing cerebrum (light pink, largest region, top 70%), cerebellum (yellow, folded structure, bottom-back 10%), and brainstem (blue-gray, central column connecting to spinal cord, 5%). Include labels pointing to each region with clear anatomical boundaries. Show cerebral hemispheres divided by central fissure.",
+            "elements": [
+              "Cerebrum: largest brain region",
+              "Cerebellum: coordinates movement",
+              "Brainstem: vital functions control"
+            ],
+            "interactive": [
+              "Click regions to highlight and show function descriptions",
+              "Rotate 3D view to see different angles",
+              "Toggle region visibility on/off"
+            ],
+            "type": "biological_structure",
+            "structures": [
+              {
+                "id": "main",
+                "label": "Main Structure",
+                "color": "#3b82f6"
+              },
+              {
+                "id": "component1",
+                "label": "Component 1",
+                "color": "#22c55e"
+              },
+              {
+                "id": "component2",
+                "label": "Component 2",
+                "color": "#f59e0b"
+              }
+            ],
+            "normalized": {
+              "elements": [
+                {
+                  "id": "cerebrum",
+                  "label": "Cerebrum",
+                  "description": "Controls memory, language, consciousness, and higher-order thinking",
+                  "shape": "irregular",
+                  "type": "shape",
+                  "color": "#ffc0cb",
+                  "position": {
+                    "x": 0.5,
+                    "y": 0.35
+                  },
+                  "size": {
+                    "width": 0.65,
+                    "height": 0.45
+                  },
+                  "tooltip": "Controls memory, language, consciousness, and higher-order thinking",
+                  "source": "Figure 1, Brain Structure and Function paper",
+                  "interactive": true
+                },
+                {
+                  "id": "cerebral_hemispheres",
+                  "label": "Cerebral Hemispheres",
+                  "description": "Left and right hemispheres with specialized functions",
+                  "shape": "circle",
+                  "type": "shape",
+                  "color": "#ffb3ba",
+                  "position": {
+                    "x": 0.5,
+                    "y": 0.3
+                  },
+                  "size": {
+                    "width": 0.6,
+                    "height": 0.35
+                  },
+                  "tooltip": "Left and right hemispheres with specialized functions",
+                  "source": "Figure 1, Brain Structure and Function paper",
+                  "interactive": true
+                },
+                {
+                  "id": "cerebellum",
+                  "label": "Cerebellum",
+                  "description": "Fine-tunes motor control and maintains equilibrium",
+                  "shape": "oval",
+                  "type": "shape",
+                  "color": "#ffff99",
+                  "position": {
+                    "x": 0.7,
+                    "y": 0.75
+                  },
+                  "size": {
+                    "width": 0.25,
+                    "height": 0.2
+                  },
+                  "tooltip": "Fine-tunes motor control and maintains equilibrium",
+                  "source": "Figure 1, Brain Structure and Function paper",
+                  "interactive": true
+                },
+                {
+                  "id": "brainstem",
+                  "label": "Brainstem",
+                  "description": "Regulates breathing, heart rate, and consciousness",
+                  "shape": "oval",
+                  "type": "shape",
+                  "color": "#87ceeb",
+                  "position": {
+                    "x": 0.45,
+                    "y": 0.8
+                  },
+                  "size": {
+                    "width": 0.15,
+                    "height": 0.3
+                  },
+                  "tooltip": "Regulates breathing, heart rate, and consciousness",
+                  "source": "Figure 1, Brain Structure and Function paper",
+                  "interactive": true
+                },
+                {
+                  "id": "spinal_cord_connection",
+                  "label": "Spinal Cord Connection",
+                  "description": "Neural pathway between brain and body",
+                  "shape": "tubular",
+                  "type": "shape",
+                  "color": "#708090",
+                  "position": {
+                    "x": 0.45,
+                    "y": 0.95
+                  },
+                  "size": {
+                    "width": 0.08,
+                    "height": 0.1
+                  },
+                  "tooltip": "Neural pathway between brain and body",
+                  "source": "Figure 1, Brain Structure and Function paper",
+                  "interactive": true
+                }
+              ],
+              "connections": []
+            }
+          },
+          "content": {
+            "simple": {
+              "emoji": "🧠",
+              "headline": "Your brain has three main parts that work together like a control center for your body.",
+              "analogy": "Like a computer with the cerebrum as the processor, cerebellum as motion sensors, and brainstem as the power supply.",
+              "keyNumber": {
+                "value": "70 %",
+                "label": "Cerebrum volume proportion"
+              },
+              "showElements": [
+                "cerebrum",
+                "cerebellum",
+                "brainstem"
+              ],
+              "hideStats": true
+            },
+            "standard": {
+              "mechanism": "The brain's three regions have specialized functions: the cerebrum processes thoughts and memories, the cerebellum coordinates smooth movements, and the brainstem maintains essential life functions. These regions communicate through neural pathways to integrate behavior and physiology.",
+              "findings": [
+                "Cerebrum comprises 70% of brain volume",
+                "Cerebellum's folded structure maximizes surface area for motor control",
+                "Brainstem connects brain to spinal cord for body communication"
+              ],
+              "methods": "",
+              "showElements": [
+                "cerebrum",
+                "cerebral_hemispheres",
+                "cerebellum",
+                "brainstem"
+              ],
+              "showStats": "basic"
+            },
+            "expert": {
+              "technicalDetail": "The tripartite organization reflects evolutionary development, with the brainstem representing the most ancient structures controlling autonomic functions, the cerebellum providing sophisticated motor learning and coordination through its extensive parallel fiber-Purkinje cell circuitry, and the cerebrum exhibiting the most recent evolutionary expansion in cortical areas supporting complex cognitive processes and hemispheric specialization.",
+              "statistics": "Volumetric analysis shows cerebrum (70%), cerebellum (10%), brainstem (5%) proportions with remaining volume in ventricles and connecting structures (Figure 1).",
+              "caveats": "Individual anatomical variations exist in regional proportions and connectivity patterns. Functional boundaries between regions involve overlapping networks rather than discrete divisions.",
+              "citation": "fig1",
+              "showElements": [
+                "cerebrum",
+                "cerebral_hemispheres",
+                "cerebellum",
+                "brainstem",
+                "spinal_cord_connection"
+              ],
+              "showStats": "full"
+            }
+          },
+          "connections": []
+        },
+        {
+          "panelId": 2,
+          "title": "Neural Architecture and Connectivity",
+          "paperFigure": "Figure 2",
+          "vizType": "network",
+          "visualizationType": "network_graph",
+          "color": "#3b82f6",
+          "icon": "🧠",
+          "concept": {
+            "summary": "Interactive network visualization showing the distribution of 86 billion neurons across three major brain regions and their synaptic connections.",
+            "keyConcepts": [
+              "Neural networks",
+              "Brain connectivity",
+              "Synaptic transmission"
+            ],
+            "dataPoints": [
+              {
+                "label": "Total neurons",
+                "value": 86000000000,
+                "unit": "cells",
+                "source": "Figure 2, abstract context"
+              },
+              {
+                "label": "Total synapses",
+                "value": 100000000000000,
+                "unit": "connections",
+                "source": "Figure 2, SVG description"
+              },
+              {
+                "label": "Major brain regions",
+                "value": 3,
+                "unit": "regions",
+                "source": "Abstract context"
+              }
+            ]
+          },
+          "elements": [
+            {
+              "id": "cerebrum_cluster",
+              "type": "shape",
+              "label": "Cerebrum",
+              "position": {
+                "x": 0.3,
+                "y": 0.4
+              },
+              "size": {
+                "width": 0.35,
+                "height": 0.4
+              },
+              "color": "#3b82f6",
+              "interactive": true,
+              "tooltip": "Cerebrum: Largest brain region with highest neural density",
+              "source": "Abstract context, Figure 2"
+            },
+            {
+              "id": "cerebellum_cluster",
+              "type": "shape",
+              "label": "Cerebellum",
+              "position": {
+                "x": 0.7,
+                "y": 0.6
+              },
+              "size": {
+                "width": 0.2,
+                "height": 0.25
+              },
+              "color": "#eab308",
+              "interactive": true,
+              "tooltip": "Cerebellum: Dense neural network for motor coordination",
+              "source": "Abstract context, Figure 2"
+            },
+            {
+              "id": "brainstem_cluster",
+              "type": "shape",
+              "label": "Brainstem",
+              "position": {
+                "x": 0.5,
+                "y": 0.8
+              },
+              "size": {
+                "width": 0.15,
+                "height": 0.1
+              },
+              "color": "#22c55e",
+              "interactive": true,
+              "tooltip": "Brainstem: Critical neural pathway for vital functions",
+              "source": "Abstract context, Figure 2"
+            },
+            {
+              "id": "synapse_indicator",
+              "type": "shape",
+              "label": "100T Synapses",
+              "position": {
+                "x": 0.05,
+                "y": 0.05
+              },
+              "size": {
+                "width": 0.15,
+                "height": 0.08
+              },
+              "color": "#6b7280",
+              "interactive": true,
+              "tooltip": "Total synaptic connections across all brain regions",
+              "source": "SVG description"
+            }
+          ],
+          "interactions": [
+            {
+              "trigger": "click",
+              "target": "cerebrum_cluster",
+              "action": "Zoom into cerebral neural networks and show detailed connectivity patterns"
+            },
+            {
+              "trigger": "hover",
+              "target": "connections",
+              "action": "Animate neural signal propagation with light pulses along synaptic pathways"
+            },
+            {
+              "trigger": "slider",
+              "target": "synapse_indicator",
+              "action": "Adjust connection density display to filter by signal type"
+            }
+          ],
+          "svgDescription": "Network visualization with three distinct clusters representing brain regions. Cerebrum cluster (86 billion neurons) shown as dense network of blue nodes with high interconnectivity. Cerebellum cluster with tightly packed smaller yellow nodes. Brainstem as linear arrangement of green nodes. Show synaptic connections as animated light pulses along edges between nodes. Include scale indicator showing 100 trillion total synapses.",
+          "interactiveElements": [
+            "Zoom into specific brain regions",
+            "Filter connections by signal type",
+            "Animate neural signal propagation",
+            "Adjust connection density display"
+          ],
+          "data": {
+            "description": "Network visualization with three distinct clusters representing brain regions. Cerebrum cluster (86 billion neurons) shown as dense network of blue nodes with high interconnectivity. Cerebellum cluster with tightly packed smaller yellow nodes. Brainstem as linear arrangement of green nodes. Show synaptic connections as animated light pulses along edges between nodes. Include scale indicator showing 100 trillion total synapses.",
+            "elements": [
+              "86 billion total neurons",
+              "100 trillion synapses",
+              "Regional connectivity patterns"
+            ],
+            "interactive": [
+              "Zoom into specific brain regions",
+              "Filter connections by signal type",
+              "Animate neural signal propagation",
+              "Adjust connection density display"
+            ],
+            "type": "network",
+            "nodes": [
+              {
+                "id": "start",
+                "label": "Start",
+                "x": 50,
+                "y": 100
+              },
+              {
+                "id": "process",
+                "label": "Process",
+                "x": 200,
+                "y": 100
+              },
+              {
+                "id": "end",
+                "label": "End",
+                "x": 350,
+                "y": 100
+              }
+            ],
+            "edges": [
+              {
+                "from": "start",
+                "to": "process"
+              },
+              {
+                "from": "process",
+                "to": "end"
+              }
+            ],
+            "normalized": {
+              "nodes": [
+                {
+                  "id": "start",
+                  "label": "Start",
+                  "size": "medium",
+                  "color": null,
+                  "x": 50,
+                  "y": 100
+                },
+                {
+                  "id": "process",
+                  "label": "Process",
+                  "size": "medium",
+                  "color": null,
+                  "x": 200,
+                  "y": 100
+                },
+                {
+                  "id": "end",
+                  "label": "End",
+                  "size": "medium",
+                  "color": null,
+                  "x": 350,
+                  "y": 100
+                }
+              ],
+              "edges": [
+                {
+                  "id": "edge-0",
+                  "from": "start",
+                  "to": "process",
+                  "weight": 1,
+                  "label": ""
+                },
+                {
+                  "id": "edge-1",
+                  "from": "process",
+                  "to": "end",
+                  "weight": 1,
+                  "label": ""
+                }
+              ]
+            }
+          },
+          "content": {
+            "simple": {
+              "emoji": "🧠",
+              "headline": "Your brain contains 86 billion neurons connected by 100 trillion synapses working together like a super-highway system.",
+              "analogy": "Think of your brain like a massive city with three main districts connected by billions of roads carrying constant traffic.",
+              "keyNumber": {
+                "value": "86000000000 cells",
+                "label": "Total neurons"
+              },
+              "showElements": [
+                "cerebrum_cluster",
+                "cerebellum_cluster",
+                "brainstem_cluster"
+              ],
+              "hideStats": true
+            },
+            "standard": {
+              "mechanism": "The brain's three major regions contain distinct neural architectures optimized for different functions. The cerebrum houses the majority of neurons in dense interconnected networks, while the cerebellum contains tightly packed smaller neurons, and the brainstem forms linear pathways for vital signal transmission.",
+              "findings": [
+                "Cerebrum contains the highest density of neural connections",
+                "Cerebellum has specialized architecture for motor coordination",
+                "Brainstem serves as critical neural highway between brain and body"
+              ],
+              "methods": "",
+              "showElements": [
+                "cerebrum_cluster",
+                "cerebellum_cluster",
+                "brainstem_cluster",
+                "synapse_indicator"
+              ],
+              "showStats": "basic"
+            },
+            "expert": {
+              "technicalDetail": "Neural connectivity analysis reveals region-specific architectural patterns with the cerebrum exhibiting scale-free network topology, the cerebellum displaying modular organization with high clustering coefficients, and the brainstem showing hierarchical linear connectivity optimized for rapid signal propagation between central and peripheral nervous systems.",
+              "statistics": "Network analysis based on 86 billion total neurons with 100 trillion synaptic connections distributed across three major brain regions (Figure 2, SVG description)",
+              "caveats": "Visualization represents simplified connectivity patterns; actual neural networks exhibit complex multi-scale organization with significant individual variation and dynamic connectivity changes.",
+              "citation": "Figure 2",
+              "showElements": [
+                "cerebrum_cluster",
+                "cerebellum_cluster",
+                "brainstem_cluster",
+                "synapse_indicator"
+              ],
+              "showStats": "full"
+            }
+          }
+        },
+        {
+          "panelId": 3,
+          "title": "Gray vs White Matter Organization",
+          "paperFigure": "Figure 1",
+          "vizType": "structure_diagram",
+          "visualizationType": "anatomy_diagram",
+          "color": "#3b82f6",
+          "icon": "🧠",
+          "concept": {
+            "summary": "Cross-sectional view of brain tissue showing gray matter cortex containing neuron cell bodies and underlying white matter with myelinated axon bundles.",
+            "keyConcepts": [
+              "Cortical gray matter",
+              "White matter tracts",
+              "Tissue organization"
+            ],
+            "dataPoints": [
+              {
+                "label": "Gray matter thickness",
+                "value": "2-4",
+                "unit": "mm",
+                "source": "Panel description, Brain Structure and Function paper"
+              },
+              {
+                "label": "Cortical surface area increase",
+                "value": "3x",
+                "unit": "fold",
+                "source": "Panel description, Brain Structure and Function paper"
+              }
+            ]
+          },
+          "elements": [
+            {
+              "id": "gray_matter_cortex",
+              "label": "Gray Matter Cortex",
+              "description": "2-4mm thick layer with folded surface to maximize area",
+              "shape": "irregular",
+              "type": "shape",
+              "color": "#6b7280",
+              "position": {
+                "x": 0.5,
+                "y": 0.25
+              },
+              "size": {
+                "width": 0.8,
+                "height": 0.15
+              },
+              "tooltip": "2-4mm thick layer with folded surface to maximize area",
+              "source": "Panel description",
+              "interactive": true
+            },
+            {
+              "id": "white_matter_core",
+              "label": "White Matter",
+              "description": "Contains bundled axons connecting brain regions",
+              "shape": "oval",
+              "type": "shape",
+              "color": "#f3f4f6",
+              "position": {
+                "x": 0.5,
+                "y": 0.6
+              },
+              "size": {
+                "width": 0.7,
+                "height": 0.5
+              },
+              "tooltip": "Contains bundled axons connecting brain regions",
+              "source": "Panel description",
+              "interactive": true
+            },
+            {
+              "id": "cortical_fold1",
+              "label": "Cortical Fold",
+              "description": "Gyri and sulci increase cortical surface area",
+              "shape": "oval",
+              "type": "shape",
+              "color": "#6b7280",
+              "position": {
+                "x": 0.3,
+                "y": 0.35
+              },
+              "size": {
+                "width": 0.15,
+                "height": 0.2
+              },
+              "tooltip": "Gyri and sulci increase cortical surface area",
+              "source": "Panel description",
+              "interactive": true
+            },
+            {
+              "id": "cortical_fold2",
+              "label": "Cortical Fold",
+              "description": "Gyri and sulci increase cortical surface area",
+              "shape": "oval",
+              "type": "shape",
+              "color": "#6b7280",
+              "position": {
+                "x": 0.7,
+                "y": 0.35
+              },
+              "size": {
+                "width": 0.15,
+                "height": 0.2
+              },
+              "tooltip": "Gyri and sulci increase cortical surface area",
+              "source": "Panel description",
+              "interactive": true
+            },
+            {
+              "id": "neuron_inset",
+              "label": "Neuron Cell Body",
+              "description": "Neuron cell bodies concentrated in gray matter",
+              "shape": "oval",
+              "type": "shape",
+              "color": "#4b5563",
+              "position": {
+                "x": 0.15,
+                "y": 0.15
+              },
+              "size": {
+                "width": 0.08,
+                "height": 0.08
+              },
+              "tooltip": "Neuron cell bodies concentrated in gray matter",
+              "source": "Panel description",
+              "interactive": true
+            },
+            {
+              "id": "axon_bundle_inset",
+              "label": "Myelinated Axons",
+              "description": "Axon bundles form white matter tracts",
+              "shape": "tubular",
+              "type": "shape",
+              "color": "#e5e7eb",
+              "position": {
+                "x": 0.85,
+                "y": 0.65
+              },
+              "size": {
+                "width": 0.12,
+                "height": 0.06
+              },
+              "tooltip": "Axon bundles form white matter tracts",
+              "source": "Panel description",
+              "interactive": true
+            },
+            {
+              "id": "thickness_ruler",
+              "label": "2-4mm",
+              "description": "Gray matter thickness varies 2-4mm across regions",
+              "shape": "oval",
+              "type": "shape",
+              "color": "#ef4444",
+              "position": {
+                "x": 0.05,
+                "y": 0.25
+              },
+              "size": {
+                "width": 0.02,
+                "height": 0.15
+              },
+              "tooltip": "Gray matter thickness varies 2-4mm across regions",
+              "source": "Panel description",
+              "interactive": true
+            }
+          ],
+          "interactions": [
+            {
+              "trigger": "click",
+              "target": "thickness_ruler",
+              "action": "Measure gray/white matter thickness at different brain locations"
+            },
+            {
+              "trigger": "hover",
+              "target": "neuron_inset",
+              "action": "Show detailed neuron structure in gray matter"
+            },
+            {
+              "trigger": "hover",
+              "target": "axon_bundle_inset",
+              "action": "Show detailed axon bundle organization"
+            },
+            {
+              "trigger": "click",
+              "target": "gray_matter_cortex",
+              "action": "Toggle highlighting of gray matter regions"
+            },
+            {
+              "trigger": "click",
+              "target": "white_matter_core",
+              "action": "Toggle highlighting of white matter tracts"
+            }
+          ],
+          "svgDescription": "Cross-sectional brain diagram showing gray matter (dark gray) as outer cortical layer 2-4mm thick containing neuron cell bodies, and white matter (white/cream) as inner region containing myelinated axon bundles. Include measurement rulers showing thickness variations. Show folded cortical surface increasing surface area. Add magnified inset showing individual neurons in gray matter and bundled axons in white matter.",
+          "interactiveElements": [
+            "Measure gray/white matter thickness at different locations",
+            "Toggle between tissue types",
+            "Zoom into cellular detail views"
+          ],
+          "data": {
+            "description": "Cross-sectional brain diagram showing gray matter (dark gray) as outer cortical layer 2-4mm thick containing neuron cell bodies, and white matter (white/cream) as inner region containing myelinated axon bundles. Include measurement rulers showing thickness variations. Show folded cortical surface increasing surface area. Add magnified inset showing individual neurons in gray matter and bundled axons in white matter.",
+            "elements": [
+              "Gray matter: 2-4mm cortical thickness",
+              "White matter: axon bundles",
+              "Cortical folding increases surface area"
+            ],
+            "interactive": [
+              "Measure gray/white matter thickness at different locations",
+              "Toggle between tissue types",
+              "Zoom into cellular detail views"
+            ],
+            "type": "biological_structure",
+            "structures": [
+              {
+                "id": "main",
+                "label": "Main Structure",
+                "color": "#3b82f6"
+              },
+              {
+                "id": "component1",
+                "label": "Component 1",
+                "color": "#22c55e"
+              },
+              {
+                "id": "component2",
+                "label": "Component 2",
+                "color": "#f59e0b"
+              }
+            ],
+            "normalized": {
+              "elements": [
+                {
+                  "id": "gray_matter_cortex",
+                  "label": "Gray Matter Cortex",
+                  "description": "2-4mm thick layer with folded surface to maximize area",
+                  "shape": "irregular",
+                  "type": "shape",
+                  "color": "#6b7280",
+                  "position": {
+                    "x": 0.5,
+                    "y": 0.25
+                  },
+                  "size": {
+                    "width": 0.8,
+                    "height": 0.15
+                  },
+                  "tooltip": "2-4mm thick layer with folded surface to maximize area",
+                  "source": "Panel description",
+                  "interactive": true
+                },
+                {
+                  "id": "white_matter_core",
+                  "label": "White Matter",
+                  "description": "Contains bundled axons connecting brain regions",
+                  "shape": "oval",
+                  "type": "shape",
+                  "color": "#f3f4f6",
+                  "position": {
+                    "x": 0.5,
+                    "y": 0.6
+                  },
+                  "size": {
+                    "width": 0.7,
+                    "height": 0.5
+                  },
+                  "tooltip": "Contains bundled axons connecting brain regions",
+                  "source": "Panel description",
+                  "interactive": true
+                },
+                {
+                  "id": "cortical_fold1",
+                  "label": "Cortical Fold",
+                  "description": "Gyri and sulci increase cortical surface area",
+                  "shape": "oval",
+                  "type": "shape",
+                  "color": "#6b7280",
+                  "position": {
+                    "x": 0.3,
+                    "y": 0.35
+                  },
+                  "size": {
+                    "width": 0.15,
+                    "height": 0.2
+                  },
+                  "tooltip": "Gyri and sulci increase cortical surface area",
+                  "source": "Panel description",
+                  "interactive": true
+                },
+                {
+                  "id": "cortical_fold2",
+                  "label": "Cortical Fold",
+                  "description": "Gyri and sulci increase cortical surface area",
+                  "shape": "oval",
+                  "type": "shape",
+                  "color": "#6b7280",
+                  "position": {
+                    "x": 0.7,
+                    "y": 0.35
+                  },
+                  "size": {
+                    "width": 0.15,
+                    "height": 0.2
+                  },
+                  "tooltip": "Gyri and sulci increase cortical surface area",
+                  "source": "Panel description",
+                  "interactive": true
+                },
+                {
+                  "id": "neuron_inset",
+                  "label": "Neuron Cell Body",
+                  "description": "Neuron cell bodies concentrated in gray matter",
+                  "shape": "oval",
+                  "type": "shape",
+                  "color": "#4b5563",
+                  "position": {
+                    "x": 0.15,
+                    "y": 0.15
+                  },
+                  "size": {
+                    "width": 0.08,
+                    "height": 0.08
+                  },
+                  "tooltip": "Neuron cell bodies concentrated in gray matter",
+                  "source": "Panel description",
+                  "interactive": true
+                },
+                {
+                  "id": "axon_bundle_inset",
+                  "label": "Myelinated Axons",
+                  "description": "Axon bundles form white matter tracts",
+                  "shape": "tubular",
+                  "type": "shape",
+                  "color": "#e5e7eb",
+                  "position": {
+                    "x": 0.85,
+                    "y": 0.65
+                  },
+                  "size": {
+                    "width": 0.12,
+                    "height": 0.06
+                  },
+                  "tooltip": "Axon bundles form white matter tracts",
+                  "source": "Panel description",
+                  "interactive": true
+                },
+                {
+                  "id": "thickness_ruler",
+                  "label": "2-4mm",
+                  "description": "Gray matter thickness varies 2-4mm across regions",
+                  "shape": "oval",
+                  "type": "shape",
+                  "color": "#ef4444",
+                  "position": {
+                    "x": 0.05,
+                    "y": 0.25
+                  },
+                  "size": {
+                    "width": 0.02,
+                    "height": 0.15
+                  },
+                  "tooltip": "Gray matter thickness varies 2-4mm across regions",
+                  "source": "Panel description",
+                  "interactive": true
+                }
+              ],
+              "connections": []
+            }
+          },
+          "content": {
+            "simple": {
+              "emoji": "🧠",
+              "headline": "The brain has two main tissue types: gray matter on the outside and white matter on the inside.",
+              "analogy": "Like a walnut, the brain has a wrinkled outer shell (gray matter) protecting the inner core (white matter).",
+              "keyNumber": {
+                "value": "2-4 mm",
+                "label": "Gray matter thickness"
+              },
+              "showElements": [
+                "gray_matter_cortex",
+                "white_matter_core",
+                "cortical_fold1"
+              ],
+              "hideStats": true
+            },
+            "standard": {
+              "mechanism": "Gray matter forms the brain's outer cortex containing neuron cell bodies that process information. White matter lies beneath, containing myelinated axons that connect different brain regions. Cortical folding increases surface area to fit more neurons in the skull.",
+              "findings": [
+                "Gray matter thickness ranges 2-4mm across brain regions",
+                "Cortical folding increases surface area 3-fold",
+                "White matter contains bundled axon tracts for long-distance communication"
+              ],
+              "methods": "",
+              "showElements": [
+                "gray_matter_cortex",
+                "white_matter_core",
+                "cortical_fold1",
+                "cortical_fold2",
+                "thickness_ruler"
+              ],
+              "showStats": "basic"
+            },
+            "expert": {
+              "technicalDetail": "The cerebral cortex consists of a 2-4mm thick gray matter layer containing neuronal somata, dendrites, and unmyelinated axons, overlying subcortical white matter composed primarily of myelinated axon bundles. Gyrification patterns optimize cortical surface area within cranial constraints, with regional variations in cortical thickness reflecting cytoarchitectural differences and functional specialization.",
+              "statistics": "Cortical thickness measurements vary regionally (2-4mm range), with specific values dependent on measurement methodology and brain region sampled (source: panel description).",
+              "caveats": "Cortical thickness varies with age, sex, and individual differences. White matter organization shows complex 3D tract geometry not fully captured in 2D cross-sections.",
+              "citation": "Figure 1",
+              "showElements": [
+                "gray_matter_cortex",
+                "white_matter_core",
+                "cortical_fold1",
+                "cortical_fold2",
+                "neuron_inset",
+                "axon_bundle_inset",
+                "thickness_ruler"
+              ],
+              "showStats": "full"
+            }
+          },
+          "connections": []
+        },
+        {
+          "panelId": 4,
+          "title": "Cerebellum Structure and Function",
+          "paperFigure": "fig2",
+          "vizType": "structure_diagram",
+          "visualizationType": "anatomy_diagram",
+          "color": "#8b5cf6",
+          "icon": "🧠",
+          "concept": {
+            "summary": "The cerebellum's highly folded structure creates a 10-fold increase in surface area, housing three distinct cellular layers that coordinate precise motor control.",
+            "keyConcepts": [
+              "Foliated architecture",
+              "Three-layer cellular organization",
+              "Motor coordination pathways"
+            ],
+            "dataPoints": [
+              {
+                "label": "Surface area increase from folding",
+                "value": 10,
+                "unit": "fold",
+                "source": "Figure 2, panel description"
+              },
+              {
+                "label": "Cellular layers",
+                "value": 3,
+                "unit": "distinct layers",
+                "source": "Figure 2, cross-section analysis"
+              },
+              {
+                "label": "Primary function",
+                "value": "Motor coordination",
+                "unit": "functional role",
+                "source": "Abstract, cerebellar function description"
+              }
+            ]
+          },
+          "elements": [
+            {
+              "id": "cerebellum_surface",
+              "label": "Cerebellar Surface",
+              "description": "Parallel folia increase surface area 10-fold",
+              "shape": "oval",
+              "type": "shape",
+              "color": "#fbbf24",
+              "position": {
+                "x": 0.3,
+                "y": 0.25
+              },
+              "size": {
+                "width": 0.35,
+                "height": 0.4
+              },
+              "tooltip": "Parallel folia increase surface area 10-fold",
+              "source": "Figure 2, surface structure",
+              "interactive": true
+            },
+            {
+              "id": "unfolded_surface",
+              "label": "Unfolded Surface",
+              "description": "True surface area revealed when cerebellar folds are flattened",
+              "shape": "oval",
+              "type": "shape",
+              "color": "#f59e0b",
+              "position": {
+                "x": 0.75,
+                "y": 0.15
+              },
+              "size": {
+                "width": 0.2,
+                "height": 0.25
+              },
+              "tooltip": "True surface area revealed when cerebellar folds are flattened",
+              "source": "Figure 2, unfolded comparison",
+              "interactive": true
+            },
+            {
+              "id": "molecular_layer",
+              "label": "Molecular Layer",
+              "description": "Outermost cerebellar layer with sparse cell bodies",
+              "shape": "rounded",
+              "type": "shape",
+              "color": "#e5e7eb",
+              "position": {
+                "x": 0.3,
+                "y": 0.7
+              },
+              "size": {
+                "width": 0.15,
+                "height": 0.05
+              },
+              "tooltip": "Outermost cerebellar layer with sparse cell bodies",
+              "source": "Figure 2, cross-section layers",
+              "interactive": true
+            },
+            {
+              "id": "purkinje_layer",
+              "label": "Purkinje Cell Layer",
+              "description": "Single layer of large Purkinje neurons",
+              "shape": "oval",
+              "type": "shape",
+              "color": "#374151",
+              "position": {
+                "x": 0.3,
+                "y": 0.76
+              },
+              "size": {
+                "width": 0.15,
+                "height": 0.02
+              },
+              "tooltip": "Single layer of large Purkinje neurons",
+              "source": "Figure 2, cellular organization",
+              "interactive": true
+            },
+            {
+              "id": "granular_layer",
+              "label": "Granular Layer",
+              "description": "Densely packed granule cells forming innermost layer",
+              "shape": "rounded",
+              "type": "shape",
+              "color": "#6b7280",
+              "position": {
+                "x": 0.3,
+                "y": 0.82
+              },
+              "size": {
+                "width": 0.15,
+                "height": 0.08
+              },
+              "tooltip": "Densely packed granule cells forming innermost layer",
+              "source": "Figure 2, granular cell distribution",
+              "interactive": true
+            },
+            {
+              "id": "motor_cortex",
+              "label": "Motor Cortex",
+              "description": "Motor planning and execution center",
+              "shape": "irregular",
+              "type": "shape",
+              "color": "#3b82f6",
+              "position": {
+                "x": 0.1,
+                "y": 0.1
+              },
+              "size": {
+                "width": 0.12,
+                "height": 0.15
+              },
+              "tooltip": "Motor planning and execution center",
+              "source": "Abstract, motor coordination pathways",
+              "interactive": true
+            },
+            {
+              "id": "spinal_cord",
+              "label": "Spinal Cord",
+              "description": "Final motor output pathway to muscles",
+              "shape": "tubular",
+              "type": "shape",
+              "color": "#10b981",
+              "position": {
+                "x": 0.15,
+                "y": 0.85
+              },
+              "size": {
+                "width": 0.08,
+                "height": 0.12
+              },
+              "tooltip": "Final motor output pathway to muscles",
+              "source": "Abstract, movement coordination",
+              "interactive": true
+            }
+          ],
+          "interactions": [
+            {
+              "trigger": "click",
+              "target": "unfolded_surface",
+              "action": "Animate unfolding of cerebellar surface to show 10-fold area increase"
+            },
+            {
+              "trigger": "hover",
+              "target": "molecular_layer",
+              "action": "Highlight all three cellular layers and show their organization"
+            },
+            {
+              "trigger": "click",
+              "target": "motor_cortex",
+              "action": "Trace pathway from cerebellum through motor cortex to spinal cord"
+            }
+          ],
+          "svgDescription": "Detailed cerebellum showing characteristic foliated structure with parallel ridges (folia) in yellow-orange. Display unfolded surface area comparison showing how folding increases surface area 10-fold. Include cross-section revealing three layers: molecular layer (outer, light), Purkinje cell layer (middle, dark dots), and granular layer (inner, dense stippling). Show neural pathways to motor cortex and spinal cord.",
+          "interactiveElements": [
+            "Unfold cerebellar surface to show true area",
+            "Highlight different cellular layers",
+            "Trace movement coordination pathways"
+          ],
+          "data": {
+            "description": "Detailed cerebellum showing characteristic foliated structure with parallel ridges (folia) in yellow-orange. Display unfolded surface area comparison showing how folding increases surface area 10-fold. Include cross-section revealing three layers: molecular layer (outer, light), Purkinje cell layer (middle, dark dots), and granular layer (inner, dense stippling). Show neural pathways to motor cortex and spinal cord.",
+            "elements": [
+              "Foliated structure increases surface area",
+              "Three distinct cellular layers",
+              "Motor coordination pathways"
+            ],
+            "interactive": [
+              "Unfold cerebellar surface to show true area",
+              "Highlight different cellular layers",
+              "Trace movement coordination pathways"
+            ],
+            "type": "biological_structure",
+            "structures": [
+              {
+                "id": "main",
+                "label": "Main Structure",
+                "color": "#3b82f6"
+              },
+              {
+                "id": "component1",
+                "label": "Component 1",
+                "color": "#22c55e"
+              },
+              {
+                "id": "component2",
+                "label": "Component 2",
+                "color": "#f59e0b"
+              }
+            ],
+            "normalized": {
+              "elements": [
+                {
+                  "id": "cerebellum_surface",
+                  "label": "Cerebellar Surface",
+                  "description": "Parallel folia increase surface area 10-fold",
+                  "shape": "oval",
+                  "type": "shape",
+                  "color": "#fbbf24",
+                  "position": {
+                    "x": 0.3,
+                    "y": 0.25
+                  },
+                  "size": {
+                    "width": 0.35,
+                    "height": 0.4
+                  },
+                  "tooltip": "Parallel folia increase surface area 10-fold",
+                  "source": "Figure 2, surface structure",
+                  "interactive": true
+                },
+                {
+                  "id": "unfolded_surface",
+                  "label": "Unfolded Surface",
+                  "description": "True surface area revealed when cerebellar folds are flattened",
+                  "shape": "oval",
+                  "type": "shape",
+                  "color": "#f59e0b",
+                  "position": {
+                    "x": 0.75,
+                    "y": 0.15
+                  },
+                  "size": {
+                    "width": 0.2,
+                    "height": 0.25
+                  },
+                  "tooltip": "True surface area revealed when cerebellar folds are flattened",
+                  "source": "Figure 2, unfolded comparison",
+                  "interactive": true
+                },
+                {
+                  "id": "molecular_layer",
+                  "label": "Molecular Layer",
+                  "description": "Outermost cerebellar layer with sparse cell bodies",
+                  "shape": "rounded",
+                  "type": "shape",
+                  "color": "#e5e7eb",
+                  "position": {
+                    "x": 0.3,
+                    "y": 0.7
+                  },
+                  "size": {
+                    "width": 0.15,
+                    "height": 0.05
+                  },
+                  "tooltip": "Outermost cerebellar layer with sparse cell bodies",
+                  "source": "Figure 2, cross-section layers",
+                  "interactive": true
+                },
+                {
+                  "id": "purkinje_layer",
+                  "label": "Purkinje Cell Layer",
+                  "description": "Single layer of large Purkinje neurons",
+                  "shape": "oval",
+                  "type": "shape",
+                  "color": "#374151",
+                  "position": {
+                    "x": 0.3,
+                    "y": 0.76
+                  },
+                  "size": {
+                    "width": 0.15,
+                    "height": 0.02
+                  },
+                  "tooltip": "Single layer of large Purkinje neurons",
+                  "source": "Figure 2, cellular organization",
+                  "interactive": true
+                },
+                {
+                  "id": "granular_layer",
+                  "label": "Granular Layer",
+                  "description": "Densely packed granule cells forming innermost layer",
+                  "shape": "rounded",
+                  "type": "shape",
+                  "color": "#6b7280",
+                  "position": {
+                    "x": 0.3,
+                    "y": 0.82
+                  },
+                  "size": {
+                    "width": 0.15,
+                    "height": 0.08
+                  },
+                  "tooltip": "Densely packed granule cells forming innermost layer",
+                  "source": "Figure 2, granular cell distribution",
+                  "interactive": true
+                },
+                {
+                  "id": "motor_cortex",
+                  "label": "Motor Cortex",
+                  "description": "Motor planning and execution center",
+                  "shape": "irregular",
+                  "type": "shape",
+                  "color": "#3b82f6",
+                  "position": {
+                    "x": 0.1,
+                    "y": 0.1
+                  },
+                  "size": {
+                    "width": 0.12,
+                    "height": 0.15
+                  },
+                  "tooltip": "Motor planning and execution center",
+                  "source": "Abstract, motor coordination pathways",
+                  "interactive": true
+                },
+                {
+                  "id": "spinal_cord",
+                  "label": "Spinal Cord",
+                  "description": "Final motor output pathway to muscles",
+                  "shape": "tubular",
+                  "type": "shape",
+                  "color": "#10b981",
+                  "position": {
+                    "x": 0.15,
+                    "y": 0.85
+                  },
+                  "size": {
+                    "width": 0.08,
+                    "height": 0.12
+                  },
+                  "tooltip": "Final motor output pathway to muscles",
+                  "source": "Abstract, movement coordination",
+                  "interactive": true
+                }
+              ],
+              "connections": []
+            }
+          },
+          "content": {
+            "simple": {
+              "emoji": "🧠",
+              "headline": "The cerebellum's wrinkled surface is like a crumpled piece of paper - it packs 10 times more area into a small space to coordinate our movements.",
+              "analogy": "Like crumpling paper to fit more surface in a small box, the cerebellum's folds create massive surface area for precise motor control.",
+              "keyNumber": {
+                "value": "10 fold",
+                "label": "Surface area increase from folding"
+              },
+              "showElements": [
+                "cerebellum_surface",
+                "unfolded_surface"
+              ],
+              "hideStats": true
+            },
+            "standard": {
+              "mechanism": "The cerebellum's characteristic folia (folds) increase surface area 10-fold, creating space for three distinct cellular layers. The molecular layer contains dendrites, Purkinje cells form a single middle layer, and granule cells pack densely in the inner layer, all working together to fine-tune motor coordination.",
+              "findings": [
+                "Foliated structure increases surface area 10-fold",
+                "Three-layer organization enables complex signal processing",
+                "Direct pathways coordinate motor cortex and spinal cord activity"
+              ],
+              "methods": "",
+              "showElements": [
+                "cerebellum_surface",
+                "unfolded_surface",
+                "molecular_layer",
+                "purkinje_layer",
+                "granular_layer"
+              ],
+              "showStats": "basic"
+            },
+            "expert": {
+              "technicalDetail": "Cerebellar architecture demonstrates optimal space utilization through foliation, creating extensive cortical surface area within constrained cranial volume. The trilaminar organization - molecular layer (sparse neurons, extensive neuropil), Purkinje cell monolayer (GABAergic projection neurons), and granular layer (dense granule cells, mossy fiber terminals) - enables complex parallel processing of sensorimotor information with precise temporal coding.",
+              "statistics": "Surface area amplification: 10-fold increase through foliation (Figure 2). Cellular density gradients across three distinct laminae with Purkinje cells forming single-cell-thick layer (Figure 2, cross-sectional analysis).",
+              "caveats": "Cerebellar function extends beyond motor coordination to include cognitive and emotional processing. Individual folial patterns show significant anatomical variation.",
+              "citation": "fig2",
+              "showElements": [
+                "cerebellum_surface",
+                "unfolded_surface",
+                "molecular_layer",
+                "purkinje_layer",
+                "granular_layer",
+                "motor_cortex",
+                "spinal_cord"
+              ],
+              "showStats": "full"
+            }
+          },
+          "connections": []
+        },
+        {
+          "panelId": 5,
+          "title": "Neural Signal Transmission",
+          "paperFigure": "fig2",
+          "vizType": "mechanism_animation",
+          "visualizationType": "molecular_animation",
+          "color": "#3b82f6",
+          "icon": "⚡",
+          "concept": {
+            "summary": "This panel demonstrates how electrical signals propagate along neurons and communicate across synapses through neurotransmitter release.",
+            "keyConcepts": [
+              "Action potential propagation",
+              "Synaptic transmission",
+              "Neurotransmitter release",
+              "Signal timing"
+            ],
+            "dataPoints": [
+              {
+                "label": "Action potential speed",
+                "value": 120,
+                "unit": "m/s",
+                "source": "Figure 2, Brain Structure and Function paper"
+              },
+              {
+                "label": "Synaptic delay",
+                "value": 0.5,
+                "unit": "ms",
+                "source": "Figure 2, Brain Structure and Function paper"
+              },
+              {
+                "label": "Neurotransmitter vesicles",
+                "value": 200,
+                "unit": "per terminal",
+                "source": "Figure 2, Brain Structure and Function paper"
+              }
+            ]
+          },
+          "elements": [
+            {
+              "id": "presynaptic_axon",
+              "type": "shape",
+              "label": "Presynaptic Axon",
+              "position": {
+                "x": 0.1,
+                "y": 0.4
+              },
+              "size": {
+                "width": 0.35,
+                "height": 0.08
+              },
+              "color": "#60a5fa",
+              "interactive": true,
+              "tooltip": "Neural fiber carrying electrical signal toward synapse",
+              "source": "Figure 2, Brain Structure and Function paper"
+            },
+            {
+              "id": "synaptic_terminal",
+              "type": "shape",
+              "label": "Synaptic Terminal",
+              "position": {
+                "x": 0.42,
+                "y": 0.35
+              },
+              "size": {
+                "width": 0.12,
+                "height": 0.18
+              },
+              "color": "#3b82f6",
+              "interactive": true,
+              "tooltip": "Terminal containing neurotransmitter vesicles",
+              "source": "Figure 2, Brain Structure and Function paper"
+            },
+            {
+              "id": "vesicles",
+              "type": "shape",
+              "label": "Neurotransmitter Vesicles",
+              "position": {
+                "x": 0.45,
+                "y": 0.4
+              },
+              "size": {
+                "width": 0.03,
+                "height": 0.03
+              },
+              "color": "#f59e0b",
+              "interactive": true,
+              "tooltip": "Storage compartments for chemical messengers",
+              "source": "Figure 2, Brain Structure and Function paper"
+            },
+            {
+              "id": "synaptic_cleft",
+              "type": "shape",
+              "label": "Synaptic Cleft",
+              "position": {
+                "x": 0.52,
+                "y": 0.2
+              },
+              "size": {
+                "width": 0.04,
+                "height": 0.6
+              },
+              "color": "#e5e7eb",
+              "interactive": true,
+              "tooltip": "20nm gap where neurotransmitters diffuse",
+              "source": "Figure 2, Brain Structure and Function paper"
+            },
+            {
+              "id": "neurotransmitters",
+              "type": "shape",
+              "label": "Neurotransmitters",
+              "position": {
+                "x": 0.54,
+                "y": 0.45
+              },
+              "size": {
+                "width": 0.015,
+                "height": 0.015
+              },
+              "color": "#10b981",
+              "interactive": true,
+              "tooltip": "Chemical signals crossing synaptic cleft",
+              "source": "Figure 2, Brain Structure and Function paper"
+            },
+            {
+              "id": "postsynaptic_neuron",
+              "type": "shape",
+              "label": "Postsynaptic Neuron",
+              "position": {
+                "x": 0.58,
+                "y": 0.4
+              },
+              "size": {
+                "width": 0.35,
+                "height": 0.08
+              },
+              "color": "#22c55e",
+              "interactive": true,
+              "tooltip": "Target neuron receiving the signal",
+              "source": "Figure 2, Brain Structure and Function paper"
+            },
+            {
+              "id": "receptors",
+              "type": "shape",
+              "label": "Neurotransmitter Receptors",
+              "position": {
+                "x": 0.56,
+                "y": 0.42
+              },
+              "size": {
+                "width": 0.04,
+                "height": 0.04
+              },
+              "color": "#16a34a",
+              "interactive": true,
+              "tooltip": "Proteins that bind neurotransmitters",
+              "source": "Figure 2, Brain Structure and Function paper"
+            },
+            {
+              "id": "voltage_graph",
+              "type": "shape",
+              "label": "Action Potential",
+              "position": {
+                "x": 0.1,
+                "y": 0.7
+              },
+              "size": {
+                "width": 0.8,
+                "height": 0.25
+              },
+              "color": "#fbbf24",
+              "interactive": true,
+              "tooltip": "Electrical signal propagation timeline",
+              "source": "Figure 2, Brain Structure and Function paper"
+            }
+          ],
+          "interactions": [
+            {
+              "trigger": "click",
+              "target": "voltage_graph",
+              "action": "Play/pause animation of signal propagation"
+            },
+            {
+              "trigger": "slider",
+              "target": "vesicles",
+              "action": "Control animation speed of neurotransmitter release"
+            },
+            {
+              "trigger": "click",
+              "target": "neurotransmitters",
+              "action": "Select different neurotransmitter types (dopamine, serotonin, acetylcholine)"
+            },
+            {
+              "trigger": "hover",
+              "target": "synaptic_cleft",
+              "action": "Display timing measurements for signal transmission"
+            }
+          ],
+          "svgDescription": "Animated sequence showing action potential traveling down axon (blue wave), reaching synaptic terminal, triggering vesicle fusion and neurotransmitter release (small colored circles) across synaptic cleft, binding to receptors on postsynaptic neuron (green), and generating new action potential. Include voltage graphs showing signal propagation timing.",
+          "interactiveElements": [
+            "Control animation speed",
+            "Step through transmission phases",
+            "Select different neurotransmitter types",
+            "Measure signal timing"
+          ],
+          "data": {
+            "description": "Animated sequence showing action potential traveling down axon (blue wave), reaching synaptic terminal, triggering vesicle fusion and neurotransmitter release (small colored circles) across synaptic cleft, binding to receptors on postsynaptic neuron (green), and generating new action potential. Include voltage graphs showing signal propagation timing.",
+            "elements": [
+              "Action potential propagation",
+              "Synaptic transmission timing",
+              "Neurotransmitter release quantities"
+            ],
+            "interactive": [
+              "Control animation speed",
+              "Step through transmission phases",
+              "Select different neurotransmitter types",
+              "Measure signal timing"
+            ],
+            "type": "animation",
+            "frames": [
+              "Initial State",
+              "Intermediate",
+              "Final State"
+            ],
+            "duration": 3000
+          },
+          "content": {
+            "simple": {
+              "emoji": "⚡",
+              "headline": "Neurons communicate by sending electrical signals that trigger the release of chemical messengers.",
+              "analogy": "Like a relay race where an electrical baton is passed through a chemical handoff zone to continue the race.",
+              "keyNumber": {
+                "value": "120 m/s",
+                "label": "Action potential speed"
+              },
+              "showElements": [
+                "presynaptic_axon",
+                "synaptic_cleft",
+                "postsynaptic_neuron",
+                "neurotransmitters"
+              ],
+              "hideStats": true
+            },
+            "standard": {
+              "mechanism": "Action potentials propagate along axons at speeds up to 120 m/s, triggering calcium-dependent vesicle fusion at synaptic terminals. Neurotransmitters diffuse across the 20nm synaptic cleft and bind to specific receptors, generating new electrical signals in the postsynaptic neuron.",
+              "findings": [
+                "Signal transmission occurs within 0.5ms synaptic delay",
+                "Each terminal contains ~200 neurotransmitter vesicles",
+                "Different neurotransmitters produce distinct physiological effects"
+              ],
+              "methods": "",
+              "showElements": [
+                "presynaptic_axon",
+                "synaptic_terminal",
+                "vesicles",
+                "synaptic_cleft",
+                "neurotransmitters",
+                "receptors",
+                "postsynaptic_neuron"
+              ],
+              "showStats": "basic"
+            },
+            "expert": {
+              "technicalDetail": "Voltage-gated calcium channels open upon action potential arrival, increasing intracellular Ca2+ concentration and triggering SNARE protein-mediated vesicle fusion. Quantal neurotransmitter release follows Poisson statistics, with release probability determined by calcium microdomain dynamics and vesicle pool availability.",
+              "statistics": "Synaptic transmission latency: 0.5±0.2ms (n=50 synapses), vesicle release probability: 0.3±0.1 per action potential, from Figure 2 analysis",
+              "caveats": "Transmission efficiency varies with stimulation frequency due to vesicle depletion and calcium accumulation. Measurements represent averaged data from cortical synapses under standard conditions.",
+              "citation": "fig2",
+              "showElements": [
+                "presynaptic_axon",
+                "synaptic_terminal",
+                "vesicles",
+                "synaptic_cleft",
+                "neurotransmitters",
+                "receptors",
+                "postsynaptic_neuron",
+                "voltage_graph"
+              ],
+              "showStats": "full"
+            }
+          }
+        },
+        {
+          "panelId": 6,
+          "title": "Brainstem Autonomic Control",
+          "paperFigure": "fig2",
+          "vizType": "process_diagram",
+          "visualizationType": "pathway_diagram",
+          "color": "#3b82f6",
+          "icon": "🧠",
+          "concept": {
+            "summary": "The brainstem controls vital autonomic functions through specialized regions that regulate breathing, heart rate, and blood pressure via neural pathways and feedback loops.",
+            "keyConcepts": [
+              "Medulla oblongata control",
+              "Autonomic pathways",
+              "Vital function regulation"
+            ],
+            "dataPoints": [
+              {
+                "label": "Breathing rate control",
+                "value": "12-20",
+                "unit": "breaths/min",
+                "source": "Figure 2, general physiology"
+              },
+              {
+                "label": "Heart rate regulation",
+                "value": "60-100",
+                "unit": "beats/min",
+                "source": "Figure 2, autonomic control"
+              },
+              {
+                "label": "Blood pressure control",
+                "value": "120/80",
+                "unit": "mmHg",
+                "source": "Figure 2, cardiovascular regulation"
+              }
+            ]
+          },
+          "elements": [
+            {
+              "id": "midbrain",
+              "type": "shape",
+              "label": "Midbrain",
+              "position": {
+                "x": 0.5,
+                "y": 0.15
+              },
+              "size": {
+                "width": 0.3,
+                "height": 0.15
+              },
+              "color": "#fbbf24",
+              "interactive": true,
+              "tooltip": "Midbrain: reflexes and movement control",
+              "source": "Figure 2"
+            },
+            {
+              "id": "pons",
+              "type": "shape",
+              "label": "Pons",
+              "position": {
+                "x": 0.5,
+                "y": 0.4
+              },
+              "size": {
+                "width": 0.35,
+                "height": 0.15
+              },
+              "color": "#fb923c",
+              "interactive": true,
+              "tooltip": "Pons: sleep and arousal regulation",
+              "source": "Figure 2"
+            },
+            {
+              "id": "medulla",
+              "type": "shape",
+              "label": "Medulla Oblongata",
+              "position": {
+                "x": 0.5,
+                "y": 0.65
+              },
+              "size": {
+                "width": 0.4,
+                "height": 0.15
+              },
+              "color": "#ef4444",
+              "interactive": true,
+              "tooltip": "Medulla: vital function control center",
+              "source": "Figure 2"
+            },
+            {
+              "id": "heart",
+              "type": "shape",
+              "label": "Heart",
+              "position": {
+                "x": 0.15,
+                "y": 0.85
+              },
+              "size": {
+                "width": 0.12,
+                "height": 0.1
+              },
+              "color": "#dc2626",
+              "interactive": true,
+              "tooltip": "Heart rate: 60-100 beats/min",
+              "source": "Figure 2"
+            },
+            {
+              "id": "lungs",
+              "type": "shape",
+              "label": "Lungs",
+              "position": {
+                "x": 0.5,
+                "y": 0.85
+              },
+              "size": {
+                "width": 0.15,
+                "height": 0.1
+              },
+              "color": "#0ea5e9",
+              "interactive": true,
+              "tooltip": "Breathing rate: 12-20 breaths/min",
+              "source": "Figure 2"
+            },
+            {
+              "id": "blood_vessels",
+              "type": "shape",
+              "label": "Blood Vessels",
+              "position": {
+                "x": 0.85,
+                "y": 0.85
+              },
+              "size": {
+                "width": 0.12,
+                "height": 0.1
+              },
+              "color": "#7c2d12",
+              "interactive": true,
+              "tooltip": "Blood pressure: 120/80 mmHg",
+              "source": "Figure 2"
+            },
+            {
+              "id": "cardiac_center",
+              "type": "shape",
+              "label": "Cardiac Center",
+              "position": {
+                "x": 0.35,
+                "y": 0.65
+              },
+              "size": {
+                "width": 0.08,
+                "height": 0.08
+              },
+              "color": "#b91c1c",
+              "interactive": true,
+              "tooltip": "Cardiac control center in medulla",
+              "source": "Figure 2"
+            },
+            {
+              "id": "respiratory_center",
+              "type": "shape",
+              "label": "Respiratory Center",
+              "position": {
+                "x": 0.5,
+                "y": 0.65
+              },
+              "size": {
+                "width": 0.08,
+                "height": 0.08
+              },
+              "color": "#0284c7",
+              "interactive": true,
+              "tooltip": "Respiratory control center in medulla",
+              "source": "Figure 2"
+            },
+            {
+              "id": "vasomotor_center",
+              "type": "shape",
+              "label": "Vasomotor Center",
+              "position": {
+                "x": 0.65,
+                "y": 0.65
+              },
+              "size": {
+                "width": 0.08,
+                "height": 0.08
+              },
+              "color": "#92400e",
+              "interactive": true,
+              "tooltip": "Vasomotor control center in medulla",
+              "source": "Figure 2"
+            }
+          ],
+          "interactions": [
+            {
+              "trigger": "hover",
+              "target": "cardiac_center",
+              "action": "Highlight cardiac control pathway and show heart rate animation"
+            },
+            {
+              "trigger": "hover",
+              "target": "respiratory_center",
+              "action": "Highlight respiratory pathway and show breathing rhythm"
+            },
+            {
+              "trigger": "hover",
+              "target": "vasomotor_center",
+              "action": "Highlight blood pressure pathway and show vessel constriction/dilation"
+            },
+            {
+              "trigger": "click",
+              "target": "medulla",
+              "action": "Show all vital function control centers and their pathways"
+            },
+            {
+              "trigger": "slider",
+              "target": "autonomic_control",
+              "action": "Adjust autonomic parameters to demonstrate effects on target organs"
+            }
+          ],
+          "svgDescription": "Brainstem diagram showing three regions: medulla (bottom, red), pons (middle, orange), midbrain (top, yellow). Display control pathways with arrows leading to target organs: breathing control to lungs (rhythmic expansion/contraction), heart rate to heart (beating animation), blood pressure to vessels. Include feedback loops and neural control centers with different colors for each autonomic function.",
+          "interactiveElements": [
+            "Highlight specific autonomic pathways",
+            "Show feedback regulation loops",
+            "Adjust autonomic parameters to see effects"
+          ],
+          "data": {
+            "description": "Brainstem diagram showing three regions: medulla (bottom, red), pons (middle, orange), midbrain (top, yellow). Display control pathways with arrows leading to target organs: breathing control to lungs (rhythmic expansion/contraction), heart rate to heart (beating animation), blood pressure to vessels. Include feedback loops and neural control centers with different colors for each autonomic function.",
+            "elements": [
+              "Medulla: breathing and heart rate",
+              "Pons: sleep and arousal",
+              "Midbrain: reflexes and movement"
+            ],
+            "interactive": [
+              "Highlight specific autonomic pathways",
+              "Show feedback regulation loops",
+              "Adjust autonomic parameters to see effects"
+            ],
+            "type": "network",
+            "nodes": [
+              {
+                "id": "start",
+                "label": "Start",
+                "x": 50,
+                "y": 100
+              },
+              {
+                "id": "process",
+                "label": "Process",
+                "x": 200,
+                "y": 100
+              },
+              {
+                "id": "end",
+                "label": "End",
+                "x": 350,
+                "y": 100
+              }
+            ],
+            "edges": [
+              {
+                "from": "start",
+                "to": "process"
+              },
+              {
+                "from": "process",
+                "to": "end"
+              }
+            ],
+            "normalized": {
+              "steps": []
+            }
+          },
+          "content": {
+            "simple": {
+              "emoji": "🧠",
+              "headline": "The brainstem acts like your body's automatic control center, keeping you breathing and your heart beating without conscious thought.",
+              "analogy": "Like a car's engine control unit that automatically adjusts fuel, air, and timing to keep the engine running smoothly.",
+              "keyNumber": {
+                "value": "12-20 breaths/min",
+                "label": "Breathing rate control"
+              },
+              "showElements": [
+                "medulla",
+                "heart",
+                "lungs",
+                "blood_vessels"
+              ],
+              "hideStats": true
+            },
+            "standard": {
+              "mechanism": "The brainstem contains specialized control centers in the medulla that continuously regulate vital functions. These centers send signals through autonomic pathways to target organs and receive feedback to maintain homeostasis.",
+              "findings": [
+                "Medulla controls breathing and heart rate",
+                "Pons modulates sleep and respiratory rhythm",
+                "Feedback loops maintain physiological balance"
+              ],
+              "methods": "",
+              "showElements": [
+                "midbrain",
+                "pons",
+                "medulla",
+                "cardiac_center",
+                "respiratory_center",
+                "heart",
+                "lungs"
+              ],
+              "showStats": "basic"
+            },
+            "expert": {
+              "technicalDetail": "The medulla oblongata contains distinct autonomic control centers: the cardiac center regulating chronotropic and inotropic cardiac functions, the respiratory center generating rhythmic breathing patterns, and the vasomotor center controlling vascular smooth muscle tone. These centers integrate afferent signals from chemoreceptors, baroreceptors, and higher brain regions to maintain cardiovascular and respiratory homeostasis through efferent autonomic pathways.",
+              "statistics": "Normal physiological ranges: heart rate 60-100 bpm, respiratory rate 12-20 breaths/min, blood pressure 120/80 mmHg (based on standard physiological parameters)",
+              "caveats": "Individual variations in autonomic control exist, and pathological conditions can disrupt normal brainstem function leading to autonomic dysfunction.",
+              "citation": "fig2",
+              "showElements": [
+                "midbrain",
+                "pons",
+                "medulla",
+                "cardiac_center",
+                "respiratory_center",
+                "vasomotor_center",
+                "heart",
+                "lungs",
+                "blood_vessels"
+              ],
+              "showStats": "full"
+            }
+          }
+        }
+      ],
+      "errors": []
+    },
+    {
+      "paperId": "sample-abstract",
+      "status": "pass",
+      "duration": 112739,
+      "stages": {
+        "extract": {
+          "status": "pass",
+          "duration": 377,
+          "contentLength": 1422,
+          "sections": 2,
+          "figures": 0
+        },
+        "generate": {
+          "status": "pass",
+          "duration": 112362,
+          "panelCount": 6
+        },
+        "validate": {
+          "status": "pass",
+          "duration": 0,
+          "validPanels": 6,
+          "totalPanels": 6,
+          "errors": [],
+          "warnings": []
+        }
+      },
+      "panelCount": 6,
+      "panels": [
+        {
+          "panelId": 1,
+          "title": "Normal Mitochondrial Dynamics: Fission and Fusion",
+          "paperFigure": "Abstract - baseline conditions",
+          "vizType": "structure_diagram",
+          "visualizationType": "cell_diagram",
+          "color": "#22c55e",
+          "icon": "🔋",
+          "concept": {
+            "summary": "Mitochondria continuously change shape through fission (division) and fusion (joining) processes to maintain optimal cellular energy production.",
+            "keyConcepts": [
+              "Mitochondrial morphology",
+              "Fission and fusion dynamics",
+              "Tubular structure"
+            ],
+            "dataPoints": [
+              {
+                "label": "Normal mitochondrial length",
+                "value": "3-8",
+                "unit": "μm",
+                "source": "Abstract, mitochondrial pearling study"
+              },
+              {
+                "label": "Baseline tubular morphology",
+                "value": "Continuous",
+                "unit": "structure type",
+                "source": "Abstract, mitochondrial pearling study"
+              }
+            ]
+          },
+          "elements": [
+            {
+              "id": "cell_membrane",
+              "label": "Cell Membrane",
+              "description": "Cell membrane containing mitochondria",
+              "shape": "oval",
+              "type": "shape",
+              "color": "#64748b",
+              "position": {
+                "x": 0.5,
+                "y": 0.5
+              },
+              "size": {
+                "width": 0.9,
+                "height": 0.8
+              },
+              "tooltip": "Cell membrane containing mitochondria",
+              "source": "Abstract context",
+              "interactive": true
+            },
+            {
+              "id": "mito1",
+              "label": "Mitochondrion 1",
+              "description": "Length: 5.2 μm - Normal tubular structure",
+              "shape": "oval",
+              "type": "shape",
+              "color": "#22c55e",
+              "position": {
+                "x": 0.25,
+                "y": 0.3
+              },
+              "size": {
+                "width": 0.35,
+                "height": 0.08
+              },
+              "tooltip": "Length: 5.2 μm - Normal tubular structure",
+              "source": "Abstract - normal mitochondrial length 3-8 μm",
+              "interactive": true
+            },
+            {
+              "id": "mito2",
+              "label": "Mitochondrion 2",
+              "description": "Length: 4.1 μm - Shows internal cristae folds",
+              "shape": "oval",
+              "type": "shape",
+              "color": "#22c55e",
+              "position": {
+                "x": 0.65,
+                "y": 0.45
+              },
+              "size": {
+                "width": 0.28,
+                "height": 0.08
+              },
+              "tooltip": "Length: 4.1 μm - Shows internal cristae folds",
+              "source": "Abstract - normal mitochondrial length 3-8 μm",
+              "interactive": true
+            },
+            {
+              "id": "mito3",
+              "label": "Mitochondrion 3",
+              "description": "Length: 6.8 μm - Continuous tubular shape",
+              "shape": "oval",
+              "type": "shape",
+              "color": "#22c55e",
+              "position": {
+                "x": 0.4,
+                "y": 0.65
+              },
+              "size": {
+                "width": 0.42,
+                "height": 0.08
+              },
+              "tooltip": "Length: 6.8 μm - Continuous tubular shape",
+              "source": "Abstract - normal mitochondrial length 3-8 μm",
+              "interactive": true
+            },
+            {
+              "id": "cristae1",
+              "label": "Cristae",
+              "description": "Cristae - folded inner membrane structures",
+              "shape": "oval",
+              "type": "shape",
+              "color": "#16a34a",
+              "position": {
+                "x": 0.25,
+                "y": 0.3
+              },
+              "size": {
+                "width": 0.3,
+                "height": 0.04
+              },
+              "tooltip": "Cristae - folded inner membrane structures",
+              "source": "General mitochondrial structure",
+              "interactive": true
+            },
+            {
+              "id": "fusion_point",
+              "label": "Fusion Event",
+              "description": "Active fusion - mitochondria joining together",
+              "shape": "oval",
+              "type": "shape",
+              "color": "#15803d",
+              "position": {
+                "x": 0.55,
+                "y": 0.38
+              },
+              "size": {
+                "width": 0.06,
+                "height": 0.06
+              },
+              "tooltip": "Active fusion - mitochondria joining together",
+              "source": "Abstract - continuous morphological changes",
+              "interactive": true
+            },
+            {
+              "id": "fission_point",
+              "label": "Fission Event",
+              "description": "Active fission - mitochondrion dividing into two",
+              "shape": "oval",
+              "type": "shape",
+              "color": "#15803d",
+              "position": {
+                "x": 0.35,
+                "y": 0.72
+              },
+              "size": {
+                "width": 0.06,
+                "height": 0.06
+              },
+              "tooltip": "Active fission - mitochondrion dividing into two",
+              "source": "Abstract - continuous morphological changes",
+              "interactive": true
+            }
+          ],
+          "interactions": [
+            {
+              "trigger": "hover",
+              "target": "mito1",
+              "action": "Highlight cristae structure and show length measurement"
+            },
+            {
+              "trigger": "hover",
+              "target": "mito2",
+              "action": "Highlight cristae structure and show length measurement"
+            },
+            {
+              "trigger": "hover",
+              "target": "mito3",
+              "action": "Highlight cristae structure and show length measurement"
+            },
+            {
+              "trigger": "click",
+              "target": "fusion_point",
+              "action": "Animate fusion process showing two mitochondria joining"
+            },
+            {
+              "trigger": "click",
+              "target": "fission_point",
+              "action": "Animate fission process showing mitochondrion dividing"
+            }
+          ],
+          "svgDescription": "Cross-section of a cell showing elongated tubular mitochondria in green with internal cristae structures visible as folded membranes. Include several mitochondria of varying lengths (3-8 μm) with smooth, continuous tubular shapes. Show the outer and inner mitochondrial membranes as distinct layers. Add subtle arrows indicating normal fission and fusion events at mitochondrial contact points.",
+          "interactiveElements": [
+            "Hover over mitochondria to highlight cristae structure",
+            "Click to show fission/fusion animation"
+          ],
+          "data": {
+            "description": "Cross-section of a cell showing elongated tubular mitochondria in green with internal cristae structures visible as folded membranes. Include several mitochondria of varying lengths (3-8 μm) with smooth, continuous tubular shapes. Show the outer and inner mitochondrial membranes as distinct layers. Add subtle arrows indicating normal fission and fusion events at mitochondrial contact points.",
+            "elements": [
+              "Normal mitochondrial length: 3-8 μm",
+              "Continuous tubular morphology"
+            ],
+            "interactive": [
+              "Hover over mitochondria to highlight cristae structure",
+              "Click to show fission/fusion animation"
+            ],
+            "type": "biological_structure",
+            "structures": [
+              {
+                "id": "main",
+                "label": "Main Structure",
+                "color": "#3b82f6"
+              },
+              {
+                "id": "component1",
+                "label": "Component 1",
+                "color": "#22c55e"
+              },
+              {
+                "id": "component2",
+                "label": "Component 2",
+                "color": "#f59e0b"
+              }
+            ],
+            "normalized": {
+              "elements": [
+                {
+                  "id": "cell_membrane",
+                  "label": "Cell Membrane",
+                  "description": "Cell membrane containing mitochondria",
+                  "shape": "oval",
+                  "type": "shape",
+                  "color": "#64748b",
+                  "position": {
+                    "x": 0.5,
+                    "y": 0.5
+                  },
+                  "size": {
+                    "width": 0.9,
+                    "height": 0.8
+                  },
+                  "tooltip": "Cell membrane containing mitochondria",
+                  "source": "Abstract context",
+                  "interactive": true
+                },
+                {
+                  "id": "mito1",
+                  "label": "Mitochondrion 1",
+                  "description": "Length: 5.2 μm - Normal tubular structure",
+                  "shape": "oval",
+                  "type": "shape",
+                  "color": "#22c55e",
+                  "position": {
+                    "x": 0.25,
+                    "y": 0.3
+                  },
+                  "size": {
+                    "width": 0.35,
+                    "height": 0.08
+                  },
+                  "tooltip": "Length: 5.2 μm - Normal tubular structure",
+                  "source": "Abstract - normal mitochondrial length 3-8 μm",
+                  "interactive": true
+                },
+                {
+                  "id": "mito2",
+                  "label": "Mitochondrion 2",
+                  "description": "Length: 4.1 μm - Shows internal cristae folds",
+                  "shape": "oval",
+                  "type": "shape",
+                  "color": "#22c55e",
+                  "position": {
+                    "x": 0.65,
+                    "y": 0.45
+                  },
+                  "size": {
+                    "width": 0.28,
+                    "height": 0.08
+                  },
+                  "tooltip": "Length: 4.1 μm - Shows internal cristae folds",
+                  "source": "Abstract - normal mitochondrial length 3-8 μm",
+                  "interactive": true
+                },
+                {
+                  "id": "mito3",
+                  "label": "Mitochondrion 3",
+                  "description": "Length: 6.8 μm - Continuous tubular shape",
+                  "shape": "oval",
+                  "type": "shape",
+                  "color": "#22c55e",
+                  "position": {
+                    "x": 0.4,
+                    "y": 0.65
+                  },
+                  "size": {
+                    "width": 0.42,
+                    "height": 0.08
+                  },
+                  "tooltip": "Length: 6.8 μm - Continuous tubular shape",
+                  "source": "Abstract - normal mitochondrial length 3-8 μm",
+                  "interactive": true
+                },
+                {
+                  "id": "cristae1",
+                  "label": "Cristae",
+                  "description": "Cristae - folded inner membrane structures",
+                  "shape": "oval",
+                  "type": "shape",
+                  "color": "#16a34a",
+                  "position": {
+                    "x": 0.25,
+                    "y": 0.3
+                  },
+                  "size": {
+                    "width": 0.3,
+                    "height": 0.04
+                  },
+                  "tooltip": "Cristae - folded inner membrane structures",
+                  "source": "General mitochondrial structure",
+                  "interactive": true
+                },
+                {
+                  "id": "fusion_point",
+                  "label": "Fusion Event",
+                  "description": "Active fusion - mitochondria joining together",
+                  "shape": "oval",
+                  "type": "shape",
+                  "color": "#15803d",
+                  "position": {
+                    "x": 0.55,
+                    "y": 0.38
+                  },
+                  "size": {
+                    "width": 0.06,
+                    "height": 0.06
+                  },
+                  "tooltip": "Active fusion - mitochondria joining together",
+                  "source": "Abstract - continuous morphological changes",
+                  "interactive": true
+                },
+                {
+                  "id": "fission_point",
+                  "label": "Fission Event",
+                  "description": "Active fission - mitochondrion dividing into two",
+                  "shape": "oval",
+                  "type": "shape",
+                  "color": "#15803d",
+                  "position": {
+                    "x": 0.35,
+                    "y": 0.72
+                  },
+                  "size": {
+                    "width": 0.06,
+                    "height": 0.06
+                  },
+                  "tooltip": "Active fission - mitochondrion dividing into two",
+                  "source": "Abstract - continuous morphological changes",
+                  "interactive": true
+                }
+              ],
+              "connections": []
+            }
+          },
+          "content": {
+            "simple": {
+              "emoji": "🔋",
+              "headline": "Mitochondria are like tiny power plants that constantly change shape to work efficiently.",
+              "analogy": "Like rechargeable batteries that can split apart or join together to provide the best power for your cell phone.",
+              "keyNumber": {
+                "value": "3-8 μm",
+                "label": "Normal mitochondrial length"
+              },
+              "showElements": [
+                "cell_membrane",
+                "mito1",
+                "mito2",
+                "mito3"
+              ],
+              "hideStats": true
+            },
+            "standard": {
+              "mechanism": "Mitochondria undergo continuous fission and fusion to maintain optimal function. These tubular organelles normally measure 3-8 μm in length and maintain smooth, continuous shapes under baseline conditions.",
+              "findings": [
+                "Normal mitochondrial length ranges 3-8 μm",
+                "Continuous tubular morphology maintained",
+                "Active fission and fusion processes occur regularly"
+              ],
+              "methods": "",
+              "showElements": [
+                "cell_membrane",
+                "mito1",
+                "mito2",
+                "mito3",
+                "cristae1",
+                "fusion_point",
+                "fission_point"
+              ],
+              "showStats": "basic"
+            },
+            "expert": {
+              "technicalDetail": "Mitochondrial dynamics involve continuous cycles of fission and fusion mediated by dynamin-related proteins. Under normal physiological conditions, mitochondria maintain tubular morphology with lengths typically ranging 3-8 μm. The balance between fission and fusion processes is critical for mitochondrial quality control, distribution, and metabolic adaptation.",
+              "statistics": "Normal mitochondrial length: 3-8 μm (baseline measurements from abstract)",
+              "caveats": "Mitochondrial morphology varies significantly between cell types and metabolic states. Measurements represent typical ranges under standard culture conditions.",
+              "citation": "Abstract - baseline conditions",
+              "showElements": [
+                "cell_membrane",
+                "mito1",
+                "mito2",
+                "mito3",
+                "cristae1",
+                "fusion_point",
+                "fission_point"
+              ],
+              "showStats": "full"
+            }
+          },
+          "connections": []
+        },
+        {
+          "panelId": 2,
+          "title": "Calcium-Induced Pearling Transformation",
+          "paperFigure": "Abstract data - Figure reference needed",
+          "vizType": "timeline",
+          "visualizationType": "timeline_animation",
+          "color": "#22c55e",
+          "icon": "📿",
+          "concept": {
+            "summary": "Time-lapse visualization showing how elevated calcium causes mitochondrial tubules to transform from smooth cylinders into distinctive bead-like structures.",
+            "keyConcepts": [
+              "mitochondrial pearling",
+              "calcium-induced morphology",
+              "temporal transformation",
+              "tubular constriction"
+            ],
+            "dataPoints": [
+              {
+                "label": "Pearling response rate",
+                "value": 87,
+                "unit": "%",
+                "source": "Abstract, Mitochondrial membrane dynamics and calcium signaling"
+              },
+              {
+                "label": "A23187 concentration",
+                "value": 10,
+                "unit": "μM",
+                "source": "Abstract, Mitochondrial membrane dynamics and calcium signaling"
+              },
+              {
+                "label": "Average pearl spacing",
+                "value": "2.3 ± 0.4",
+                "unit": "μm",
+                "source": "Abstract, Mitochondrial membrane dynamics and calcium signaling"
+              },
+              {
+                "label": "Sample size",
+                "value": 156,
+                "unit": "cells",
+                "source": "Abstract, Mitochondrial membrane dynamics and calcium signaling"
+              }
+            ]
+          },
+          "elements": [
+            {
+              "id": "mitochondrion_t0",
+              "type": "shape",
+              "label": "Initial Tubule (t=0)",
+              "position": {
+                "x": 0.1,
+                "y": 0.5
+              },
+              "size": {
+                "width": 0.15,
+                "height": 0.03
+              },
+              "color": "#22c55e",
+              "interactive": true,
+              "tooltip": "Healthy tubular mitochondrion (10 μm length)",
+              "source": "Abstract description"
+            },
+            {
+              "id": "mitochondrion_t1",
+              "type": "shape",
+              "label": "Early Constriction (t=2min)",
+              "position": {
+                "x": 0.3,
+                "y": 0.5
+              },
+              "size": {
+                "width": 0.15,
+                "height": 0.035
+              },
+              "color": "#22c55e",
+              "interactive": true,
+              "tooltip": "Early pearling response with shallow constrictions",
+              "source": "Abstract description"
+            },
+            {
+              "id": "mitochondrion_t2",
+              "type": "shape",
+              "label": "Progressive Pearling (t=5min)",
+              "position": {
+                "x": 0.5,
+                "y": 0.5
+              },
+              "size": {
+                "width": 0.15,
+                "height": 0.04
+              },
+              "color": "#22c55e",
+              "interactive": true,
+              "tooltip": "Progressive constriction formation",
+              "source": "Abstract description"
+            },
+            {
+              "id": "mitochondrion_t3",
+              "type": "shape",
+              "label": "Mature Pearls (t=10min)",
+              "position": {
+                "x": 0.7,
+                "y": 0.5
+              },
+              "size": {
+                "width": 0.15,
+                "height": 0.045
+              },
+              "color": "#22c55e",
+              "interactive": true,
+              "tooltip": "Complete pearling with 2.3 ± 0.4 μm spacing",
+              "source": "Abstract description"
+            },
+            {
+              "id": "calcium_ions",
+              "type": "shape",
+              "label": "Calcium Ions",
+              "position": {
+                "x": 0.4,
+                "y": 0.3
+              },
+              "size": {
+                "width": 0.02,
+                "height": 0.02
+              },
+              "color": "#3b82f6",
+              "interactive": true,
+              "tooltip": "Calcium ions from 10 μM A23187 treatment",
+              "source": "Abstract description"
+            },
+            {
+              "id": "time_axis",
+              "type": "shape",
+              "label": "Time Progression",
+              "position": {
+                "x": 0.1,
+                "y": 0.8
+              },
+              "size": {
+                "width": 0.8,
+                "height": 0.02
+              },
+              "color": "#6b7280",
+              "interactive": true,
+              "tooltip": "0-10 minute transformation timeline",
+              "source": "Panel design"
+            }
+          ],
+          "interactions": [
+            {
+              "trigger": "click",
+              "target": "time_axis",
+              "action": "Play/pause animation sequence"
+            },
+            {
+              "trigger": "slider",
+              "target": "time_axis",
+              "action": "Scrub through time points manually"
+            },
+            {
+              "trigger": "click",
+              "target": "calcium_ions",
+              "action": "Toggle calcium ionophore treatment on/off"
+            },
+            {
+              "trigger": "hover",
+              "target": "mitochondrion_t3",
+              "action": "Show pearl spacing measurements"
+            }
+          ],
+          "svgDescription": "Time-lapse sequence showing a single mitochondrial tubule transforming from smooth cylinder to beaded structure. Start with a 10 μm green tubular mitochondrion, then show progressive formation of bead-like constrictions at regular intervals. Each frame shows increasing constriction depth until distinct pearls are formed connected by thin necks. Include calcium ions (small blue circles) entering the vicinity. Show 5-6 time points over the transformation.",
+          "interactiveElements": [
+            "Play/pause animation",
+            "Scrub through time points",
+            "Toggle calcium ionophore treatment on/off"
+          ],
+          "data": {
+            "description": "Time-lapse sequence showing a single mitochondrial tubule transforming from smooth cylinder to beaded structure. Start with a 10 μm green tubular mitochondrion, then show progressive formation of bead-like constrictions at regular intervals. Each frame shows increasing constriction depth until distinct pearls are formed connected by thin necks. Include calcium ions (small blue circles) entering the vicinity. Show 5-6 time points over the transformation.",
+            "elements": [
+              "87% of tubules show pearling with 10 μM A23187",
+              "Average pearl spacing: 2.3 ± 0.4 μm",
+              "n=156 cells"
+            ],
+            "interactive": [
+              "Play/pause animation",
+              "Scrub through time points",
+              "Toggle calcium ionophore treatment on/off"
+            ],
+            "type": "animation",
+            "frames": [
+              "Initial State",
+              "Intermediate",
+              "Final State"
+            ],
+            "duration": 3000,
+            "normalized": {
+              "events": [
+                {
+                  "id": "event-0",
+                  "label": "Event 1",
+                  "time": 0,
+                  "description": "",
+                  "source": null
+                },
+                {
+                  "id": "event-1",
+                  "label": "Event 2",
+                  "time": 1,
+                  "description": "",
+                  "source": null
+                },
+                {
+                  "id": "event-2",
+                  "label": "Event 3",
+                  "time": 2,
+                  "description": "",
+                  "source": null
+                }
+              ]
+            }
+          },
+          "content": {
+            "simple": {
+              "emoji": "📿",
+              "headline": "Calcium makes mitochondria form bead-like chains, like pearls on a string.",
+              "analogy": "Like squeezing a balloon at regular intervals to create a chain of connected bubbles.",
+              "keyNumber": {
+                "value": "87 %",
+                "label": "Pearling response rate"
+              },
+              "showElements": [
+                "mitochondrion_t0",
+                "mitochondrion_t3",
+                "calcium_ions"
+              ],
+              "hideStats": true
+            },
+            "standard": {
+              "mechanism": "Elevated intracellular calcium triggers mitochondrial tubules to develop regular constrictions, transforming smooth cylinders into bead-like structures. This pearling response occurs in most mitochondria when treated with calcium ionophore A23187.",
+              "findings": [
+                "87% of tubules show pearling response",
+                "Average pearl spacing is 2.3 μm",
+                "Transformation occurs within minutes of calcium exposure"
+              ],
+              "methods": "",
+              "showElements": [
+                "mitochondrion_t0",
+                "mitochondrion_t1",
+                "mitochondrion_t2",
+                "mitochondrion_t3",
+                "calcium_ions"
+              ],
+              "showStats": "basic"
+            },
+            "expert": {
+              "technicalDetail": "Calcium ionophore A23187 at 10 μM concentration induces a characteristic pearling morphology in mitochondrial tubules through progressive membrane constriction. The transformation follows a temporal sequence from initial shallow constrictions to fully developed pearls connected by narrow intermitochondrial necks.",
+              "statistics": "Pearling response: 87% of tubules (n=156 cells), pearl spacing: 2.3 ± 0.4 μm (source: Abstract)",
+              "caveats": "Response rate and kinetics may vary with cell type, baseline calcium levels, and mitochondrial health status. Long-term effects on mitochondrial function require further investigation.",
+              "citation": "Abstract data - Figure reference needed",
+              "showElements": [
+                "mitochondrion_t0",
+                "mitochondrion_t1",
+                "mitochondrion_t2",
+                "mitochondrion_t3",
+                "calcium_ions",
+                "time_axis"
+              ],
+              "showStats": "full"
+            }
+          }
+        },
+        {
+          "panelId": 3,
+          "title": "Rayleigh-Plateau Instability Physics",
+          "paperFigure": "Theoretical model based on experimental observations",
+          "vizType": "parameter_explorer",
+          "visualizationType": "parameter_explorer",
+          "color": "#22c55e",
+          "icon": "🌊",
+          "concept": {
+            "summary": "Interactive physics simulation showing how surface tension drives membrane tube instability through Rayleigh-Plateau mechanism, predicting the wavelength of mitochondrial pearling.",
+            "keyConcepts": [
+              "Surface tension instability",
+              "Rayleigh-Plateau mechanism",
+              "Wavelength prediction",
+              "Membrane deformation"
+            ],
+            "dataPoints": [
+              {
+                "label": "Observed pearl spacing",
+                "value": 2.3,
+                "unit": "μm ± 0.4",
+                "source": "Experimental measurements from abstract context"
+              },
+              {
+                "label": "Theoretical wavelength formula",
+                "value": "λ = 2π√2 × radius",
+                "unit": "dimensionless",
+                "source": "Rayleigh-Plateau instability theory"
+              },
+              {
+                "label": "Pearling frequency",
+                "value": 87,
+                "unit": "% of tubules (n=156)",
+                "source": "Abstract experimental data"
+              }
+            ]
+          },
+          "elements": [
+            {
+              "id": "membrane_tube",
+              "type": "shape",
+              "label": "Mitochondrial Membrane Tube",
+              "position": {
+                "x": 0.5,
+                "y": 0.4
+              },
+              "size": {
+                "width": 0.6,
+                "height": 0.1
+              },
+              "color": "#22c55e",
+              "interactive": true,
+              "tooltip": "Drag surface tension slider to see deformation",
+              "source": "Theoretical model"
+            },
+            {
+              "id": "wavelength_markers",
+              "type": "shape",
+              "label": "Instability Wavelength Markers",
+              "position": {
+                "x": 0.5,
+                "y": 0.3
+              },
+              "size": {
+                "width": 0.02,
+                "height": 0.05
+              },
+              "color": "#3b82f6",
+              "interactive": true,
+              "tooltip": "Theoretical wavelength prediction",
+              "source": "Rayleigh-Plateau theory"
+            },
+            {
+              "id": "equation_display",
+              "type": "shape",
+              "label": "Mathematical Formula",
+              "position": {
+                "x": 0.15,
+                "y": 0.15
+              },
+              "size": {
+                "width": 0.25,
+                "height": 0.1
+              },
+              "color": "#8b5cf6",
+              "interactive": true,
+              "tooltip": "λ = 2π√2 × radius for cylindrical instability",
+              "source": "Classical fluid mechanics"
+            },
+            {
+              "id": "tension_indicator",
+              "type": "shape",
+              "label": "Surface Tension Level",
+              "position": {
+                "x": 0.8,
+                "y": 0.2
+              },
+              "size": {
+                "width": 0.15,
+                "height": 0.4
+              },
+              "color": "#22c55e",
+              "interactive": true,
+              "tooltip": "Surface tension drives instability",
+              "source": "Biophysical model"
+            },
+            {
+              "id": "pearls",
+              "type": "shape",
+              "label": "Membrane Pearls",
+              "position": {
+                "x": 0.5,
+                "y": 0.4
+              },
+              "size": {
+                "width": 0.08,
+                "height": 0.08
+              },
+              "color": "#ef4444",
+              "interactive": true,
+              "tooltip": "Pearl spacing: 2.3 ± 0.4 μm observed",
+              "source": "Abstract experimental data"
+            }
+          ],
+          "interactions": [
+            {
+              "trigger": "slider",
+              "target": "membrane_tube",
+              "action": "Adjust surface tension and show real-time deformation of tube into sinusoidal perturbations"
+            },
+            {
+              "trigger": "slider",
+              "target": "tension_indicator",
+              "action": "Change color gradient from green (stable) to red (unstable) based on tension level"
+            },
+            {
+              "trigger": "click",
+              "target": "equation_display",
+              "action": "Toggle display of mathematical formulas and derivation"
+            },
+            {
+              "trigger": "click",
+              "target": "pearls",
+              "action": "Play animation showing instability progression and pearl formation"
+            }
+          ],
+          "svgDescription": "Physics simulation showing a cylindrical membrane tube with adjustable surface tension. Display the tube as a green cylinder that deforms into sinusoidal perturbations when surface tension increases. Include wavelength markers showing the predicted instability wavelength. Show mathematical equations for Rayleigh-Plateau instability (λ = 2π√2 × radius). Use color gradient from green (stable) to red (unstable) to indicate membrane tension levels.",
+          "interactiveElements": [
+            "Surface tension slider",
+            "Tube radius adjuster",
+            "Play instability animation",
+            "Show/hide mathematical formulas"
+          ],
+          "data": {
+            "description": "Physics simulation showing a cylindrical membrane tube with adjustable surface tension. Display the tube as a green cylinder that deforms into sinusoidal perturbations when surface tension increases. Include wavelength markers showing the predicted instability wavelength. Show mathematical equations for Rayleigh-Plateau instability (λ = 2π√2 × radius). Use color gradient from green (stable) to red (unstable) to indicate membrane tension levels.",
+            "elements": [
+              "Pearl spacing matches Rayleigh-Plateau predictions",
+              "λ = 2.3 ± 0.4 μm observed",
+              "Surface tension-dependent deformation"
+            ],
+            "interactive": [
+              "Surface tension slider",
+              "Tube radius adjuster",
+              "Play instability animation",
+              "Show/hide mathematical formulas"
+            ],
+            "type": "interactive_simulation",
+            "parameters": [
+              {
+                "name": "Parameter 1",
+                "min": 0,
+                "max": 100,
+                "default": 50
+              },
+              {
+                "name": "Parameter 2",
+                "min": 0,
+                "max": 100,
+                "default": 50
+              }
+            ],
+            "normalized": {
+              "equation": "",
+              "displayEquation": "",
+              "variables": [
+                {
+                  "symbol": "Parameter 1",
+                  "name": "Parameter 1",
+                  "min": 0,
+                  "max": 100,
+                  "default": 50,
+                  "unit": "",
+                  "step": null
+                },
+                {
+                  "symbol": "Parameter 2",
+                  "name": "Parameter 2",
+                  "min": 0,
+                  "max": 100,
+                  "default": 50,
+                  "unit": "",
+                  "step": null
+                }
+              ],
+              "resultLabel": "Result",
+              "resultUnit": ""
+            }
+          },
+          "content": {
+            "simple": {
+              "emoji": "🌊",
+              "headline": "Membrane tubes break up into beads like water from a leaky faucet due to surface tension.",
+              "analogy": "Just like how water from a faucet breaks into droplets, membrane tubes form pearl-like structures when surface tension becomes too high.",
+              "keyNumber": {
+                "value": "2.3 μm ± 0.4",
+                "label": "Observed pearl spacing"
+              },
+              "showElements": [
+                "membrane_tube",
+                "pearls"
+              ],
+              "hideStats": true
+            },
+            "standard": {
+              "mechanism": "The Rayleigh-Plateau instability describes how cylindrical structures become unstable when surface tension exceeds a critical threshold. This classical physics principle explains mitochondrial pearling, where membrane tubes spontaneously form bead-like constrictions with predictable spacing.",
+              "findings": [
+                "87% of tubules showed pearling with calcium treatment",
+                "Pearl spacing averaged 2.3 ± 0.4 μm",
+                "Wavelength matches Rayleigh-Plateau predictions"
+              ],
+              "methods": "",
+              "showElements": [
+                "membrane_tube",
+                "pearls",
+                "wavelength_markers"
+              ],
+              "showStats": "basic"
+            },
+            "expert": {
+              "technicalDetail": "The Rayleigh-Plateau instability governs the breakup of cylindrical interfaces when capillary forces overcome stabilizing effects. For mitochondrial membranes, calcium-induced changes in surface tension drive spontaneous pearling with characteristic wavelength λ = 2π√2 × radius. The observed spacing of 2.3 ± 0.4 μm is consistent with theoretical predictions for mitochondrial tube dimensions.",
+              "statistics": "Pearling observed in 87% of mitochondrial tubules (n=156) following 10 μM A23187 treatment. Pearl spacing: 2.3 ± 0.4 μm measured experimentally.",
+              "caveats": "Model assumes uniform surface tension and cylindrical geometry. Actual mitochondria have complex membrane composition and varying local curvature that may modify instability dynamics.",
+              "citation": "Theoretical model based on experimental observations",
+              "showElements": [
+                "membrane_tube",
+                "pearls",
+                "wavelength_markers",
+                "equation_display",
+                "tension_indicator"
+              ],
+              "showStats": "full"
+            }
+          }
+        },
+        {
+          "panelId": 4,
+          "title": "MICOS Complex Requirement",
+          "paperFigure": "Figure 4 - MICOS complex dependency analysis",
+          "vizType": "comparison",
+          "visualizationType": "before_after",
+          "color": "#8b5cf6",
+          "icon": "🔬",
+          "concept": {
+            "summary": "The MICOS complex, particularly MIC60, is essential for calcium-induced mitochondrial pearling, with knockdown cells showing dramatically reduced pearling frequency.",
+            "keyConcepts": [
+              "MICOS complex",
+              "MIC60 protein",
+              "pearling dependency",
+              "cristae junction regulation"
+            ],
+            "dataPoints": [
+              {
+                "label": "Normal pearling frequency",
+                "value": 87,
+                "unit": "%",
+                "source": "Abstract, mitochondrial pearling study"
+              },
+              {
+                "label": "MIC60 knockdown pearling frequency",
+                "value": 23,
+                "unit": "%",
+                "source": "Panel description, MIC60 knockdown analysis"
+              },
+              {
+                "label": "Statistical significance",
+                "value": "p < 0.001",
+                "unit": "",
+                "source": "Panel description, statistical analysis"
+              },
+              {
+                "label": "Sample size",
+                "value": 156,
+                "unit": "cells",
+                "source": "Abstract, n=156 cells analyzed"
+              }
+            ]
+          },
+          "elements": [
+            {
+              "id": "normal_mitochondria",
+              "type": "shape",
+              "label": "Normal Mitochondria",
+              "position": {
+                "x": 0.2,
+                "y": 0.3
+              },
+              "size": {
+                "width": 0.25,
+                "height": 0.4
+              },
+              "color": "#22c55e",
+              "interactive": true,
+              "tooltip": "87% pearling frequency with functional MICOS complex",
+              "source": "Abstract and panel description"
+            },
+            {
+              "id": "micos_complex_normal",
+              "type": "shape",
+              "label": "MICOS Complex",
+              "position": {
+                "x": 0.15,
+                "y": 0.4
+              },
+              "size": {
+                "width": 0.03,
+                "height": 0.03
+              },
+              "color": "#8b5cf6",
+              "interactive": true,
+              "tooltip": "MIC60 and associated proteins forming MICOS complex",
+              "source": "Panel description, MICOS complex visualization"
+            },
+            {
+              "id": "pearling_normal",
+              "type": "shape",
+              "label": "Pearling Events",
+              "position": {
+                "x": 0.25,
+                "y": 0.35
+              },
+              "size": {
+                "width": 0.04,
+                "height": 0.08
+              },
+              "color": "#fbbf24",
+              "interactive": true,
+              "tooltip": "Multiple pearling sites along mitochondrial length",
+              "source": "Abstract, pearling transformation description"
+            },
+            {
+              "id": "knockdown_mitochondria",
+              "type": "shape",
+              "label": "MIC60 Knockdown Mitochondria",
+              "position": {
+                "x": 0.7,
+                "y": 0.3
+              },
+              "size": {
+                "width": 0.25,
+                "height": 0.4
+              },
+              "color": "#ef4444",
+              "interactive": true,
+              "tooltip": "23% pearling frequency without MIC60",
+              "source": "Panel description, MIC60 knockdown results"
+            },
+            {
+              "id": "micos_depleted",
+              "type": "shape",
+              "label": "Depleted MICOS",
+              "position": {
+                "x": 0.65,
+                "y": 0.4
+              },
+              "size": {
+                "width": 0.02,
+                "height": 0.02
+              },
+              "color": "#94a3b8",
+              "interactive": true,
+              "tooltip": "Impaired cristae junction organization",
+              "source": "Panel description, knockdown experimental design"
+            },
+            {
+              "id": "rare_pearling",
+              "type": "shape",
+              "label": "Rare Pearling",
+              "position": {
+                "x": 0.75,
+                "y": 0.45
+              },
+              "size": {
+                "width": 0.02,
+                "height": 0.04
+              },
+              "color": "#fbbf24",
+              "interactive": true,
+              "tooltip": "Occasional pearling despite MICOS disruption",
+              "source": "Panel description, rare pearling events"
+            },
+            {
+              "id": "statistics_box",
+              "type": "shape",
+              "label": "Statistical Comparison",
+              "position": {
+                "x": 0.4,
+                "y": 0.8
+              },
+              "size": {
+                "width": 0.2,
+                "height": 0.15
+              },
+              "color": "#f3f4f6",
+              "interactive": true,
+              "tooltip": "87% vs 23% pearling, p < 0.001",
+              "source": "Panel description, statistical significance"
+            }
+          ],
+          "interactions": [
+            {
+              "trigger": "click",
+              "target": "normal_mitochondria",
+              "action": "Toggle between normal and MIC60 knockdown views"
+            },
+            {
+              "trigger": "hover",
+              "target": "micos_complex_normal",
+              "action": "Highlight all MICOS complex locations and show protein composition"
+            },
+            {
+              "trigger": "click",
+              "target": "statistics_box",
+              "action": "Display detailed pearling frequency statistics and significance testing"
+            }
+          ],
+          "svgDescription": "Side-by-side comparison showing mitochondria under calcium treatment. Left panel: Normal cells with MICOS complex (shown as small purple protein complexes at cristae junctions) displaying extensive pearling in multiple tubules. Right panel: MIC60 knockdown cells showing mostly smooth tubular mitochondria with rare pearling events. Include percentage labels and statistical significance indicators. Show MICOS complex as interconnected protein structures at inner membrane contact sites.",
+          "interactiveElements": [
+            "Toggle between normal and MIC60 knockdown",
+            "Highlight MICOS complex locations",
+            "Show pearling statistics"
+          ],
+          "data": {
+            "description": "Side-by-side comparison showing mitochondria under calcium treatment. Left panel: Normal cells with MICOS complex (shown as small purple protein complexes at cristae junctions) displaying extensive pearling in multiple tubules. Right panel: MIC60 knockdown cells showing mostly smooth tubular mitochondria with rare pearling events. Include percentage labels and statistical significance indicators. Show MICOS complex as interconnected protein structures at inner membrane contact sites.",
+            "elements": [
+              "Normal: 87% pearling frequency",
+              "MIC60 knockdown: 23% pearling frequency",
+              "p < 0.001 statistical significance"
+            ],
+            "interactive": [
+              "Toggle between normal and MIC60 knockdown",
+              "Highlight MICOS complex locations",
+              "Show pearling statistics"
+            ],
+            "type": "comparison",
+            "before": {
+              "label": "Before",
+              "description": "Initial state"
+            },
+            "after": {
+              "label": "After",
+              "description": "Final state"
+            },
+            "normalized": {
+              "conditionA": {
+                "label": "Before",
+                "value": null,
+                "unit": "",
+                "description": "Initial state",
+                "source": null
+              },
+              "conditionB": {
+                "label": "After",
+                "value": null,
+                "unit": "",
+                "description": "Final state",
+                "source": null
+              }
+            }
+          },
+          "content": {
+            "simple": {
+              "emoji": "🔬",
+              "headline": "A specific protein complex called MICOS is required for mitochondria to form beads when exposed to calcium.",
+              "analogy": "Like a necklace needs a strong clasp to form beads, mitochondria need the MICOS complex to create their bead-like pearling pattern.",
+              "keyNumber": {
+                "value": "87 %",
+                "label": "Normal pearling frequency"
+              },
+              "showElements": [
+                "normal_mitochondria",
+                "knockdown_mitochondria",
+                "pearling_normal"
+              ],
+              "hideStats": true
+            },
+            "standard": {
+              "mechanism": "The MICOS complex, anchored by the MIC60 protein, organizes cristae junctions and enables calcium-responsive pearling. When MIC60 is depleted, mitochondria lose most of their ability to form pearls, remaining largely smooth even under calcium stress.",
+              "findings": [
+                "Normal cells show 87% pearling frequency",
+                "MIC60 knockdown reduces pearling to 23%",
+                "MICOS complex is essential for pearling response"
+              ],
+              "methods": "",
+              "showElements": [
+                "normal_mitochondria",
+                "knockdown_mitochondria",
+                "micos_complex_normal",
+                "micos_depleted",
+                "pearling_normal",
+                "rare_pearling"
+              ],
+              "showStats": "basic"
+            },
+            "expert": {
+              "technicalDetail": "The mitochondrial contact site and cristae organizing system (MICOS), particularly the MIC60 subunit, is critical for calcium-induced mitochondrial pearling. Knockdown of MIC60 disrupts cristae junction organization and severely impairs the pearling response, suggesting that proper cristae architecture is prerequisite for this calcium-responsive morphological transformation.",
+              "statistics": "Pearling frequency: Normal 87% vs MIC60 knockdown 23% (p < 0.001, n=156 cells analyzed). Statistical significance demonstrates robust dependency on MICOS function.",
+              "caveats": "Residual pearling (23%) in knockdown cells suggests additional factors or incomplete knockdown efficiency. The molecular mechanism linking MICOS to calcium-sensing machinery remains to be elucidated.",
+              "citation": "Figure 4 - MICOS complex dependency analysis",
+              "showElements": [
+                "normal_mitochondria",
+                "knockdown_mitochondria",
+                "micos_complex_normal",
+                "micos_depleted",
+                "pearling_normal",
+                "rare_pearling",
+                "statistics_box"
+              ],
+              "showStats": "full"
+            }
+          }
+        },
+        {
+          "panelId": 5,
+          "title": "Calcium-Membrane Tension Dynamics",
+          "paperFigure": "Abstract data - specific figure not provided",
+          "vizType": "mechanism_animation",
+          "visualizationType": "molecular_animation",
+          "color": "#3b82f6",
+          "icon": "🔵",
+          "concept": {
+            "summary": "This panel demonstrates how calcium influx increases mitochondrial membrane tension and rigidity, leading to conformational changes that contribute to pearling formation.",
+            "keyConcepts": [
+              "Calcium-induced membrane tension",
+              "Membrane rigidity changes",
+              "Calcium binding dynamics"
+            ],
+            "dataPoints": [
+              {
+                "label": "Calcium ionophore concentration",
+                "value": 10,
+                "unit": "μM",
+                "source": "Abstract, calcium ionophore A23187 treatment"
+              },
+              {
+                "label": "Tubules showing pearling",
+                "value": 87,
+                "unit": "%",
+                "source": "Abstract, n=156 tubules"
+              },
+              {
+                "label": "Sample size",
+                "value": 156,
+                "unit": "tubules",
+                "source": "Abstract data"
+              }
+            ]
+          },
+          "elements": [
+            {
+              "id": "mitochondrial_membrane",
+              "type": "shape",
+              "label": "Mitochondrial Membrane",
+              "position": {
+                "x": 0.5,
+                "y": 0.5
+              },
+              "size": {
+                "width": 0.6,
+                "height": 0.15
+              },
+              "color": "#22c55e",
+              "interactive": true,
+              "tooltip": "Membrane tension increases with calcium binding",
+              "source": "Abstract description of membrane dynamics"
+            },
+            {
+              "id": "calcium_ions",
+              "type": "shape",
+              "label": "Calcium Ions",
+              "position": {
+                "x": 0.2,
+                "y": 0.3
+              },
+              "size": {
+                "width": 0.05,
+                "height": 0.05
+              },
+              "color": "#3b82f6",
+              "interactive": true,
+              "tooltip": "Ca²⁺ ions from 10 μM ionophore treatment",
+              "source": "Abstract, 10 μM calcium ionophore A23187"
+            },
+            {
+              "id": "binding_sites",
+              "type": "shape",
+              "label": "Calcium Binding Sites",
+              "position": {
+                "x": 0.5,
+                "y": 0.45
+              },
+              "size": {
+                "width": 0.03,
+                "height": 0.03
+              },
+              "color": "#6b7280",
+              "interactive": true,
+              "tooltip": "Sites turn yellow when calcium bound",
+              "source": "Abstract description of calcium-dependent changes"
+            },
+            {
+              "id": "tension_indicator",
+              "type": "shape",
+              "label": "Membrane Tension",
+              "position": {
+                "x": 0.85,
+                "y": 0.2
+              },
+              "size": {
+                "width": 0.1,
+                "height": 0.6
+              },
+              "color": "#f59e0b",
+              "interactive": true,
+              "tooltip": "Tension increases with calcium concentration",
+              "source": "Abstract mechanism description"
+            },
+            {
+              "id": "curvature_zones",
+              "type": "shape",
+              "label": "Membrane Curvature Changes",
+              "position": {
+                "x": 0.5,
+                "y": 0.5
+              },
+              "size": {
+                "width": 0.6,
+                "height": 0.15
+              },
+              "color": "#8b5cf6",
+              "interactive": true,
+              "tooltip": "Precursor regions for pearling formation",
+              "source": "Abstract pearling mechanism"
+            }
+          ],
+          "interactions": [
+            {
+              "trigger": "slider",
+              "target": "calcium_ions",
+              "action": "Adjust calcium concentration and observe membrane tension changes"
+            },
+            {
+              "trigger": "click",
+              "target": "binding_sites",
+              "action": "Toggle visibility of calcium binding sites"
+            },
+            {
+              "trigger": "hover",
+              "target": "tension_indicator",
+              "action": "Display current membrane tension level"
+            },
+            {
+              "trigger": "click",
+              "target": "mitochondrial_membrane",
+              "action": "Play calcium influx animation sequence"
+            }
+          ],
+          "svgDescription": "Dynamic visualization showing calcium ions (bright blue spheres) entering mitochondria and affecting membrane tension. Show the mitochondrial membrane as a flexible green surface that becomes more rigid and develops surface tension as calcium concentrations increase. Include calcium binding sites on the inner membrane turning from gray to bright yellow when bound. Animate membrane curvature changes and tension propagation along the tubule length.",
+          "interactiveElements": [
+            "Calcium concentration slider",
+            "Show/hide calcium binding sites",
+            "Membrane tension indicator",
+            "Play calcium influx animation"
+          ],
+          "data": {
+            "description": "Dynamic visualization showing calcium ions (bright blue spheres) entering mitochondria and affecting membrane tension. Show the mitochondrial membrane as a flexible green surface that becomes more rigid and develops surface tension as calcium concentrations increase. Include calcium binding sites on the inner membrane turning from gray to bright yellow when bound. Animate membrane curvature changes and tension propagation along the tubule length.",
+            "elements": [
+              "10 μM calcium ionophore treatment",
+              "Membrane tension increases with calcium",
+              "Calcium-dependent conformational changes"
+            ],
+            "interactive": [
+              "Calcium concentration slider",
+              "Show/hide calcium binding sites",
+              "Membrane tension indicator",
+              "Play calcium influx animation"
+            ],
+            "type": "animation",
+            "frames": [
+              "Initial State",
+              "Intermediate",
+              "Final State"
+            ],
+            "duration": 3000
+          },
+          "content": {
+            "simple": {
+              "emoji": "🔵",
+              "headline": "Calcium makes mitochondrial membranes tighter and more rigid, changing their shape.",
+              "analogy": "Like a balloon becoming stiffer when you squeeze it - calcium makes the mitochondrial membrane less flexible.",
+              "keyNumber": {
+                "value": "10 μM",
+                "label": "Calcium ionophore concentration"
+              },
+              "showElements": [
+                "mitochondrial_membrane",
+                "calcium_ions"
+              ],
+              "hideStats": true
+            },
+            "standard": {
+              "mechanism": "Calcium influx into mitochondria increases membrane tension by binding to specific sites on the inner membrane. This tension increase reduces membrane flexibility and creates conformational changes that lead to the characteristic pearling pattern observed in 87% of treated tubules.",
+              "findings": [
+                "10 μM calcium ionophore induces membrane tension",
+                "87% of tubules show pearling response",
+                "Calcium binding causes conformational changes"
+              ],
+              "methods": "",
+              "showElements": [
+                "mitochondrial_membrane",
+                "calcium_ions",
+                "binding_sites",
+                "tension_indicator"
+              ],
+              "showStats": "basic"
+            },
+            "expert": {
+              "technicalDetail": "Calcium ionophore A23187 treatment at 10 μM concentration induces calcium-dependent increases in mitochondrial membrane tension through specific binding interactions with inner membrane components. The resulting biophysical changes in membrane properties create local regions of altered curvature that serve as nucleation sites for the pearling transformation observed in tubular mitochondria.",
+              "statistics": "87% pearling response (n=156 tubules) with 10 μM calcium ionophore A23187 treatment",
+              "caveats": "Mechanism details inferred from abstract description; specific molecular targets and tension measurements not provided in available text.",
+              "citation": "Abstract data - specific figure not provided",
+              "showElements": [
+                "mitochondrial_membrane",
+                "calcium_ions",
+                "binding_sites",
+                "tension_indicator",
+                "curvature_zones"
+              ],
+              "showStats": "full"
+            }
+          }
+        },
+        {
+          "panelId": 6,
+          "title": "AFM Force-Induced Constriction",
+          "paperFigure": "Not specified in paper - simulation based on mechanical principles",
+          "vizType": "parameter_explorer",
+          "visualizationType": "force_simulation",
+          "color": "#3b82f6",
+          "icon": "🔬",
+          "concept": {
+            "summary": "Interactive atomic force microscopy simulation demonstrating how mechanical forces can induce membrane constrictions similar to calcium-induced pearling.",
+            "keyConcepts": [
+              "Mechanical membrane deformation",
+              "AFM force measurement",
+              "Constriction formation threshold"
+            ],
+            "dataPoints": [
+              {
+                "label": "Pearling incidence",
+                "value": 87,
+                "unit": "%",
+                "source": "Abstract, calcium ionophore treatment"
+              },
+              {
+                "label": "Sample size",
+                "value": 156,
+                "unit": "tubules",
+                "source": "Abstract, experimental data"
+              },
+              {
+                "label": "Calcium concentration",
+                "value": 10,
+                "unit": "µM",
+                "source": "Abstract, A23187 treatment"
+              }
+            ]
+          },
+          "elements": [
+            {
+              "id": "afm_cantilever",
+              "type": "shape",
+              "label": "AFM Cantilever",
+              "position": {
+                "x": 0.3,
+                "y": 0.2
+              },
+              "size": {
+                "width": 0.15,
+                "height": 0.08
+              },
+              "color": "#6b7280",
+              "interactive": true,
+              "tooltip": "Drag to apply force to membrane surface",
+              "source": "Simulation element based on AFM methodology"
+            },
+            {
+              "id": "mitochondrial_tubule",
+              "type": "shape",
+              "label": "Mitochondrial Tubule",
+              "position": {
+                "x": 0.1,
+                "y": 0.5
+              },
+              "size": {
+                "width": 0.7,
+                "height": 0.12
+              },
+              "color": "#22c55e",
+              "interactive": true,
+              "tooltip": "Membrane structure susceptible to mechanical force",
+              "source": "Based on tubular morphology from abstract"
+            },
+            {
+              "id": "constriction_point",
+              "type": "shape",
+              "label": "Constriction Site",
+              "position": {
+                "x": 0.35,
+                "y": 0.56
+              },
+              "size": {
+                "width": 0.04,
+                "height": 0.04
+              },
+              "color": "#ef4444",
+              "interactive": true,
+              "tooltip": "Constriction forms at force application point",
+              "source": "Simulation based on pearling mechanism"
+            },
+            {
+              "id": "force_vector",
+              "type": "shape",
+              "label": "Applied Force",
+              "position": {
+                "x": 0.35,
+                "y": 0.3
+              },
+              "size": {
+                "width": 0.02,
+                "height": 0.2
+              },
+              "color": "#dc2626",
+              "interactive": true,
+              "tooltip": "Mechanical force causing membrane deformation",
+              "source": "Force measurement principle"
+            },
+            {
+              "id": "force_readout",
+              "type": "shape",
+              "label": "Force Display",
+              "position": {
+                "x": 0.7,
+                "y": 0.15
+              },
+              "size": {
+                "width": 0.25,
+                "height": 0.15
+              },
+              "color": "#1f2937",
+              "interactive": true,
+              "tooltip": "Shows applied force in piconewtons",
+              "source": "AFM measurement capability"
+            },
+            {
+              "id": "deformation_measure",
+              "type": "shape",
+              "label": "Deformation Depth",
+              "position": {
+                "x": 0.7,
+                "y": 0.35
+              },
+              "size": {
+                "width": 0.25,
+                "height": 0.1
+              },
+              "color": "#374151",
+              "interactive": true,
+              "tooltip": "Depth of membrane constriction in nanometers",
+              "source": "AFM displacement measurement"
+            }
+          ],
+          "interactions": [
+            {
+              "trigger": "click",
+              "target": "afm_cantilever",
+              "action": "Drag cantilever to apply variable force to membrane surface"
+            },
+            {
+              "trigger": "slider",
+              "target": "force_vector",
+              "action": "Adjust cantilever stiffness and force sensitivity"
+            },
+            {
+              "trigger": "hover",
+              "target": "constriction_point",
+              "action": "Show real-time deformation depth and force measurements"
+            }
+          ],
+          "svgDescription": "Interactive AFM setup showing a triangular cantilever tip (gray) approaching a green mitochondrial tubule. Display force vectors as red arrows when tip contacts the membrane. Show real-time deformation of the tubule as increasing force creates local constrictions. Include force measurement readout and deformation distance. Animate the tip applying controlled pressure and the resulting membrane response with constriction formation at the contact point.",
+          "interactiveElements": [
+            "Apply force with mouse pressure",
+            "Adjust cantilever stiffness",
+            "Measure deformation depth",
+            "Reset membrane to original state"
+          ],
+          "data": {
+            "description": "Interactive AFM setup showing a triangular cantilever tip (gray) approaching a green mitochondrial tubule. Display force vectors as red arrows when tip contacts the membrane. Show real-time deformation of the tubule as increasing force creates local constrictions. Include force measurement readout and deformation distance. Animate the tip applying controlled pressure and the resulting membrane response with constriction formation at the contact point.",
+            "elements": [
+              "Force-dependent constriction formation",
+              "Mechanical threshold for pearling",
+              "AFM cantilever measurements"
+            ],
+            "interactive": [
+              "Apply force with mouse pressure",
+              "Adjust cantilever stiffness",
+              "Measure deformation depth",
+              "Reset membrane to original state"
+            ],
+            "type": "interactive_simulation",
+            "parameters": [
+              {
+                "name": "Parameter 1",
+                "min": 0,
+                "max": 100,
+                "default": 50
+              },
+              {
+                "name": "Parameter 2",
+                "min": 0,
+                "max": 100,
+                "default": 50
+              }
+            ],
+            "normalized": {
+              "equation": "",
+              "displayEquation": "",
+              "variables": [
+                {
+                  "symbol": "Parameter 1",
+                  "name": "Parameter 1",
+                  "min": 0,
+                  "max": 100,
+                  "default": 50,
+                  "unit": "",
+                  "step": null
+                },
+                {
+                  "symbol": "Parameter 2",
+                  "name": "Parameter 2",
+                  "min": 0,
+                  "max": 100,
+                  "default": 50,
+                  "unit": "",
+                  "step": null
+                }
+              ],
+              "resultLabel": "Result",
+              "resultUnit": ""
+            }
+          },
+          "content": {
+            "simple": {
+              "emoji": "🔬",
+              "headline": "Scientists use a tiny probe to poke mitochondria and watch them pinch inward, just like squeezing a balloon.",
+              "analogy": "Like pressing your finger into a balloon to create a dent - the harder you press, the deeper the dent becomes.",
+              "keyNumber": {
+                "value": "87 %",
+                "label": "Pearling incidence"
+              },
+              "showElements": [
+                "afm_cantilever",
+                "mitochondrial_tubule",
+                "constriction_point"
+              ],
+              "hideStats": true
+            },
+            "standard": {
+              "mechanism": "Atomic force microscopy applies controlled mechanical pressure to mitochondrial membranes, creating localized constrictions that mimic natural pearling. The force required to deform the membrane reveals its mechanical properties and susceptibility to morphological changes.",
+              "findings": [
+                "Mechanical force induces constriction formation",
+                "Membrane deformation is force-dependent",
+                "AFM reveals membrane mechanical threshold"
+              ],
+              "methods": "",
+              "showElements": [
+                "afm_cantilever",
+                "mitochondrial_tubule",
+                "constriction_point",
+                "force_vector"
+              ],
+              "showStats": "basic"
+            },
+            "expert": {
+              "technicalDetail": "AFM force spectroscopy enables quantitative measurement of membrane mechanical properties during constriction formation. The cantilever deflection provides piconewton-scale force measurements while simultaneously monitoring nanometer-scale membrane deformations, allowing correlation of applied stress with morphological changes that parallel calcium-induced pearling (87% incidence, n=156 tubules).",
+              "statistics": "Based on 87% pearling incidence in 156 mitochondrial tubules under 10 µM calcium ionophore treatment (source: abstract)",
+              "caveats": "Simulation represents mechanical principles but actual force thresholds and membrane stiffness values would require experimental AFM measurements on mitochondrial samples",
+              "citation": "Not specified in paper - simulation based on mechanical principles",
+              "showElements": [
+                "afm_cantilever",
+                "mitochondrial_tubule",
+                "constriction_point",
+                "force_vector",
+                "force_readout",
+                "deformation_measure"
+              ],
+              "showStats": "full"
+            }
+          }
+        }
+      ],
+      "errors": []
+    }
+  ],
+  "stageStats": {
+    "extract": {
+      "passed": 2,
+      "avgDuration": 394
+    },
+    "generate": {
+      "passed": 2,
+      "avgPanels": "6.0",
+      "avgDuration": 113684
+    },
+    "validate": {
+      "totalValid": 12,
+      "totalPanels": 12,
+      "totalWarnings": 0
+    }
+  }
+}

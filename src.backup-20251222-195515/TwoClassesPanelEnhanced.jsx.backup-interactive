@@ -1,0 +1,654 @@
+import { useState, useEffect } from 'react'
+
+// ============================================================================
+// COMPONENTS
+// ============================================================================
+const FigureLink = ({ fig, title, children }) => {
+  const [show, setShow] = useState(false)
+  return (
+    <span style={{ position: 'relative', display: 'inline' }} onMouseEnter={() => setShow(true)} onMouseLeave={() => setShow(false)}>
+      <a href="https://doi.org/10.1091/mbc.E25-06-0302" target="_blank" rel="noopener noreferrer"
+        style={{ color: '#3b82f6', textDecoration: 'underline', cursor: 'pointer', fontWeight: '600', fontSize: '11px' }}>
+        {children || `Fig. ${fig}`}
+      </a>
+      {show && title && (
+        <div style={{ position: 'absolute', bottom: '100%', left: '50%', transform: 'translateX(-50%)', background: '#1e293b', color: 'white', padding: '6px 10px', borderRadius: '6px', fontSize: '10px', whiteSpace: 'nowrap', zIndex: 1000 }}>
+          📊 {title}
+        </div>
+      )}
+    </span>
+  )
+}
+
+const Term = ({ color, type, children, setHovered }) => (
+  <span 
+    onMouseEnter={() => setHovered && setHovered(type)}
+    onMouseLeave={() => setHovered && setHovered(null)}
+    style={{ 
+      color: color || '#3b82f6', 
+      fontWeight: '600', 
+      borderBottom: `2px solid ${color || '#3b82f6'}`,
+      padding: '0 2px',
+      borderRadius: '2px',
+      transition: 'all 0.2s',
+      cursor: 'default'
+    }}
+  >
+    {children}
+  </span>
+)
+
+// ORIGINAL Single class visualization (from before 100x update)
+const ClassVisualization = ({ classType, progress, showCristae, isActive, size = 'normal' }) => {
+  const t = progress / 100
+  const isClass1 = classType === 'class1'
+  
+  // Class I: shrinks (starts long, gets shorter)
+  // Class II: elongates (starts short, gets longer)
+  const baseLength = isClass1 ? 350 : 200
+  const lengthChange = isClass1 ? -100 * t : 150 * t
+  const tubuleLength = baseLength + lengthChange
+  
+  // Pearl formation
+  const pearlSize = t < 0.3 ? 0 : Math.min(1, (t - 0.3) * 1.5)
+  const numPearls = 4
+  const pearlSpacing = tubuleLength / (numPearls + 1)
+  
+  // Colors
+  const baseColor = isClass1 ? '#22c55e' : '#3b82f6'
+  const pearlColor = isClass1 ? '#f59e0b' : '#8b5cf6'
+  
+  const width = size === 'small' ? 200 : 400
+  const height = size === 'small' ? 120 : 180
+
+  return (
+    <svg viewBox={`0 0 ${width} ${height}`} style={{ width: '100%', maxWidth: width }}>
+      <defs>
+        <linearGradient id={`grad-${classType}`} x1="0%" y1="0%" x2="100%" y2="0%">
+          <stop offset="0%" stopColor={baseColor} />
+          <stop offset="100%" stopColor={pearlColor} stopOpacity={t} />
+        </linearGradient>
+        <filter id="glow">
+          <feGaussianBlur stdDeviation="2" result="coloredBlur"/>
+          <feMerge><feMergeNode in="coloredBlur"/><feMergeNode in="SourceGraphic"/></feMerge>
+        </filter>
+      </defs>
+      
+      {/* Background tubule */}
+      <rect
+        x={(width - tubuleLength) / 2}
+        y={height/2 - 15}
+        width={tubuleLength}
+        height={30}
+        rx={15}
+        fill={`url(#grad-${classType})`}
+        opacity={1 - pearlSize * 0.3}
+        style={{ transition: 'all 0.3s ease-out' }}
+      />
+      
+      {/* Pearls */}
+      {Array.from({ length: numPearls }).map((_, i) => {
+        const x = (width - tubuleLength) / 2 + pearlSpacing * (i + 1)
+        const radius = 12 + pearlSize * 10
+        return (
+          <g key={i}>
+            <ellipse
+              cx={x}
+              cy={height/2}
+              rx={radius}
+              ry={radius * 0.8}
+              fill={pearlColor}
+              opacity={pearlSize}
+              filter={pearlSize > 0.5 ? 'url(#glow)' : undefined}
+              style={{ transition: 'all 0.3s ease-out' }}
+            />
+            {/* Cristae */}
+            {showCristae && pearlSize > 0.3 && (
+              <>
+                <ellipse cx={x} cy={height/2} rx={radius * 0.6} ry={radius * 0.5} fill="none" stroke={isClass1 ? '#b45309' : '#6d28d9'} strokeWidth="1.5" strokeDasharray="3,2" opacity={pearlSize * 0.6} />
+              </>
+            )}
+          </g>
+        )
+      })}
+      
+      {/* Constrictions between pearls */}
+      {pearlSize > 0.2 && Array.from({ length: numPearls - 1 }).map((_, i) => {
+        const x1 = (width - tubuleLength) / 2 + pearlSpacing * (i + 1) + 12 + pearlSize * 10
+        const x2 = (width - tubuleLength) / 2 + pearlSpacing * (i + 2) - 12 - pearlSize * 10
+        return (
+          <line
+            key={i}
+            x1={x1} y1={height/2}
+            x2={x2} y2={height/2}
+            stroke={pearlColor}
+            strokeWidth={Math.max(2, 8 - pearlSize * 6)}
+            strokeLinecap="round"
+            opacity={pearlSize}
+          />
+        )
+      })}
+      
+      {/* Class I: Ca²⁺ indicator */}
+      {isClass1 && t > 0.1 && t < 0.5 && (
+        <g>
+          <circle cx={width/2} cy={25} r={12} fill="#22c55e" opacity={0.3 + Math.sin(t * 20) * 0.3}>
+            <animate attributeName="r" values="10;15;10" dur="0.5s" repeatCount="indefinite" />
+          </circle>
+          <text x={width/2} y={29} fontSize="10" fill="#15803d" textAnchor="middle" fontWeight="700">Ca²⁺</text>
+        </g>
+      )}
+      
+      {/* Class II: Motor arrows */}
+      {!isClass1 && t > 0.1 && (
+        <g opacity={Math.min(1, t * 2)}>
+          {/* Left motor pulling left */}
+          <path d={`M ${(width - tubuleLength) / 2 + 20} ${height/2} L ${(width - tubuleLength) / 2 - 10} ${height/2}`} 
+            stroke="#3b82f6" strokeWidth="3" markerEnd="url(#arrowLeft)" />
+          {/* Right motor pulling right */}
+          <path d={`M ${(width + tubuleLength) / 2 - 20} ${height/2} L ${(width + tubuleLength) / 2 + 10} ${height/2}`} 
+            stroke="#3b82f6" strokeWidth="3" markerEnd="url(#arrowRight)" />
+          <text x={(width - tubuleLength) / 2 - 15} y={height/2 - 15} fontSize="9" fill="#1d4ed8" textAnchor="middle">Motor</text>
+          <text x={(width + tubuleLength) / 2 + 15} y={height/2 - 15} fontSize="9" fill="#1d4ed8" textAnchor="middle">Motor</text>
+        </g>
+      )}
+      
+      {/* Arrow markers */}
+      <defs>
+        <marker id="arrowLeft" markerWidth="8" markerHeight="8" refX="0" refY="4" orient="auto">
+          <polygon points="8 0, 8 8, 0 4" fill="#3b82f6" />
+        </marker>
+        <marker id="arrowRight" markerWidth="8" markerHeight="8" refX="8" refY="4" orient="auto">
+          <polygon points="0 0, 0 8, 8 4" fill="#3b82f6" />
+        </marker>
+      </defs>
+      
+      {/* Length indicator */}
+      <g>
+        <line x1={(width - tubuleLength) / 2} y1={height - 20} x2={(width + tubuleLength) / 2} y2={height - 20} stroke="#64748b" strokeWidth="1" />
+        <line x1={(width - tubuleLength) / 2} y1={height - 25} x2={(width - tubuleLength) / 2} y2={height - 15} stroke="#64748b" strokeWidth="1" />
+        <line x1={(width + tubuleLength) / 2} y1={height - 25} x2={(width + tubuleLength) / 2} y2={height - 15} stroke="#64748b" strokeWidth="1" />
+        <text x={width/2} y={height - 8} fontSize="10" fill="#64748b" textAnchor="middle">
+          {Math.round(tubuleLength * 10)}nm {isClass1 ? '↓' : '↑'}
+        </text>
+      </g>
+      
+      {/* Label */}
+      {size === 'small' && (
+        <text x={width/2} y={15} fontSize="11" fill={isClass1 ? '#15803d' : '#1d4ed8'} textAnchor="middle" fontWeight="700">
+          Class {isClass1 ? 'I' : 'II'}: {isClass1 ? 'Ca²⁺ (Shrinks)' : 'Motor (Elongates)'}
+        </text>
+      )}
+    </svg>
+  )
+}
+
+// ============================================================================
+// MAIN COMPONENT
+// ============================================================================
+export default function TwoClassesPanelEnhanced({ mode = 'standard' }) {
+  const [progress, setProgress] = useState(0)
+  const [isPlaying, setIsPlaying] = useState(true)
+  const [showCristae, setShowCristae] = useState(false)
+  const [viewMode, setViewMode] = useState('compare') // 'class1' | 'class2' | 'compare'
+  const [infoTab, setInfoTab] = useState('paper')
+  const [hoveredTerm, setHoveredTerm] = useState(null)
+  const [speed, setSpeed] = useState(1)
+
+  // Animation loop
+  useEffect(() => {
+    if (!isPlaying) return
+    const interval = setInterval(() => {
+      setProgress(p => (p + 0.5 * speed) % 100)
+    }, 50)
+    return () => clearInterval(interval)
+  }, [isPlaying, speed])
+
+  // Keyboard shortcuts
+  useEffect(() => {
+    const handleKey = (e) => {
+      if (e.code === 'Space') { e.preventDefault(); setIsPlaying(p => !p) }
+      if (e.key === '1') setViewMode('class1')
+      if (e.key === '2') setViewMode('class2')
+      if (e.key === '3') setViewMode('compare')
+    }
+    window.addEventListener('keydown', handleKey)
+    return () => window.removeEventListener('keydown', handleKey)
+  }, [])
+
+  const s = {
+    container: { display: 'flex', gap: '16px', fontFamily: 'system-ui, sans-serif', height: 'calc(100vh - 200px)', maxHeight: '620px', minHeight: '480px' },
+    leftCol: { flex: '1 1 auto', display: 'flex', flexDirection: 'column', gap: '10px', minWidth: 0 },
+    rightCol: { width: '320px', flexShrink: 0, display: 'flex', flexDirection: 'column', overflow: 'hidden' },
+    card: { background: 'white', borderRadius: '12px', border: '1px solid #e2e8f0', overflow: 'hidden' },
+    tabs: { display: 'flex', gap: '3px', flexWrap: 'nowrap' },
+    tab: (active) => ({ padding: '4px 8px', border: 'none', borderRadius: '8px', cursor: 'pointer', fontSize: '10px', fontWeight: '600', whiteSpace: 'nowrap', background: active ? '#3b82f6' : '#f1f5f9', color: active ? 'white' : '#64748b', transition: 'all 0.2s' }),
+    scrollable: { flex: 1, overflowY: 'auto', padding: '12px' },
+    toggleBtn: (active, color) => ({ 
+      padding: '8px 16px', 
+      border: 'none', 
+      borderRadius: '8px', 
+      cursor: 'pointer', 
+      fontSize: '12px', 
+      fontWeight: '600', 
+      background: active ? color : '#f1f5f9', 
+      color: active ? 'white' : '#64748b',
+      transition: 'all 0.2s'
+    })
+  }
+
+  return (
+    <div style={s.container}>
+      {/* LEFT COLUMN - ORIGINAL VISUALS */}
+      <div style={s.leftCol}>
+        {/* Title + View Toggle */}
+        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '8px' }}>
+          <div style={{ fontSize: '18px', fontWeight: '700', color: '#1e293b' }}>Two Classes of Pearling</div>
+          <div style={{ display: 'flex', gap: '4px' }}>
+            <button onClick={() => setViewMode('class1')} style={s.toggleBtn(viewMode === 'class1', '#22c55e')}>
+              Class I (Ca²⁺)
+            </button>
+            <button onClick={() => setViewMode('class2')} style={s.toggleBtn(viewMode === 'class2', '#3b82f6')}>
+              Class II (Motor)
+            </button>
+            <button onClick={() => setViewMode('compare')} style={s.toggleBtn(viewMode === 'compare', '#8b5cf6')}>
+              Compare
+            </button>
+          </div>
+        </div>
+
+        {/* Controls */}
+        <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
+          <button onClick={() => setIsPlaying(!isPlaying)} style={{
+            width: '40px', height: '40px', borderRadius: '10px', border: 'none',
+            background: '#3b82f6', color: 'white', fontSize: '14px', cursor: 'pointer'
+          }}>
+            {isPlaying ? '❚❚' : '▶'}
+          </button>
+          
+          <div style={{ flex: 1, height: '8px', borderRadius: '4px', background: '#e2e8f0', cursor: 'pointer', position: 'relative' }}
+            onClick={(e) => {
+              const rect = e.currentTarget.getBoundingClientRect()
+              setProgress(((e.clientX - rect.left) / rect.width) * 100)
+            }}>
+            <div style={{ 
+              height: '100%', 
+              width: `${progress}%`, 
+              borderRadius: '4px',
+              background: viewMode === 'class1' ? 'linear-gradient(90deg, #22c55e, #f59e0b)' : 
+                         viewMode === 'class2' ? 'linear-gradient(90deg, #3b82f6, #8b5cf6)' :
+                         'linear-gradient(90deg, #22c55e, #3b82f6)'
+            }} />
+          </div>
+          
+          <span style={{ fontSize: '12px', color: '#64748b', minWidth: '35px' }}>{Math.round(progress)}%</span>
+          
+          <div style={{ display: 'flex', gap: '2px' }}>
+            {[0.5, 1, 2].map(s => (
+              <button key={s} onClick={() => setSpeed(s)} style={{
+                padding: '4px 8px', border: 'none', borderRadius: '4px', fontSize: '10px', cursor: 'pointer',
+                background: speed === s ? '#3b82f6' : '#e2e8f0', color: speed === s ? 'white' : '#64748b'
+              }}>{s}x</button>
+            ))}
+          </div>
+        </div>
+
+        {/* Checkbox */}
+        <label style={{ display: 'flex', alignItems: 'center', gap: '8px', fontSize: '12px', cursor: 'pointer', color: '#475569' }}>
+          <input type="checkbox" checked={showCristae} onChange={(e) => setShowCristae(e.target.checked)} />
+          Show cristae structure
+        </label>
+
+        {/* MAIN VISUALIZATION */}
+        <div style={{ ...s.card, flex: 1, display: 'flex', flexDirection: 'column' }}>
+          {/* Header */}
+          <div style={{ 
+            padding: '10px 14px', 
+            borderBottom: '1px solid #e2e8f0', 
+            background: viewMode === 'class1' ? '#f0fdf4' : viewMode === 'class2' ? '#eff6ff' : '#faf5ff',
+            display: 'flex',
+            justifyContent: 'space-between',
+            alignItems: 'center'
+          }}>
+            <div style={{ fontSize: '11px', fontWeight: '700', color: viewMode === 'class1' ? '#15803d' : viewMode === 'class2' ? '#1d4ed8' : '#7c3aed', letterSpacing: '0.5px' }}>
+              {viewMode === 'class1' ? '🧪 CLASS I — Ca²⁺ influx causes tubule SHRINKAGE' :
+               viewMode === 'class2' ? '⚙️ CLASS II — Motor proteins cause tubule ELONGATION' :
+               '⚖️ COMPARISON — Same final state, different mechanisms'}
+            </div>
+          </div>
+
+          {/* Visualization area */}
+          <div style={{ flex: 1, display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', padding: '20px', gap: '20px' }}>
+            {viewMode === 'compare' ? (
+              /* Side by side comparison */
+              <div style={{ display: 'flex', gap: '20px', width: '100%' }}>
+                <div style={{ flex: 1, padding: '12px', background: '#f0fdf4', borderRadius: '12px', border: '2px solid #22c55e' }}>
+                  <ClassVisualization classType="class1" progress={progress} showCristae={showCristae} isActive={true} size="small" />
+                </div>
+                <div style={{ flex: 1, padding: '12px', background: '#eff6ff', borderRadius: '12px', border: '2px solid #3b82f6' }}>
+                  <ClassVisualization classType="class2" progress={progress} showCristae={showCristae} isActive={true} size="small" />
+                </div>
+              </div>
+            ) : (
+              /* Single class view */
+              <ClassVisualization 
+                classType={viewMode} 
+                progress={progress} 
+                showCristae={showCristae} 
+                isActive={true}
+                size="normal"
+              />
+            )}
+            
+            {/* Mechanism explanation */}
+            <div style={{ 
+              padding: '12px 16px', 
+              background: viewMode === 'class1' ? '#f0fdf4' : viewMode === 'class2' ? '#eff6ff' : '#faf5ff',
+              borderRadius: '8px',
+              borderLeft: `4px solid ${viewMode === 'class1' ? '#22c55e' : viewMode === 'class2' ? '#3b82f6' : '#8b5cf6'}`,
+              width: '100%',
+              maxWidth: '500px'
+            }}>
+              <div style={{ fontSize: '11px', color: viewMode === 'class1' ? '#15803d' : viewMode === 'class2' ? '#1d4ed8' : '#6d28d9', lineHeight: '1.6' }}>
+                {viewMode === 'class1' ? (
+                  <>
+                    <strong>Class I mechanism:</strong> Ca²⁺ enters via MCU → matrix swells → tubule diameter increases → 
+                    length must decrease (volume conservation) → σ increases → σ &gt; κ/R² → pearling
+                  </>
+                ) : viewMode === 'class2' ? (
+                  <>
+                    <strong>Class II mechanism:</strong> Kinesin/dynein motors pull on membrane → 
+                    tubule stretches → membrane tension (σ) increases directly → σ &gt; κ/R² → pearling
+                  </>
+                ) : (
+                  <>
+                    <strong>Key insight:</strong> Both classes reach the same threshold (σ &gt; κ/R²) through different paths. 
+                    Class I reduces R, Class II increases σ. Same physics, different biology!
+                  </>
+                )}
+              </div>
+            </div>
+          </div>
+
+          {/* Phase indicator */}
+          <div style={{ padding: '10px', borderTop: '1px solid #e2e8f0', display: 'flex', justifyContent: 'center', gap: '20px', fontSize: '11px' }}>
+            <span style={{ color: progress < 30 ? '#22c55e' : '#94a3b8', fontWeight: progress < 30 ? '700' : '400' }}>● Initiation</span>
+            <span style={{ color: progress >= 30 && progress < 70 ? '#f59e0b' : '#94a3b8', fontWeight: progress >= 30 && progress < 70 ? '700' : '400' }}>◐ Transition</span>
+            <span style={{ color: progress >= 70 ? '#ef4444' : '#94a3b8', fontWeight: progress >= 70 ? '700' : '400' }}>○ Pearled</span>
+          </div>
+        </div>
+
+        {/* Stats row */}
+        <div style={{ display: 'flex', gap: '8px' }}>
+          <div style={{ flex: 1, padding: '10px', background: '#f0fdf4', borderRadius: '10px', border: '2px solid #22c55e', textAlign: 'center' }}>
+            <div style={{ fontSize: '18px', fontWeight: '700', color: '#22c55e' }}>~70%</div>
+            <div style={{ fontSize: '9px', color: '#15803d' }}>CLASS I (Ca²⁺)</div>
+          </div>
+          <div style={{ flex: 1, padding: '10px', background: '#eff6ff', borderRadius: '10px', border: '2px solid #3b82f6', textAlign: 'center' }}>
+            <div style={{ fontSize: '18px', fontWeight: '700', color: '#3b82f6' }}>~30%</div>
+            <div style={{ fontSize: '9px', color: '#1d4ed8' }}>CLASS II (Motor)</div>
+          </div>
+          <div style={{ flex: 1, padding: '10px', background: 'white', borderRadius: '10px', border: '1px solid #e2e8f0', textAlign: 'center' }}>
+            <div style={{ fontSize: '18px', fontWeight: '700', color: '#f59e0b' }}>Same</div>
+            <div style={{ fontSize: '9px', color: '#92400e' }}>FINAL MORPHOLOGY</div>
+          </div>
+        </div>
+      </div>
+
+      {/* RIGHT COLUMN - ENHANCED CONTENT */}
+      <div style={s.rightCol}>
+        <div style={{ ...s.card, flex: 1, display: 'flex', flexDirection: 'column' }}>
+          <div style={{ padding: '10px 12px', borderBottom: '1px solid #e2e8f0' }}>
+            <div style={s.tabs}>
+              <button onClick={() => setInfoTab('paper')} style={s.tab(infoTab === 'paper')}>📖 Paper</button>
+              <button onClick={() => setInfoTab('data')} style={s.tab(infoTab === 'data')}>📊 Data</button>
+              <button onClick={() => setInfoTab('legend')} style={s.tab(infoTab === 'legend')}>🔍 Legend</button>
+              <button onClick={() => setInfoTab('info')} style={s.tab(infoTab === 'info')}>🔬 Info</button>
+              <button onClick={() => setInfoTab('qa')} style={s.tab(infoTab === 'qa')}>❓ Q&A</button>
+            </div>
+          </div>
+
+          <div style={s.scrollable}>
+            {/* ENHANCED PAPER TAB */}
+            {infoTab === 'paper' && (
+              <div>
+                <div style={{ fontSize: '14px', fontWeight: '700', color: '#1e293b', marginBottom: '4px' }}>
+                  📖 Two Distinct Classes of Pearling
+                </div>
+                <div style={{ fontSize: '11px', color: '#64748b', marginBottom: '12px' }}>
+                  Sturm et al., MBoC 2025 — <FigureLink fig="1H-L" title="Class I vs Class II pearling" />
+                </div>
+
+                <div style={{ padding: '8px 10px', background: '#dbeafe', borderRadius: '8px', marginBottom: '14px', fontSize: '10px', color: '#1e40af' }}>
+                  💡 <strong>Interactive:</strong> Use the toggle buttons to switch between Class I, Class II, and Compare views!
+                </div>
+
+                <div style={{ fontSize: '12px', color: '#374151', lineHeight: '1.7' }}>
+                  
+                  <div style={{ fontSize: '10px', fontWeight: '700', color: '#15803d', letterSpacing: '0.5px', marginBottom: '6px' }}>
+                    CLASS I: CALCIUM-DRIVEN (~70%)
+                  </div>
+                  <p style={{ margin: '0 0 12px 0' }}>
+                    The majority of spontaneous pearling events are <Term color="#22c55e" type="class1" setHovered={setHoveredTerm}>Class I</Term>, 
+                    triggered by <strong>Ca²⁺ influx</strong> through the mitochondrial calcium uniporter (MCU). 
+                    The key signature: tubule <strong>shrinks in length</strong> during pearling.
+                  </p>
+                  <div style={{ padding: '10px', background: '#f0fdf4', borderRadius: '8px', marginBottom: '14px', fontSize: '11px', fontFamily: 'Georgia, serif' }}>
+                    Ca²⁺ → matrix swells → diameter ↑ → length ↓ → σ ↑ → <strong>σ &gt; κ/R²</strong>
+                  </div>
+
+                  <div style={{ fontSize: '10px', fontWeight: '700', color: '#1d4ed8', letterSpacing: '0.5px', marginTop: '16px', marginBottom: '6px' }}>
+                    CLASS II: MOTOR-DRIVEN (~30%)
+                  </div>
+                  <p style={{ margin: '0 0 12px 0' }}>
+                    <Term color="#3b82f6" type="class2" setHovered={setHoveredTerm}>Class II</Term> events are driven by 
+                    <strong> kinesin and dynein</strong> pulling on the membrane via MIRO adaptors. 
+                    The key signature: tubule <strong>elongates</strong> during pearling.
+                  </p>
+                  <div style={{ padding: '10px', background: '#eff6ff', borderRadius: '8px', marginBottom: '14px', fontSize: '11px', fontFamily: 'Georgia, serif' }}>
+                    Motors pull → tubule stretches → σ ↑ directly → <strong>σ &gt; κ/R²</strong>
+                  </div>
+
+                  <div style={{ fontSize: '10px', fontWeight: '700', color: '#7c3aed', letterSpacing: '0.5px', marginTop: '16px', marginBottom: '6px' }}>
+                    THE PEARLING THRESHOLD
+                  </div>
+                  <p style={{ margin: '0 0 12px 0' }}>
+                    Both classes must exceed the same biophysical threshold:
+                  </p>
+                  <div style={{ padding: '12px', background: '#faf5ff', borderRadius: '8px', marginBottom: '14px', textAlign: 'center' }}>
+                    <div style={{ fontSize: '18px', fontFamily: 'Georgia, serif', color: '#7c3aed', fontWeight: '600' }}>
+                      σ &gt; κ/R²
+                    </div>
+                    <div style={{ fontSize: '10px', color: '#6d28d9', marginTop: '4px' }}>
+                      membrane tension &gt; bending rigidity / radius²
+                    </div>
+                  </div>
+
+                  <div style={{ display: 'flex', gap: '8px', marginBottom: '14px' }}>
+                    <div style={{ flex: 1, padding: '8px', background: '#f0fdf4', borderRadius: '8px', fontSize: '10px', textAlign: 'center' }}>
+                      <strong style={{ color: '#15803d' }}>Class I path:</strong><br/>
+                      Decrease R → lower threshold
+                    </div>
+                    <div style={{ flex: 1, padding: '8px', background: '#eff6ff', borderRadius: '8px', fontSize: '10px', textAlign: 'center' }}>
+                      <strong style={{ color: '#1d4ed8' }}>Class II path:</strong><br/>
+                      Increase σ → exceed threshold
+                    </div>
+                  </div>
+
+                  {/* KEY FINDING */}
+                  <div style={{ padding: '12px', background: '#ecfdf5', borderRadius: '8px', marginTop: '16px', borderLeft: '4px solid #22c55e' }}>
+                    <div style={{ fontSize: '10px', fontWeight: '700', color: '#166534', marginBottom: '4px' }}>📌 KEY FINDING</div>
+                    <div style={{ fontSize: '11px', color: '#166534', lineHeight: '1.6' }}>
+                      Two mechanistically distinct pathways converge on <strong>identical morphology</strong>: 
+                      320-480nm pearls, 0.8-1.3μm spacing. This proves pearling is a fundamental biophysical 
+                      response to membrane tension.
+                    </div>
+                  </div>
+                </div>
+
+                <div style={{ marginTop: '16px', padding: '10px', background: '#f8fafc', borderRadius: '6px', fontSize: '10px', color: '#64748b', borderLeft: '3px solid #3b82f6' }}>
+                  <strong>Source:</strong> Sturm et al., Mol Biol Cell (2025) — 
+                  <a href="https://doi.org/10.1091/mbc.E25-06-0302" target="_blank" rel="noopener noreferrer" style={{ color: '#3b82f6', marginLeft: '4px' }}>DOI</a>
+                </div>
+              </div>
+            )}
+
+            {/* ENHANCED DATA TAB */}
+            {infoTab === 'data' && (
+              <div>
+                <div style={{ fontSize: '14px', fontWeight: '700', color: '#1e293b', marginBottom: '14px' }}>📊 Quantitative Comparison</div>
+                
+                <table style={{ width: '100%', fontSize: '11px', borderCollapse: 'collapse', marginBottom: '16px' }}>
+                  <thead>
+                    <tr style={{ borderBottom: '2px solid #e2e8f0' }}>
+                      <th style={{ textAlign: 'left', padding: '8px 4px', color: '#64748b' }}>Parameter</th>
+                      <th style={{ textAlign: 'center', padding: '8px 4px', color: '#22c55e' }}>Class I</th>
+                      <th style={{ textAlign: 'center', padding: '8px 4px', color: '#3b82f6' }}>Class II</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {[
+                      ['Frequency', '~70%', '~30%'],
+                      ['Trigger', 'Ca²⁺ (MCU)', 'Motors (KIF/DYN)'],
+                      ['Length change', '↓ Shrinks', '↑ Elongates'],
+                      ['Duration', '5-15 sec', '15-60 sec'],
+                      ['Speed', 'Fast', 'Gradual'],
+                      ['Pearl diameter', '320-480nm', '320-480nm'],
+                      ['Pearl spacing', '0.8-1.3μm', '0.8-1.3μm'],
+                      ['Path to σ>κ/R²', '↓R', '↑σ'],
+                      ['Reversible?', 'Yes', 'Yes']
+                    ].map(([param, c1, c2], i) => (
+                      <tr key={i} style={{ borderBottom: '1px solid #f1f5f9' }}>
+                        <td style={{ padding: '6px 4px', color: '#64748b' }}>{param}</td>
+                        <td style={{ padding: '6px 4px', textAlign: 'center', fontWeight: '500', color: '#15803d' }}>{c1}</td>
+                        <td style={{ padding: '6px 4px', textAlign: 'center', fontWeight: '500', color: '#1d4ed8' }}>{c2}</td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+
+                <div style={{ padding: '12px', background: '#fef3c7', borderRadius: '8px', borderLeft: '4px solid #f59e0b' }}>
+                  <div style={{ fontSize: '10px', fontWeight: '700', color: '#92400e', marginBottom: '4px' }}>CONVERGENT MORPHOLOGY</div>
+                  <div style={{ fontSize: '11px', color: '#92400e', lineHeight: '1.5' }}>
+                    Despite different triggers, dynamics, and durations — both classes produce 
+                    <strong> identical</strong> pearl morphology. The biophysics wins.
+                  </div>
+                </div>
+              </div>
+            )}
+
+            {/* ENHANCED LEGEND TAB */}
+            {infoTab === 'legend' && (
+              <div>
+                <div style={{ fontSize: '14px', fontWeight: '700', color: '#1e293b', marginBottom: '14px' }}>🔍 Visualization Legend</div>
+                
+                <div style={{ marginBottom: '16px' }}>
+                  <div style={{ fontSize: '10px', fontWeight: '700', color: '#64748b', marginBottom: '8px' }}>COLORS</div>
+                  <div style={{ display: 'flex', flexDirection: 'column', gap: '6px' }}>
+                    <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+                      <div style={{ width: '24px', height: '12px', background: '#22c55e', borderRadius: '6px' }} />
+                      <span style={{ fontSize: '11px' }}>Class I (Ca²⁺) — Green tones</span>
+                    </div>
+                    <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+                      <div style={{ width: '24px', height: '12px', background: '#3b82f6', borderRadius: '6px' }} />
+                      <span style={{ fontSize: '11px' }}>Class II (Motor) — Blue tones</span>
+                    </div>
+                    <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+                      <div style={{ width: '24px', height: '12px', background: 'linear-gradient(90deg, #f59e0b, #8b5cf6)', borderRadius: '6px' }} />
+                      <span style={{ fontSize: '11px' }}>Pearled state — Orange/Purple</span>
+                    </div>
+                  </div>
+                </div>
+
+                <div style={{ marginBottom: '16px' }}>
+                  <div style={{ fontSize: '10px', fontWeight: '700', color: '#64748b', marginBottom: '8px' }}>INDICATORS</div>
+                  <div style={{ fontSize: '11px', color: '#374151', lineHeight: '1.8' }}>
+                    <div><strong>Ca²⁺ badge:</strong> Appears during Class I calcium influx</div>
+                    <div><strong>Motor arrows:</strong> Show pulling forces in Class II</div>
+                    <div><strong>Length bar:</strong> Shows tubule size change (↓ or ↑)</div>
+                  </div>
+                </div>
+
+                <div>
+                  <div style={{ fontSize: '10px', fontWeight: '700', color: '#64748b', marginBottom: '8px' }}>VIEW MODES</div>
+                  <div style={{ fontSize: '11px', color: '#374151', lineHeight: '1.8' }}>
+                    <div><strong>Class I:</strong> Focus on calcium-driven shrinkage</div>
+                    <div><strong>Class II:</strong> Focus on motor-driven elongation</div>
+                    <div><strong>Compare:</strong> Side-by-side view of both</div>
+                  </div>
+                </div>
+              </div>
+            )}
+
+            {/* ENHANCED INFO TAB */}
+            {infoTab === 'info' && (
+              <div>
+                <div style={{ fontSize: '14px', fontWeight: '700', color: '#1e293b', marginBottom: '14px' }}>🔬 Technical Details</div>
+                
+                <div style={{ marginBottom: '14px' }}>
+                  <div style={{ fontSize: '10px', fontWeight: '700', color: '#64748b', marginBottom: '6px' }}>HOW TO DISTINGUISH CLASSES</div>
+                  <div style={{ fontSize: '12px', color: '#374151', lineHeight: '1.6' }}>
+                    <p style={{ margin: '0 0 8px 0' }}>
+                      Track mitochondrial <strong>endpoint positions</strong> during pearling onset:
+                    </p>
+                    <div style={{ display: 'flex', gap: '8px', marginBottom: '8px' }}>
+                      <div style={{ flex: 1, padding: '8px', background: '#f0fdf4', borderRadius: '6px', fontSize: '10px' }}>
+                        Distance ↓ = <strong>Class I</strong>
+                      </div>
+                      <div style={{ flex: 1, padding: '8px', background: '#eff6ff', borderRadius: '6px', fontSize: '10px' }}>
+                        Distance ↑ = <strong>Class II</strong>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <div style={{ marginBottom: '14px' }}>
+                  <div style={{ fontSize: '10px', fontWeight: '700', color: '#64748b', marginBottom: '6px' }}>MOLECULAR PLAYERS</div>
+                  <div style={{ fontSize: '11px', color: '#374151', lineHeight: '1.8' }}>
+                    <div><strong style={{ color: '#22c55e' }}>Class I:</strong> MCU, MICU1/2, EMRE</div>
+                    <div><strong style={{ color: '#3b82f6' }}>Class II:</strong> Kinesin (KIF5), Dynein, MIRO1/2, TRAK1/2</div>
+                  </div>
+                </div>
+
+                <div style={{ marginBottom: '14px' }}>
+                  <div style={{ fontSize: '10px', fontWeight: '700', color: '#64748b', marginBottom: '6px' }}>HOW TO INDUCE EACH CLASS</div>
+                  <div style={{ fontSize: '11px', color: '#374151', lineHeight: '1.8' }}>
+                    <div><strong style={{ color: '#22c55e' }}>Class I:</strong> Histamine (ER Ca²⁺ release), ATP stimulation</div>
+                    <div><strong style={{ color: '#3b82f6' }}>Class II:</strong> Nocodazole washout, optogenetic motors</div>
+                  </div>
+                </div>
+
+                <div style={{ padding: '12px', background: '#f0fdf4', borderRadius: '8px', borderLeft: '3px solid #22c55e' }}>
+                  <div style={{ fontSize: '10px', fontWeight: '700', color: '#166534', marginBottom: '6px' }}>CALCIUM IMAGING</div>
+                  <div style={{ fontSize: '11px', color: '#166534', lineHeight: '1.5' }}>
+                    Mito-R-GECO1 confirms Class I events coincide with matrix Ca²⁺ spikes. 
+                    Class II events show no calcium signal.
+                  </div>
+                </div>
+              </div>
+            )}
+
+            {/* ENHANCED Q&A TAB */}
+            {infoTab === 'qa' && (
+              <div>
+                <div style={{ fontSize: '14px', fontWeight: '700', color: '#1e293b', marginBottom: '14px' }}>❓ Common Questions</div>
+                {[
+                  { q: "Why does shrinking increase tension?", a: "Volume is conserved. When Ca²⁺ makes the matrix swell (↑diameter), the tubule must shorten to maintain volume. This compression increases membrane tension — like squeezing a water balloon." },
+                  { q: "What are KIF and DYN?", a: "KIF = Kinesin (walks toward microtubule + end). DYN = Dynein (walks toward - end). When both attach to a mitochondrion and pull opposite directions, it stretches like taffy." },
+                  { q: "Can we block one class specifically?", a: "Yes! Block MCU (Ru360) to eliminate Class I. Inhibit motors (ciliobrevin) to eliminate Class II. This proved the two classes are mechanistically independent." },
+                  { q: "Why is Class II slower?", a: "Motor proteins generate force gradually as they accumulate and coordinate. Ca²⁺ influx can be sudden and dramatic, causing rapid volume changes." },
+                  { q: "What if both triggers occur simultaneously?", a: "The cell can experience both! The threshold σ > κ/R² is what matters — whichever path gets there first initiates pearling. They can even synergize." }
+                ].map((item, i) => (
+                  <div key={i} style={{ marginBottom: '12px', padding: '12px', background: '#f8fafc', borderRadius: '8px' }}>
+                    <div style={{ fontSize: '11px', fontWeight: '700', color: '#1e293b', marginBottom: '6px' }}>Q: {item.q}</div>
+                    <div style={{ fontSize: '11px', color: '#64748b', lineHeight: '1.6' }}>A: {item.a}</div>
+                  </div>
+                ))}
+              </div>
+            )}
+          </div>
+        </div>
+      </div>
+    </div>
+  )
+}

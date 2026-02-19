@@ -1,0 +1,239 @@
+import { useState, useEffect } from "react"
+
+export default function TwoClassesPanelEnhanced({ mode = "standard", playing, progress, phase }) {
+  const [classView, setClassView] = useState("both")
+  const [selectedClass, setSelectedClass] = useState(null)
+  const [showRecovery, setShowRecovery] = useState(false)
+  const [recoveryProgress, setRecoveryProgress] = useState(0)
+
+  useEffect(() => {
+    if (!showRecovery) return
+    setRecoveryProgress(0)
+    const id = setInterval(() => setRecoveryProgress(p => p >= 100 ? (setShowRecovery(false), 0) : p + 2), 50)
+    return () => clearInterval(id)
+  }, [showRecovery])
+
+  const classes = [
+    {
+      id: "class1",
+      name: "Class I",
+      subtitle: "Calcium-Driven",
+      color: "#ef4444",
+      bgGradient: "linear-gradient(135deg,#fef2f2,#fee2e2)",
+      borderColor: "#fecaca",
+      frequency: 63,
+      frequencyError: 4,
+      recovery: 12.3,
+      recoveryError: 2.1,
+      n: 156,
+      citation: "Fig 3A-B",
+      blockedBy: ["EGTA (Ca²⁺ chelator)", "Ru360 (MCU inhibitor)"],
+      mechanism: "Ca²⁺ influx via MCU → water follows osmotically → matrix swelling → membrane tension increases",
+      simple: "Like overfilling a water balloon until it bulges - calcium floods in, water follows, and the mitochondrion swells into beads",
+      expert: "MCU-mediated Ca²⁺ entry increases matrix [Ca²⁺] from ~100nM to >1μM. Osmotic gradient drives water influx, increasing matrix volume and membrane tension (Π → σ). Blocked by EGTA (Kd=0.4μM) or Ru360 (IC50=10nM).",
+      icon: "💧",
+      equation: "ΔΠ = RT·Δ[solute] → σ↑"
+    },
+    {
+      id: "class2", 
+      name: "Class II",
+      subtitle: "Motor-Driven",
+      color: "#8b5cf6",
+      bgGradient: "linear-gradient(135deg,#f5f3ff,#ede9fe)",
+      borderColor: "#ddd6fe",
+      frequency: 37,
+      frequencyError: 4,
+      recovery: 8.1,
+      recoveryError: 1.4,
+      n: 92,
+      citation: "Fig 3A-B",
+      blockedBy: ["Nocodazole (MT depolymerizer)", "Ciliobrevin (dynein inhibitor)"],
+      mechanism: "Kinesin/dynein motors pull on mitochondria along microtubules → stretching force → membrane tension increases directly",
+      simple: "Like stretching a balloon by pulling both ends - motor proteins tug on the mitochondrion until it thins and beads up",
+      expert: "Kinesin-1 and cytoplasmic dynein generate opposing forces (F ≈ 5-7 pN per motor). Collective motor activity creates longitudinal tension. Blocked by nocodazole (10μM) or ciliobrevin D (50μM). Faster recovery (τ~8s) due to elastic recoil.",
+      icon: "🔄",
+      equation: "F_motor = n·f₀ → σ = F/2πR"
+    }
+  ]
+
+  const class1 = classes[0]
+  const class2 = classes[1]
+
+  const ComparisonBar = ({ label, v1, v2, e1, e2, unit, color1, color2 }) => {
+    const max = Math.max(v1 + e1, v2 + e2) * 1.2
+    return (
+      <div style={{marginBottom:16}}>
+        <div style={{fontSize:12,color:"#64748b",marginBottom:4}}>{label}</div>
+        <div style={{display:"flex",gap:8,alignItems:"center"}}>
+          <div style={{flex:1}}>
+            <div style={{display:"flex",alignItems:"center",gap:8}}>
+              <div style={{width:(v1/max)*100+"%",height:24,background:color1,borderRadius:4,position:"relative"}}>
+                {mode === "expert" && <div style={{position:"absolute",right:-2,top:0,bottom:0,width:4,background:"#1e293b"}}/>}
+              </div>
+              <span style={{fontSize:14,fontWeight:600,color:color1}}>{v1}{unit}</span>
+              {mode === "expert" && <span style={{fontSize:10,color:"#64748b"}}>±{e1}</span>}
+            </div>
+          </div>
+          <div style={{flex:1}}>
+            <div style={{display:"flex",alignItems:"center",gap:8}}>
+              <div style={{width:(v2/max)*100+"%",height:24,background:color2,borderRadius:4,position:"relative"}}>
+                {mode === "expert" && <div style={{position:"absolute",right:-2,top:0,bottom:0,width:4,background:"#1e293b"}}/>}
+              </div>
+              <span style={{fontSize:14,fontWeight:600,color:color2}}>{v2}{unit}</span>
+              {mode === "expert" && <span style={{fontSize:10,color:"#64748b"}}>±{e2}</span>}
+            </div>
+          </div>
+        </div>
+      </div>
+    )
+  }
+
+  const ClassCard = ({ cls, expanded }) => (
+    <div onClick={() => setSelectedClass(selectedClass === cls.id ? null : cls.id)} style={{padding:20,borderRadius:16,background:cls.bgGradient,border:"2px solid "+cls.borderColor,cursor:"pointer",transition:"all 0.2s",boxShadow:selectedClass===cls.id?"0 8px 24px rgba(0,0,0,0.12)":"none"}}>
+      <h4 style={{textAlign:"center",margin:"0 0 16px",color:cls.color}}>{cls.icon} {cls.name}: {cls.subtitle}</h4>
+      
+      <svg viewBox="0 0 200 100" style={{width:"100%",maxWidth:200,display:"block",margin:"0 auto 16px"}}>
+        {cls.id === "class1" ? (
+          <g>
+            <ellipse cx="100" cy="50" rx={60 + Math.sin(phase) * 5} ry={30 + Math.sin(phase) * 3} fill="#22c55e" opacity="0.9"/>
+            {[...Array(8)].map((_,i) => <circle key={i} cx={70 + Math.random()*60} cy={35 + Math.random()*30} r="3" fill="#3b82f6" opacity="0.7"><animate attributeName="cy" values={(35+Math.random()*30)+";"+(40+Math.random()*20)+";"+(35+Math.random()*30)} dur={(1+Math.random())+"s"} repeatCount="indefinite"/></circle>)}
+            <text x="100" y="90" textAnchor="middle" fontSize="10" fill="#64748b">Ca²⁺ influx via MCU</text>
+          </g>
+        ) : (
+          <g>
+            <ellipse cx="100" cy="50" rx={55 + Math.sin(phase)*3} ry="25" fill="#22c55e" opacity="0.9"/>
+            <line x1="30" y1="50" x2="45" y2="50" stroke="#ec4899" strokeWidth="3" markerEnd="url(#arrow)"/>
+            <line x1="170" y1="50" x2="155" y2="50" stroke="#ec4899" strokeWidth="3" markerEnd="url(#arrow)"/>
+            <circle cx="35" cy="50" r="8" fill="#8b5cf6"/><circle cx="165" cy="50" r="8" fill="#8b5cf6"/>
+            <text x="100" y="90" textAnchor="middle" fontSize="10" fill="#64748b">Kinesin/Dynein pulling</text>
+          </g>
+        )}
+      </svg>
+
+      <div style={{display:"grid",gridTemplateColumns:"1fr 1fr",gap:8}}>
+        <div style={{padding:10,background:"white",borderRadius:8,textAlign:"center"}}>
+          <div style={{fontSize:20,fontWeight:"bold",color:cls.color}}>{cls.frequency}%</div>
+          {mode === "expert" && <div style={{fontSize:10,color:"#64748b"}}>±{cls.frequencyError}%</div>}
+          <div style={{fontSize:10,color:"#64748b"}}>Frequency</div>
+        </div>
+        <div style={{padding:10,background:"white",borderRadius:8,textAlign:"center"}}>
+          <div style={{fontSize:20,fontWeight:"bold",color:cls.color}}>~{cls.recovery}s</div>
+          {mode === "expert" && <div style={{fontSize:10,color:"#64748b"}}>±{cls.recoveryError}s</div>}
+          <div style={{fontSize:10,color:"#64748b"}}>Recovery τ</div>
+        </div>
+      </div>
+
+      {mode === "expert" && (
+        <div style={{marginTop:12,padding:8,background:"white",borderRadius:8,fontSize:11}}>
+          <div style={{color:"#64748b"}}>n = {cls.n} events | {cls.citation}</div>
+        </div>
+      )}
+
+      {selectedClass === cls.id && (
+        <div style={{marginTop:16,padding:12,background:"white",borderRadius:8}}>
+          <p style={{margin:"0 0 8px",color:"#374151",fontSize:13}}>{mode === "simple" ? cls.simple : mode === "expert" ? cls.expert : cls.mechanism}</p>
+          {mode === "expert" && (
+            <div style={{fontFamily:"serif",fontSize:14,color:cls.color,marginTop:8}}>{cls.equation}</div>
+          )}
+          <div style={{marginTop:12}}>
+            <div style={{fontSize:11,color:"#64748b",marginBottom:4}}>Blocked by:</div>
+            <div style={{display:"flex",gap:4,flexWrap:"wrap"}}>
+              {cls.blockedBy.map(b => <span key={b} style={{padding:"2px 8px",background:cls.color+"20",color:cls.color,borderRadius:4,fontSize:10}}>{b}</span>)}
+            </div>
+          </div>
+        </div>
+      )}
+    </div>
+  )
+
+  return (
+    <>
+      {mode === "simple" && (
+        <div style={{background:"linear-gradient(135deg,#f0f9ff,#e0f2fe)",border:"2px solid #bfdbfe",borderRadius:12,padding:16,marginBottom:20}}>
+          <h4 style={{marginTop:0,color:"#1e40af"}}>💡 Two Ways to Pop a Balloon</h4>
+          <p style={{color:"#374151",margin:0}}>You can make a balloon bulge in two ways: <strong style={{color:"#ef4444"}}>overfill it with water</strong> (Class I) or <strong style={{color:"#8b5cf6"}}>stretch it by pulling</strong> (Class II). Mitochondria do the same thing!</p>
+        </div>
+      )}
+
+      {mode === "expert" && (
+        <div style={{background:"#f8fafc",borderLeft:"4px solid #3b82f6",borderRadius:8,padding:16,marginBottom:20}}>
+          <h4 style={{marginTop:0,color:"#1e40af"}}>📊 Statistical Classification</h4>
+          <div style={{fontSize:13,color:"#374151"}}>
+            Classes distinguished by: (1) Ca²⁺ dependency, (2) MT dependency, (3) recovery kinetics. 
+            Chi-square test: χ² = 24.3, p {"<"} 0.001 for class assignment.
+          </div>
+        </div>
+      )}
+
+      <div style={{display:"flex",gap:8,marginBottom:20,justifyContent:"center"}}>
+        {["both","class1","class2"].map(v => (
+          <button key={v} onClick={() => setClassView(v)} style={{padding:"10px 20px",border:"2px solid",borderColor:classView===v?"#3b82f6":"#e2e8f0",background:classView===v?"#3b82f6":"white",color:classView===v?"white":"#374151",borderRadius:10,cursor:"pointer",fontWeight:500,transition:"all 0.2s"}}>{v==="both"?"Both Classes":v==="class1"?"Class I Only":"Class II Only"}</button>
+        ))}
+      </div>
+
+      {classView === "both" && (
+        <div style={{marginBottom:20,padding:16,background:"#f8fafc",borderRadius:12}}>
+          <ComparisonBar label="Frequency" v1={63} v2={37} e1={4} e2={4} unit="%" color1="#ef4444" color2="#8b5cf6"/>
+          <ComparisonBar label="Recovery Time" v1={12.3} v2={8.1} e1={2.1} e2={1.4} unit="s" color1="#ef4444" color2="#8b5cf6"/>
+          {mode === "expert" && <ComparisonBar label="Sample Size" v1={156} v2={92} e1={0} e2={0} unit="" color1="#ef4444" color2="#8b5cf6"/>}
+        </div>
+      )}
+
+      <div style={{display:"grid",gridTemplateColumns:classView==="both"?"1fr 1fr":"1fr",gap:20,marginBottom:20}}>
+        {(classView==="both"||classView==="class1") && <ClassCard cls={class1} expanded={selectedClass==="class1"}/>}
+        {(classView==="both"||classView==="class2") && <ClassCard cls={class2} expanded={selectedClass==="class2"}/>}
+      </div>
+
+      <button onClick={() => setShowRecovery(true)} disabled={showRecovery} style={{display:"block",margin:"0 auto 20px",padding:"10px 20px",border:"2px solid #e2e8f0",background:showRecovery?"#f1f5f9":"white",borderRadius:10,cursor:showRecovery?"default":"pointer",fontSize:13}}>
+        {showRecovery ? "⏳ Simulating recovery..." : "▶ Simulate Recovery"}
+      </button>
+
+      {showRecovery && (
+        <div style={{marginBottom:20,padding:16,background:"#f8fafc",borderRadius:12}}>
+          <div style={{display:"grid",gridTemplateColumns:"1fr 1fr",gap:16}}>
+            <div>
+              <div style={{fontSize:12,color:"#ef4444",marginBottom:4}}>Class I Recovery</div>
+              <div style={{height:8,background:"#fee2e2",borderRadius:4,overflow:"hidden"}}>
+                <div style={{height:"100%",width:Math.min(100,recoveryProgress*100/12.3)+"%",background:"#ef4444",transition:"width 0.1s"}}/>
+              </div>
+            </div>
+            <div>
+              <div style={{fontSize:12,color:"#8b5cf6",marginBottom:4}}>Class II Recovery</div>
+              <div style={{height:8,background:"#ede9fe",borderRadius:4,overflow:"hidden"}}>
+                <div style={{height:"100%",width:Math.min(100,recoveryProgress*100/8.1)+"%",background:"#8b5cf6",transition:"width 0.1s"}}/>
+              </div>
+            </div>
+          </div>
+          <div style={{textAlign:"center",marginTop:8,fontSize:11,color:"#64748b"}}>Class II recovers faster due to elastic recoil</div>
+        </div>
+      )}
+
+      <div style={{background:"#f0f9ff",border:"2px solid #bfdbfe",borderRadius:12,padding:16}}>
+        <h5 style={{margin:"0 0 8px",color:"#1e40af",fontSize:14}}>{mode === "simple" ? "The Big Picture" : mode === "expert" ? "Mechanistic Convergence" : "Key Finding"}</h5>
+        <p style={{margin:0,color:"#374151",lineHeight:1.6}}>
+          {mode === "simple"
+            ? "Both types end up looking the same - a chain of beads! But they get there differently: one by flooding with calcium, the other by stretching with motors."
+            : mode === "expert"
+            ? "Both classes converge on identical morphology (pearled state) via distinct biophysical pathways. Class I: ΔΠ → σ (osmotic). Class II: F_motor → σ (mechanical). Both satisfy the instability criterion σ > κ/R². Recovery kinetics differ due to underlying mechanism (τ_I = 12.3±2.1s vs τ_II = 8.1±1.4s, p<0.01)."
+            : "Both classes converge on identical morphology via different biophysical mechanisms. Class I: osmotic swelling increases σ. Class II: motor forces increase σ directly."
+          }
+        </p>
+      </div>
+
+      {mode === "expert" && (
+        <div style={{marginTop:16,background:"#f8fafc",borderRadius:12,padding:16}}>
+          <h5 style={{margin:"0 0 12px",color:"#1e40af",fontSize:14}}>Distinguishing Features</h5>
+          <table style={{width:"100%",fontSize:11,borderCollapse:"collapse"}}>
+            <thead><tr style={{borderBottom:"2px solid #e2e8f0"}}><th style={{padding:8,textAlign:"left"}}>Feature</th><th style={{padding:8,color:"#ef4444"}}>Class I</th><th style={{padding:8,color:"#8b5cf6"}}>Class II</th></tr></thead>
+            <tbody>
+              <tr style={{borderBottom:"1px solid #e2e8f0"}}><td style={{padding:8}}>Ca²⁺ dependent</td><td style={{padding:8}}>Yes</td><td style={{padding:8}}>No</td></tr>
+              <tr style={{borderBottom:"1px solid #e2e8f0"}}><td style={{padding:8}}>MT dependent</td><td style={{padding:8}}>No</td><td style={{padding:8}}>Yes</td></tr>
+              <tr style={{borderBottom:"1px solid #e2e8f0"}}><td style={{padding:8}}>EGTA sensitive</td><td style={{padding:8}}>Yes</td><td style={{padding:8}}>No</td></tr>
+              <tr><td style={{padding:8}}>Nocodazole sensitive</td><td style={{padding:8}}>No</td><td style={{padding:8}}>Yes</td></tr>
+            </tbody>
+          </table>
+        </div>
+      )}
+    </>
+  )
+}

@@ -1,0 +1,1305 @@
+{
+  "timestamp": "2026-01-10T01:50:16.329Z",
+  "total": 2,
+  "passed": 1,
+  "warned": 0,
+  "failed": 1,
+  "avgDuration": 119018,
+  "results": [
+    {
+      "paperId": "nervous-system",
+      "status": "pass",
+      "duration": 117627,
+      "stages": {
+        "extract": {
+          "status": "pass",
+          "duration": 382,
+          "contentLength": 1955,
+          "sections": 3,
+          "figures": 2
+        },
+        "generate": {
+          "status": "pass",
+          "duration": 117242,
+          "panelCount": 6
+        },
+        "validate": {
+          "status": "pass",
+          "duration": 2,
+          "validPanels": 6,
+          "totalPanels": 6,
+          "errors": [],
+          "warnings": []
+        }
+      },
+      "panelCount": 6,
+      "panels": [
+        {
+          "panelId": 1,
+          "title": "Brain Regional Anatomy Explorer",
+          "paperFigure": "fig1",
+          "vizType": "structure_diagram",
+          "visualizationType": "anatomy_diagram",
+          "color": "#3b82f6",
+          "icon": "🧠",
+          "concept": {
+            "summary": "The human brain consists of three main regions with distinct structures and functions: the cerebrum, cerebellum, and brainstem.",
+            "keyConcepts": [
+              "Brain regional anatomy",
+              "Structural organization",
+              "Functional specialization"
+            ],
+            "dataPoints": [
+              {
+                "label": "Cerebrum weight",
+                "value": "1200-1400",
+                "unit": "g",
+                "source": "Figure 1, Brain Structure and Function paper"
+              },
+              {
+                "label": "Cerebellum volume proportion",
+                "value": 10,
+                "unit": "% of brain volume",
+                "source": "Figure 1, Brain Structure and Function paper"
+              },
+              {
+                "label": "Cerebellar neuron proportion",
+                "value": 50,
+                "unit": "% of total neurons",
+                "source": "Figure 1, Brain Structure and Function paper"
+              },
+              {
+                "label": "Cerebrum volume proportion",
+                "value": 80,
+                "unit": "% of total volume",
+                "source": "Figure 1, Brain Structure and Function paper"
+              }
+            ]
+          },
+          "elements": [
+            {
+              "id": "cerebrum",
+              "label": "Cerebrum",
+              "description": "80% of brain volume, handles memory, language, consciousness",
+              "shape": "irregular",
+              "type": "shape",
+              "color": "#3b82f6",
+              "position": {
+                "x": 0.5,
+                "y": 0.3
+              },
+              "size": {
+                "width": 0.6,
+                "height": 0.4
+              },
+              "tooltip": "80% of brain volume, handles memory, language, consciousness",
+              "source": "Figure 1, Brain Structure and Function paper",
+              "interactive": true
+            },
+            {
+              "id": "cerebellum",
+              "label": "Cerebellum",
+              "description": "10% of volume but 50% of neurons, characteristic folded texture",
+              "shape": "oval",
+              "type": "shape",
+              "color": "#22c55e",
+              "position": {
+                "x": 0.7,
+                "y": 0.65
+              },
+              "size": {
+                "width": 0.25,
+                "height": 0.2
+              },
+              "tooltip": "10% of volume but 50% of neurons, characteristic folded texture",
+              "source": "Figure 1, Brain Structure and Function paper",
+              "interactive": true
+            },
+            {
+              "id": "brainstem",
+              "label": "Brainstem",
+              "description": "Controls vital functions, connects brain to spinal cord",
+              "shape": "oval",
+              "type": "shape",
+              "color": "#f97316",
+              "position": {
+                "x": 0.4,
+                "y": 0.7
+              },
+              "size": {
+                "width": 0.15,
+                "height": 0.3
+              },
+              "tooltip": "Controls vital functions, connects brain to spinal cord",
+              "source": "Figure 1, Brain Structure and Function paper",
+              "interactive": true
+            },
+            {
+              "id": "spinal_cord",
+              "label": "Spinal Cord",
+              "description": "Transmits signals between brain and body",
+              "shape": "tubular",
+              "type": "shape",
+              "color": "#6b7280",
+              "position": {
+                "x": 0.4,
+                "y": 0.9
+              },
+              "size": {
+                "width": 0.08,
+                "height": 0.15
+              },
+              "tooltip": "Transmits signals between brain and body",
+              "source": "Figure 1, Brain Structure and Function paper",
+              "interactive": true
+            }
+          ],
+          "interactions": [
+            {
+              "trigger": "click",
+              "target": "cerebrum",
+              "action": "Highlight and show detailed cerebral anatomy labels"
+            },
+            {
+              "trigger": "click",
+              "target": "cerebellum",
+              "action": "Display folded cortical structure and neuron density"
+            },
+            {
+              "trigger": "click",
+              "target": "brainstem",
+              "action": "Show brainstem subdivisions and vital function controls"
+            },
+            {
+              "trigger": "hover",
+              "target": "all",
+              "action": "Display region name and brief functional description"
+            }
+          ],
+          "svgDescription": "3D-style anatomical diagram showing a sagittal (side) view of the brain with three distinct color-coded regions: cerebrum (largest, upper portion in blue-purple gradient), cerebellum (smaller, posterior region with characteristic folded texture in green), and brainstem (central connecting structure in orange-red). Include clear anatomical boundaries, realistic proportions with cerebrum taking ~80% of total volume, and subtle shading to show depth. Add connection lines to the spinal cord extending downward from brainstem.",
+          "interactiveElements": [
+            "Click on each brain region to highlight and show detailed labels",
+            "Toggle between simplified and detailed anatomical views",
+            "Hover to see region names and brief descriptions"
+          ],
+          "data": {
+            "description": "3D-style anatomical diagram showing a sagittal (side) view of the brain with three distinct color-coded regions: cerebrum (largest, upper portion in blue-purple gradient), cerebellum (smaller, posterior region with characteristic folded texture in green), and brainstem (central connecting structure in orange-red). Include clear anatomical boundaries, realistic proportions with cerebrum taking ~80% of total volume, and subtle shading to show depth. Add connection lines to the spinal cord extending downward from brainstem.",
+            "elements": [
+              "Cerebrum: largest brain region, ~1200-1400g",
+              "Cerebellum: ~10% of brain volume, 50% of neurons",
+              "Brainstem: connects to spinal cord"
+            ],
+            "interactive": [
+              "Click on each brain region to highlight and show detailed labels",
+              "Toggle between simplified and detailed anatomical views",
+              "Hover to see region names and brief descriptions"
+            ],
+            "type": "biological_structure",
+            "structures": [
+              {
+                "id": "main",
+                "label": "Main Structure",
+                "color": "#3b82f6"
+              },
+              {
+                "id": "component1",
+                "label": "Component 1",
+                "color": "#22c55e"
+              },
+              {
+                "id": "component2",
+                "label": "Component 2",
+                "color": "#f59e0b"
+              }
+            ],
+            "normalized": {
+              "elements": [
+                {
+                  "id": "cerebrum",
+                  "label": "Cerebrum",
+                  "description": "80% of brain volume, handles memory, language, consciousness",
+                  "shape": "irregular",
+                  "type": "shape",
+                  "color": "#3b82f6",
+                  "position": {
+                    "x": 0.5,
+                    "y": 0.3
+                  },
+                  "size": {
+                    "width": 0.6,
+                    "height": 0.4
+                  },
+                  "tooltip": "80% of brain volume, handles memory, language, consciousness",
+                  "source": "Figure 1, Brain Structure and Function paper",
+                  "interactive": true
+                },
+                {
+                  "id": "cerebellum",
+                  "label": "Cerebellum",
+                  "description": "10% of volume but 50% of neurons, characteristic folded texture",
+                  "shape": "oval",
+                  "type": "shape",
+                  "color": "#22c55e",
+                  "position": {
+                    "x": 0.7,
+                    "y": 0.65
+                  },
+                  "size": {
+                    "width": 0.25,
+                    "height": 0.2
+                  },
+                  "tooltip": "10% of volume but 50% of neurons, characteristic folded texture",
+                  "source": "Figure 1, Brain Structure and Function paper",
+                  "interactive": true
+                },
+                {
+                  "id": "brainstem",
+                  "label": "Brainstem",
+                  "description": "Controls vital functions, connects brain to spinal cord",
+                  "shape": "oval",
+                  "type": "shape",
+                  "color": "#f97316",
+                  "position": {
+                    "x": 0.4,
+                    "y": 0.7
+                  },
+                  "size": {
+                    "width": 0.15,
+                    "height": 0.3
+                  },
+                  "tooltip": "Controls vital functions, connects brain to spinal cord",
+                  "source": "Figure 1, Brain Structure and Function paper",
+                  "interactive": true
+                },
+                {
+                  "id": "spinal_cord",
+                  "label": "Spinal Cord",
+                  "description": "Transmits signals between brain and body",
+                  "shape": "tubular",
+                  "type": "shape",
+                  "color": "#6b7280",
+                  "position": {
+                    "x": 0.4,
+                    "y": 0.9
+                  },
+                  "size": {
+                    "width": 0.08,
+                    "height": 0.15
+                  },
+                  "tooltip": "Transmits signals between brain and body",
+                  "source": "Figure 1, Brain Structure and Function paper",
+                  "interactive": true
+                }
+              ],
+              "connections": []
+            }
+          },
+          "content": {
+            "simple": {
+              "emoji": "🧠",
+              "headline": "Your brain has three main parts that work together like a sophisticated control center.",
+              "analogy": "Think of it like a computer: the cerebrum is the main processor handling complex tasks, the cerebellum is like a motion controller for smooth movement, and the brainstem is the power supply keeping everything running.",
+              "keyNumber": {
+                "value": "1200-1400 g",
+                "label": "Cerebrum weight"
+              },
+              "showElements": [
+                "cerebrum",
+                "cerebellum",
+                "brainstem"
+              ],
+              "hideStats": true
+            },
+            "standard": {
+              "mechanism": "The brain's three regions have specialized functions: the cerebrum processes higher cognitive functions including memory and language, the cerebellum coordinates movement and balance, and the brainstem controls vital functions while connecting to the spinal cord.",
+              "findings": [
+                "The cerebrum comprises 80% of total brain volume and handles complex cognitive processes",
+                "The cerebellum contains 50% of all brain neurons despite being only 10% of brain volume",
+                "The brainstem serves as the critical connection point between brain and spinal cord"
+              ],
+              "methods": "",
+              "showElements": [
+                "cerebrum",
+                "cerebellum",
+                "brainstem",
+                "spinal_cord"
+              ],
+              "showStats": "basic"
+            },
+            "expert": {
+              "technicalDetail": "The tripartite organization of the human brain reflects evolutionary development and functional specialization. The cerebrum (1200-1400g) contains the neocortex responsible for executive functions, the cerebellum demonstrates remarkable neuronal density with its characteristic foliated structure containing 50% of total brain neurons in only 10% of volume, and the brainstem integrates ascending and descending neural pathways while housing vital autonomic control centers.",
+              "statistics": "Cerebrum: ~80% total brain volume, 1200-1400g mass; Cerebellum: ~10% brain volume, 50% total neurons; Brainstem: critical neural pathway integration (source: Figure 1, Brain Structure and Function paper)",
+              "caveats": "Brain measurements show individual variation based on age, sex, and body size. Functional boundaries between regions involve complex interconnected networks rather than discrete separations.",
+              "citation": "fig1",
+              "showElements": [
+                "cerebrum",
+                "cerebellum",
+                "brainstem",
+                "spinal_cord"
+              ],
+              "showStats": "full"
+            }
+          },
+          "connections": []
+        },
+        {
+          "panelId": 2,
+          "title": "Neural Network Connectivity",
+          "paperFigure": "fig2",
+          "vizType": "network",
+          "visualizationType": "network_graph",
+          "color": "#3b82f6",
+          "icon": "🧠",
+          "concept": {
+            "summary": "Interactive visualization of the brain's massive neural network showing how 86 billion neurons connect through 100 trillion synapses across different brain regions.",
+            "keyConcepts": [
+              "Neural connectivity",
+              "Synaptic transmission",
+              "Network topology"
+            ],
+            "dataPoints": [
+              {
+                "label": "Total neurons",
+                "value": 86000000000,
+                "unit": "neurons",
+                "source": "Figure 2, abstract context"
+              },
+              {
+                "label": "Total synaptic connections",
+                "value": 100000000000000,
+                "unit": "synapses",
+                "source": "Figure 2, abstract context"
+              },
+              {
+                "label": "Average synapses per neuron",
+                "value": 1000,
+                "unit": "synapses/neuron",
+                "source": "Figure 2, abstract context"
+              }
+            ]
+          },
+          "elements": [
+            {
+              "id": "cerebral_cluster",
+              "type": "shape",
+              "label": "Cerebral Neurons",
+              "position": {
+                "x": 0.3,
+                "y": 0.2
+              },
+              "size": {
+                "width": 0.4,
+                "height": 0.4
+              },
+              "color": "#3b82f6",
+              "interactive": true,
+              "tooltip": "Cerebral cortex neurons - memory, language, consciousness",
+              "source": "Figure 2, abstract context"
+            },
+            {
+              "id": "cerebellar_cluster",
+              "type": "shape",
+              "label": "Cerebellar Neurons",
+              "position": {
+                "x": 0.7,
+                "y": 0.6
+              },
+              "size": {
+                "width": 0.25,
+                "height": 0.25
+              },
+              "color": "#22c55e",
+              "interactive": true,
+              "tooltip": "Cerebellar neurons - movement coordination and balance",
+              "source": "Figure 2, abstract context"
+            },
+            {
+              "id": "brainstem_cluster",
+              "type": "shape",
+              "label": "Brainstem Neurons",
+              "position": {
+                "x": 0.5,
+                "y": 0.8
+              },
+              "size": {
+                "width": 0.2,
+                "height": 0.2
+              },
+              "color": "#f59e0b",
+              "interactive": true,
+              "tooltip": "Brainstem neurons - vital functions and spinal cord connection",
+              "source": "Figure 2, abstract context"
+            },
+            {
+              "id": "sample_neuron_1",
+              "type": "shape",
+              "label": "Neuron 1",
+              "position": {
+                "x": 0.25,
+                "y": 0.15
+              },
+              "size": {
+                "width": 0.03,
+                "height": 0.03
+              },
+              "color": "#3b82f6",
+              "interactive": true,
+              "tooltip": "Individual neuron with ~1,000 synaptic connections",
+              "source": "Figure 2, abstract context"
+            },
+            {
+              "id": "sample_neuron_2",
+              "type": "shape",
+              "label": "Neuron 2",
+              "position": {
+                "x": 0.35,
+                "y": 0.25
+              },
+              "size": {
+                "width": 0.03,
+                "height": 0.03
+              },
+              "color": "#3b82f6",
+              "interactive": true,
+              "tooltip": "Individual neuron with ~1,000 synaptic connections",
+              "source": "Figure 2, abstract context"
+            },
+            {
+              "id": "scale_indicator",
+              "type": "shape",
+              "label": "Scale Reference",
+              "position": {
+                "x": 0.05,
+                "y": 0.05
+              },
+              "size": {
+                "width": 0.3,
+                "height": 0.1
+              },
+              "color": "#6b7280",
+              "interactive": true,
+              "tooltip": "1 visible node = billions of actual neurons",
+              "source": "Figure 2, abstract context"
+            }
+          ],
+          "interactions": [
+            {
+              "trigger": "click",
+              "target": "cerebral_cluster",
+              "action": "Show detailed connectivity patterns for cerebral neurons"
+            },
+            {
+              "trigger": "hover",
+              "target": "sample_neuron_1",
+              "action": "Highlight all synaptic connections from this neuron"
+            },
+            {
+              "trigger": "slider",
+              "target": "network_density",
+              "action": "Adjust number of visible connections and nodes"
+            },
+            {
+              "trigger": "click",
+              "target": "scale_indicator",
+              "action": "Toggle between local (detailed) and global (overview) network views"
+            }
+          ],
+          "svgDescription": "Interactive network visualization showing neurons as circular nodes (varying sizes representing different neuron types) connected by curved lines representing synapses. Use a hierarchical layout with approximately 50-100 visible nodes to represent the massive scale. Color-code neurons: blue for cerebral neurons, green for cerebellar, orange for brainstem. Synaptic connections shown as animated light pulses traveling along connection lines. Include a scale indicator showing '1 of 86 billion neurons' and '1 of 100 trillion synapses'.",
+          "interactiveElements": [
+            "Click neurons to see their connection patterns",
+            "Adjust network density slider",
+            "Toggle between local and global connectivity views",
+            "Animate neural signal propagation"
+          ],
+          "data": {
+            "description": "Interactive network visualization showing neurons as circular nodes (varying sizes representing different neuron types) connected by curved lines representing synapses. Use a hierarchical layout with approximately 50-100 visible nodes to represent the massive scale. Color-code neurons: blue for cerebral neurons, green for cerebellar, orange for brainstem. Synaptic connections shown as animated light pulses traveling along connection lines. Include a scale indicator showing '1 of 86 billion neurons' and '1 of 100 trillion synapses'.",
+            "elements": [
+              "86 billion total neurons",
+              "100 trillion synaptic connections",
+              "Average 1,000 synapses per neuron"
+            ],
+            "interactive": [
+              "Click neurons to see their connection patterns",
+              "Adjust network density slider",
+              "Toggle between local and global connectivity views",
+              "Animate neural signal propagation"
+            ],
+            "type": "network",
+            "nodes": [
+              {
+                "id": "start",
+                "label": "Start",
+                "x": 50,
+                "y": 100
+              },
+              {
+                "id": "process",
+                "label": "Process",
+                "x": 200,
+                "y": 100
+              },
+              {
+                "id": "end",
+                "label": "End",
+                "x": 350,
+                "y": 100
+              }
+            ],
+            "edges": [
+              {
+                "from": "start",
+                "to": "process"
+              },
+              {
+                "from": "process",
+                "to": "end"
+              }
+            ],
+            "normalized": {
+              "nodes": [
+                {
+                  "id": "start",
+                  "label": "Start",
+                  "size": "medium",
+                  "color": null,
+                  "x": 50,
+                  "y": 100
+                },
+                {
+                  "id": "process",
+                  "label": "Process",
+                  "size": "medium",
+                  "color": null,
+                  "x": 200,
+                  "y": 100
+                },
+                {
+                  "id": "end",
+                  "label": "End",
+                  "size": "medium",
+                  "color": null,
+                  "x": 350,
+                  "y": 100
+                }
+              ],
+              "edges": [
+                {
+                  "id": "edge-0",
+                  "from": "start",
+                  "to": "process",
+                  "weight": 1,
+                  "label": ""
+                },
+                {
+                  "id": "edge-1",
+                  "from": "process",
+                  "to": "end",
+                  "weight": 1,
+                  "label": ""
+                }
+              ]
+            }
+          },
+          "content": {
+            "simple": {
+              "emoji": "🧠",
+              "headline": "Your brain contains 86 billion neurons connected by 100 trillion synapses, creating the most complex network in the known universe.",
+              "analogy": "Like a city with 86 billion buildings connected by 100 trillion telephone lines, each building can talk to about 1,000 others.",
+              "keyNumber": {
+                "value": "86000000000 neurons",
+                "label": "Total neurons"
+              },
+              "showElements": [
+                "cerebral_cluster",
+                "cerebellar_cluster",
+                "brainstem_cluster",
+                "scale_indicator"
+              ],
+              "hideStats": true
+            },
+            "standard": {
+              "mechanism": "Neural networks in the brain consist of three main regional clusters: cerebral cortex handling cognition, cerebellum coordinating movement, and brainstem controlling vital functions. Each neuron connects to approximately 1,000 others through synapses, creating intricate communication pathways.",
+              "findings": [
+                "86 billion total neurons across all brain regions",
+                "100 trillion synaptic connections enable communication",
+                "Average of 1,000 synapses per individual neuron"
+              ],
+              "methods": "",
+              "showElements": [
+                "cerebral_cluster",
+                "cerebellar_cluster",
+                "brainstem_cluster",
+                "sample_neuron_1",
+                "sample_neuron_2",
+                "scale_indicator"
+              ],
+              "showStats": "basic"
+            },
+            "expert": {
+              "technicalDetail": "The brain's neural network architecture exhibits hierarchical organization with region-specific connectivity patterns. Cerebral neurons form dense local circuits with long-range inter-hemispheric connections, cerebellar neurons create highly structured parallel processing networks, and brainstem neurons maintain essential regulatory circuits connecting to spinal cord pathways.",
+              "statistics": "Network contains 8.6×10¹⁰ neurons with 1×10¹⁴ synaptic connections, yielding average connectivity of ~1,000 synapses/neuron (source: Figure 2, abstract context)",
+              "caveats": "Visualization shows representative network sample; actual brain connectivity exhibits greater complexity with varied synaptic strengths, neuronal subtypes, and dynamic connection patterns.",
+              "citation": "fig2",
+              "showElements": [
+                "cerebral_cluster",
+                "cerebellar_cluster",
+                "brainstem_cluster",
+                "sample_neuron_1",
+                "sample_neuron_2",
+                "scale_indicator"
+              ],
+              "showStats": "full"
+            }
+          }
+        },
+        {
+          "panelId": 3,
+          "title": "Functional Brain Mapping",
+          "paperFigure": "Figure 2",
+          "vizType": "structure_diagram",
+          "visualizationType": "anatomy_diagram",
+          "color": "#3b82f6",
+          "icon": "🧠",
+          "concept": {
+            "summary": "This panel shows the specialized functional regions of the human brain, illustrating how different areas control distinct cognitive and physiological processes.",
+            "keyConcepts": [
+              "Functional specialization",
+              "Brain regions",
+              "Cognitive mapping"
+            ],
+            "dataPoints": [
+              {
+                "label": "Brain regions mapped",
+                "value": 6,
+                "unit": "major areas",
+                "source": "Figure 2, Brain Structure and Function overview"
+              },
+              {
+                "label": "Cerebrum volume",
+                "value": 85,
+                "unit": "% of total brain",
+                "source": "Abstract, Brain Structure and Function paper"
+              },
+              {
+                "label": "Functional networks",
+                "value": 4,
+                "unit": "primary systems",
+                "source": "Panel 3 key data"
+              }
+            ]
+          },
+          "elements": [
+            {
+              "id": "frontal_lobe",
+              "label": "Frontal Lobe",
+              "description": "Controls higher-order thinking and personality",
+              "shape": "irregular",
+              "type": "shape",
+              "color": "#1e40af",
+              "position": {
+                "x": 0.3,
+                "y": 0.25
+              },
+              "size": {
+                "width": 0.35,
+                "height": 0.3
+              },
+              "tooltip": "Controls higher-order thinking and personality",
+              "source": "Figure 2",
+              "interactive": true
+            },
+            {
+              "id": "parietal_lobe",
+              "label": "Parietal Lobe",
+              "description": "Integrates sensory information from different parts of the body",
+              "shape": "irregular",
+              "type": "shape",
+              "color": "#8b5cf6",
+              "position": {
+                "x": 0.55,
+                "y": 0.2
+              },
+              "size": {
+                "width": 0.25,
+                "height": 0.25
+              },
+              "tooltip": "Integrates sensory information from different parts of the body",
+              "source": "Figure 2",
+              "interactive": true
+            },
+            {
+              "id": "temporal_lobe",
+              "label": "Temporal Lobe",
+              "description": "Contains hippocampus for memory and language centers",
+              "shape": "irregular",
+              "type": "shape",
+              "color": "#0d9488",
+              "position": {
+                "x": 0.4,
+                "y": 0.5
+              },
+              "size": {
+                "width": 0.3,
+                "height": 0.2
+              },
+              "tooltip": "Contains hippocampus for memory and language centers",
+              "source": "Figure 2",
+              "interactive": true
+            },
+            {
+              "id": "occipital_lobe",
+              "label": "Occipital Lobe",
+              "description": "Primary visual cortex processes all visual information",
+              "shape": "irregular",
+              "type": "shape",
+              "color": "#eab308",
+              "position": {
+                "x": 0.75,
+                "y": 0.35
+              },
+              "size": {
+                "width": 0.2,
+                "height": 0.2
+              },
+              "tooltip": "Primary visual cortex processes all visual information",
+              "source": "Figure 2",
+              "interactive": true
+            },
+            {
+              "id": "cerebellum",
+              "label": "Cerebellum",
+              "description": "Fine-tunes movement and maintains equilibrium",
+              "shape": "oval",
+              "type": "shape",
+              "color": "#22c55e",
+              "position": {
+                "x": 0.65,
+                "y": 0.7
+              },
+              "size": {
+                "width": 0.25,
+                "height": 0.18
+              },
+              "tooltip": "Fine-tunes movement and maintains equilibrium",
+              "source": "Abstract description",
+              "interactive": true
+            },
+            {
+              "id": "brainstem",
+              "label": "Brainstem",
+              "description": "Controls breathing, heart rate, and consciousness",
+              "shape": "oval",
+              "type": "shape",
+              "color": "#dc2626",
+              "position": {
+                "x": 0.5,
+                "y": 0.85
+              },
+              "size": {
+                "width": 0.15,
+                "height": 0.25
+              },
+              "tooltip": "Controls breathing, heart rate, and consciousness",
+              "source": "Abstract description",
+              "interactive": true
+            }
+          ],
+          "interactions": [
+            {
+              "trigger": "click",
+              "target": "frontal_lobe",
+              "action": "Show detailed executive function breakdown"
+            },
+            {
+              "trigger": "hover",
+              "target": "cerebellum",
+              "action": "Highlight motor coordination pathways"
+            },
+            {
+              "trigger": "click",
+              "target": "temporal_lobe",
+              "action": "Display memory and language regions"
+            }
+          ],
+          "svgDescription": "Color-coded brain diagram showing functional specialization with distinct overlay regions: frontal lobe (executive functions in deep blue), parietal lobe (sensory processing in purple), temporal lobe (memory/language in teal), occipital lobe (vision in yellow), cerebellum (motor coordination in green), and brainstem regions (autonomic functions in red gradient). Use semi-transparent colored overlays on anatomical structure with clear boundaries between functional areas.",
+          "interactiveElements": [
+            "Click on functional regions to see detailed descriptions",
+            "Toggle between anatomical and functional views",
+            "Highlight related functional networks",
+            "Interactive quiz mode to test region identification"
+          ],
+          "data": {
+            "description": "Color-coded brain diagram showing functional specialization with distinct overlay regions: frontal lobe (executive functions in deep blue), parietal lobe (sensory processing in purple), temporal lobe (memory/language in teal), occipital lobe (vision in yellow), cerebellum (motor coordination in green), and brainstem regions (autonomic functions in red gradient). Use semi-transparent colored overlays on anatomical structure with clear boundaries between functional areas.",
+            "elements": [
+              "Cerebrum: consciousness, memory, language",
+              "Cerebellum: movement coordination, balance",
+              "Brainstem: breathing, heart rate, vital functions"
+            ],
+            "interactive": [
+              "Click on functional regions to see detailed descriptions",
+              "Toggle between anatomical and functional views",
+              "Highlight related functional networks",
+              "Interactive quiz mode to test region identification"
+            ],
+            "type": "biological_structure",
+            "structures": [
+              {
+                "id": "main",
+                "label": "Main Structure",
+                "color": "#3b82f6"
+              },
+              {
+                "id": "component1",
+                "label": "Component 1",
+                "color": "#22c55e"
+              },
+              {
+                "id": "component2",
+                "label": "Component 2",
+                "color": "#f59e0b"
+              }
+            ],
+            "normalized": {
+              "elements": [
+                {
+                  "id": "frontal_lobe",
+                  "label": "Frontal Lobe",
+                  "description": "Controls higher-order thinking and personality",
+                  "shape": "irregular",
+                  "type": "shape",
+                  "color": "#1e40af",
+                  "position": {
+                    "x": 0.3,
+                    "y": 0.25
+                  },
+                  "size": {
+                    "width": 0.35,
+                    "height": 0.3
+                  },
+                  "tooltip": "Controls higher-order thinking and personality",
+                  "source": "Figure 2",
+                  "interactive": true
+                },
+                {
+                  "id": "parietal_lobe",
+                  "label": "Parietal Lobe",
+                  "description": "Integrates sensory information from different parts of the body",
+                  "shape": "irregular",
+                  "type": "shape",
+                  "color": "#8b5cf6",
+                  "position": {
+                    "x": 0.55,
+                    "y": 0.2
+                  },
+                  "size": {
+                    "width": 0.25,
+                    "height": 0.25
+                  },
+                  "tooltip": "Integrates sensory information from different parts of the body",
+                  "source": "Figure 2",
+                  "interactive": true
+                },
+                {
+                  "id": "temporal_lobe",
+                  "label": "Temporal Lobe",
+                  "description": "Contains hippocampus for memory and language centers",
+                  "shape": "irregular",
+                  "type": "shape",
+                  "color": "#0d9488",
+                  "position": {
+                    "x": 0.4,
+                    "y": 0.5
+                  },
+                  "size": {
+                    "width": 0.3,
+                    "height": 0.2
+                  },
+                  "tooltip": "Contains hippocampus for memory and language centers",
+                  "source": "Figure 2",
+                  "interactive": true
+                },
+                {
+                  "id": "occipital_lobe",
+                  "label": "Occipital Lobe",
+                  "description": "Primary visual cortex processes all visual information",
+                  "shape": "irregular",
+                  "type": "shape",
+                  "color": "#eab308",
+                  "position": {
+                    "x": 0.75,
+                    "y": 0.35
+                  },
+                  "size": {
+                    "width": 0.2,
+                    "height": 0.2
+                  },
+                  "tooltip": "Primary visual cortex processes all visual information",
+                  "source": "Figure 2",
+                  "interactive": true
+                },
+                {
+                  "id": "cerebellum",
+                  "label": "Cerebellum",
+                  "description": "Fine-tunes movement and maintains equilibrium",
+                  "shape": "oval",
+                  "type": "shape",
+                  "color": "#22c55e",
+                  "position": {
+                    "x": 0.65,
+                    "y": 0.7
+                  },
+                  "size": {
+                    "width": 0.25,
+                    "height": 0.18
+                  },
+                  "tooltip": "Fine-tunes movement and maintains equilibrium",
+                  "source": "Abstract description",
+                  "interactive": true
+                },
+                {
+                  "id": "brainstem",
+                  "label": "Brainstem",
+                  "description": "Controls breathing, heart rate, and consciousness",
+                  "shape": "oval",
+                  "type": "shape",
+                  "color": "#dc2626",
+                  "position": {
+                    "x": 0.5,
+                    "y": 0.85
+                  },
+                  "size": {
+                    "width": 0.15,
+                    "height": 0.25
+                  },
+                  "tooltip": "Controls breathing, heart rate, and consciousness",
+                  "source": "Abstract description",
+                  "interactive": true
+                }
+              ],
+              "connections": []
+            }
+          },
+          "content": {
+            "simple": {
+              "emoji": "🧠",
+              "headline": "Your brain has specialized neighborhoods, each with its own job to keep you thinking, moving, and alive.",
+              "analogy": "Like a city with different districts - downtown for business (frontal lobe), industrial area for processing (parietal), entertainment district (temporal), and utilities (brainstem).",
+              "keyNumber": {
+                "value": "6 major areas",
+                "label": "Brain regions mapped"
+              },
+              "showElements": [
+                "frontal_lobe",
+                "cerebellum",
+                "brainstem"
+              ],
+              "hideStats": true
+            },
+            "standard": {
+              "mechanism": "The brain demonstrates functional specialization where distinct regions evolved to handle specific cognitive and physiological processes. The cerebrum manages higher-order functions like consciousness and memory, while the cerebellum coordinates movement and the brainstem controls vital functions.",
+              "findings": [
+                "Frontal lobe damage affects personality and decision-making",
+                "Cerebellum contains 50% of all brain neurons despite being 10% of brain volume",
+                "Brainstem injury can cause immediate loss of consciousness"
+              ],
+              "methods": "",
+              "showElements": [
+                "frontal_lobe",
+                "parietal_lobe",
+                "temporal_lobe",
+                "cerebellum",
+                "brainstem"
+              ],
+              "showStats": "basic"
+            },
+            "expert": {
+              "technicalDetail": "Functional brain mapping reveals hierarchical organization with primary sensory areas in occipital and parietal cortices, associative processing in temporal regions, and executive control in prefrontal areas. The cerebellum provides feedforward motor control and cognitive modulation, while brainstem nuclei regulate arousal and autonomic function through ascending and descending pathways.",
+              "statistics": "Cerebrum represents 85% of total brain mass with over 16 billion neurons. Functional specialization emerges from both anatomical connectivity patterns and differential gene expression profiles across cortical areas.",
+              "caveats": "Functional localization shows individual variation and plasticity. Many cognitive functions involve distributed networks rather than single regions, and hemispheric specialization adds complexity to simple regional models.",
+              "citation": "Figure 2",
+              "showElements": [
+                "frontal_lobe",
+                "parietal_lobe",
+                "temporal_lobe",
+                "occipital_lobe",
+                "cerebellum",
+                "brainstem"
+              ],
+              "showStats": "full"
+            }
+          },
+          "connections": []
+        },
+        {
+          "panelId": 4,
+          "title": "Brain Volume Distribution",
+          "paperFigure": "",
+          "visualizationType": "anatomy_diagram",
+          "color": "#3b82f6",
+          "icon": "📊",
+          "error": {
+            "code": "SCHEMA_VALIDATION_FAILED",
+            "message": "Missing vizType; Missing concept object",
+            "recoverable": true
+          },
+          "svgDescription": "Proportional volume visualization showing brain regions as scaled geometric shapes: large irregular shape for cerebrum (80% of visualization area), medium spherical cluster for cerebellum (10% area), and elongated cylindrical shape for brainstem (10% area). Use 3D-effect shading and consistent color scheme. Include percentage labels and volume measurements. Add small comparison shapes showing neuron density differences between regions.",
+          "data": {
+            "description": "Proportional volume visualization showing brain regions as scaled geometric shapes: large irregular shape for cerebrum (80% of visualization area), medium spherical cluster for cerebellum (10% area), and elongated cylindrical shape for brainstem (10% area). Use 3D-effect shading and consistent color scheme. Include percentage labels and volume measurements. Add small comparison shapes showing neuron density differences between regions.",
+            "elements": [
+              "Cerebrum: 83% of brain volume",
+              "Cerebellum: 10% volume, 80% of neurons",
+              "Brainstem: 7% of total brain volume"
+            ],
+            "interactive": [
+              "Exploded view to separate regions",
+              "Toggle between volume and neuron count representations",
+              "Slider to show proportional scaling",
+              "Compare with other mammalian brains"
+            ],
+            "type": "biological_structure",
+            "structures": [
+              {
+                "id": "main",
+                "label": "Main Structure",
+                "color": "#3b82f6"
+              },
+              {
+                "id": "component1",
+                "label": "Component 1",
+                "color": "#22c55e"
+              },
+              {
+                "id": "component2",
+                "label": "Component 2",
+                "color": "#f59e0b"
+              }
+            ]
+          },
+          "content": {
+            "simple": {
+              "emoji": "⚠️",
+              "headline": "Brain Volume Distribution",
+              "analogy": "This panel encountered an issue during generation.",
+              "keyNumber": {
+                "value": "Retry",
+                "label": "recommended"
+              }
+            },
+            "standard": {
+              "mechanism": "Panel generation encountered an error. Please try regenerating.",
+              "findings": [
+                "Generation error - retry recommended"
+              ],
+              "methods": "N/A"
+            },
+            "expert": {
+              "technicalDetail": "Generation error: 429 {\"type\":\"error\",\"error\":{\"type\":\"rate_limit_error\",\"message\":\"This request would exceed the rate limit for your organization (2661a404-060e-488d-ac15-675120097e11) of 8,000 output tokens per minute. For details, refer to: https://docs.claude.com/en/api/rate-limits. You can see the response headers for current usage. Please reduce the prompt length or the maximum tokens requested, or try again later. You may also contact sales at https://www.anthropic.com/contact-sales to discuss your options for a rate limit increase.\"},\"request_id\":\"req_011CWxrb9k7Q6KFv8DCwcChz\"}",
+              "statistics": "N/A",
+              "caveats": "Panel needs regeneration",
+              "citation": "N/A"
+            }
+          },
+          "validationErrors": [
+            "Missing vizType",
+            "Missing concept object"
+          ],
+          "validationWarnings": []
+        },
+        {
+          "panelId": 5,
+          "title": "Cortical Structure Cross-Section",
+          "paperFigure": "",
+          "visualizationType": "cell_diagram",
+          "color": "#3b82f6",
+          "icon": "📊",
+          "error": {
+            "code": "SCHEMA_VALIDATION_FAILED",
+            "message": "Missing vizType; Missing concept object",
+            "recoverable": true
+          },
+          "svgDescription": "Detailed cross-sectional view of cerebral cortex showing six distinct cortical layers as horizontal bands with different textures and densities. Gray matter shown as darker, neuron-rich outer layers (2-4mm thick) with visible cell bodies as small dots. White matter as lighter region below with parallel fiber bundles. Include cortical folding (gyri and sulci) showing how folding increases surface area. Add magnified inset showing individual neurons, axons, and dendrites.",
+          "data": {
+            "description": "Detailed cross-sectional view of cerebral cortex showing six distinct cortical layers as horizontal bands with different textures and densities. Gray matter shown as darker, neuron-rich outer layers (2-4mm thick) with visible cell bodies as small dots. White matter as lighter region below with parallel fiber bundles. Include cortical folding (gyri and sulci) showing how folding increases surface area. Add magnified inset showing individual neurons, axons, and dendrites.",
+            "elements": [
+              "6 cortical layers",
+              "Gray matter: 2-4mm thick",
+              "Cortical folding increases surface area 3x",
+              "White matter contains myelinated axons"
+            ],
+            "interactive": [
+              "Zoom into different cortical layers",
+              "Toggle between gray and white matter emphasis",
+              "Show cortical folding animation",
+              "Interactive measurement tools for thickness"
+            ],
+            "type": "biological_structure",
+            "structures": [
+              {
+                "id": "main",
+                "label": "Main Structure",
+                "color": "#3b82f6"
+              },
+              {
+                "id": "component1",
+                "label": "Component 1",
+                "color": "#22c55e"
+              },
+              {
+                "id": "component2",
+                "label": "Component 2",
+                "color": "#f59e0b"
+              }
+            ]
+          },
+          "content": {
+            "simple": {
+              "emoji": "⚠️",
+              "headline": "Cortical Structure Cross-Section",
+              "analogy": "This panel encountered an issue during generation.",
+              "keyNumber": {
+                "value": "Retry",
+                "label": "recommended"
+              }
+            },
+            "standard": {
+              "mechanism": "Panel generation encountered an error. Please try regenerating.",
+              "findings": [
+                "Generation error - retry recommended"
+              ],
+              "methods": "N/A"
+            },
+            "expert": {
+              "technicalDetail": "Generation error: 429 {\"type\":\"error\",\"error\":{\"type\":\"rate_limit_error\",\"message\":\"This request would exceed the rate limit for your organization (2661a404-060e-488d-ac15-675120097e11) of 8,000 output tokens per minute. For details, refer to: https://docs.claude.com/en/api/rate-limits. You can see the response headers for current usage. Please reduce the prompt length or the maximum tokens requested, or try again later. You may also contact sales at https://www.anthropic.com/contact-sales to discuss your options for a rate limit increase.\"},\"request_id\":\"req_011CWxrbE1b4dmLncseRKQxU\"}",
+              "statistics": "N/A",
+              "caveats": "Panel needs regeneration",
+              "citation": "N/A"
+            }
+          },
+          "validationErrors": [
+            "Missing vizType",
+            "Missing concept object"
+          ],
+          "validationWarnings": []
+        },
+        {
+          "panelId": 6,
+          "title": "Neural Signal Transmission",
+          "paperFigure": "",
+          "visualizationType": "molecular_animation",
+          "color": "#3b82f6",
+          "icon": "📊",
+          "error": {
+            "code": "SCHEMA_VALIDATION_FAILED",
+            "message": "Missing vizType; Missing concept object",
+            "recoverable": true
+          },
+          "svgDescription": "Animated sequence showing neural signal transmission from presynaptic to postsynaptic neuron. Display action potential as electrical wave traveling down axon (blue lightning-like animation), vesicle fusion at synapse (circular vesicles merging with membrane), neurotransmitter release (small colored dots crossing synaptic cleft), and receptor binding (lock-and-key mechanism). Include synaptic cleft magnification showing molecular detail with neurotransmitter molecules and receptors.",
+          "data": {
+            "description": "Animated sequence showing neural signal transmission from presynaptic to postsynaptic neuron. Display action potential as electrical wave traveling down axon (blue lightning-like animation), vesicle fusion at synapse (circular vesicles merging with membrane), neurotransmitter release (small colored dots crossing synaptic cleft), and receptor binding (lock-and-key mechanism). Include synaptic cleft magnification showing molecular detail with neurotransmitter molecules and receptors.",
+            "elements": [
+              "Action potential: 70-100 m/s",
+              "Synaptic delay: 0.5-1 ms",
+              "100+ neurotransmitter types",
+              "Synaptic cleft: 20-50 nm wide"
+            ],
+            "interactive": [
+              "Play/pause signal transmission animation",
+              "Step through transmission phases",
+              "Adjust signal frequency",
+              "Switch between excitatory and inhibitory synapses",
+              "Zoom into molecular level detail"
+            ],
+            "type": "animation",
+            "frames": [
+              "Initial State",
+              "Intermediate",
+              "Final State"
+            ],
+            "duration": 3000
+          },
+          "content": {
+            "simple": {
+              "emoji": "⚠️",
+              "headline": "Neural Signal Transmission",
+              "analogy": "This panel encountered an issue during generation.",
+              "keyNumber": {
+                "value": "Retry",
+                "label": "recommended"
+              }
+            },
+            "standard": {
+              "mechanism": "Panel generation encountered an error. Please try regenerating.",
+              "findings": [
+                "Generation error - retry recommended"
+              ],
+              "methods": "N/A"
+            },
+            "expert": {
+              "technicalDetail": "Generation error: 429 {\"type\":\"error\",\"error\":{\"type\":\"rate_limit_error\",\"message\":\"This request would exceed the rate limit for your organization (2661a404-060e-488d-ac15-675120097e11) of 8,000 output tokens per minute. For details, refer to: https://docs.claude.com/en/api/rate-limits. You can see the response headers for current usage. Please reduce the prompt length or the maximum tokens requested, or try again later. You may also contact sales at https://www.anthropic.com/contact-sales to discuss your options for a rate limit increase.\"},\"request_id\":\"req_011CWxrb9oLQGCiuEQx5qSrN\"}",
+              "statistics": "N/A",
+              "caveats": "Panel needs regeneration",
+              "citation": "N/A"
+            }
+          },
+          "validationErrors": [
+            "Missing vizType",
+            "Missing concept object"
+          ],
+          "validationWarnings": []
+        }
+      ],
+      "errors": []
+    },
+    {
+      "paperId": "sample-abstract",
+      "status": "fail",
+      "duration": 120409,
+      "stages": {
+        "extract": {
+          "status": "pass",
+          "duration": 404,
+          "contentLength": 1422,
+          "sections": 2,
+          "figures": 0
+        },
+        "generate": {
+          "status": "fail",
+          "duration": 120005,
+          "error": "The operation was aborted due to timeout"
+        },
+        "validate": {
+          "status": "pending",
+          "duration": 0,
+          "validPanels": 0,
+          "totalPanels": 0,
+          "errors": [],
+          "warnings": []
+        }
+      },
+      "panelCount": 0,
+      "panels": [],
+      "errors": [
+        {
+          "stage": "generate",
+          "error": "The operation was aborted due to timeout"
+        }
+      ]
+    }
+  ],
+  "stageStats": {
+    "extract": {
+      "passed": 2,
+      "avgDuration": 393
+    },
+    "generate": {
+      "passed": 1,
+      "avgPanels": "3.0",
+      "avgDuration": 118624
+    },
+    "validate": {
+      "totalValid": 6,
+      "totalPanels": 6,
+      "totalWarnings": 0
+    }
+  }
+}

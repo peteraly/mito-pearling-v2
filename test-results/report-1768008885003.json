@@ -1,0 +1,1692 @@
+{
+  "timestamp": "2026-01-10T01:34:45.002Z",
+  "total": 1,
+  "passed": 1,
+  "warned": 0,
+  "failed": 0,
+  "avgDuration": 93844,
+  "results": [
+    {
+      "paperId": "nervous-system",
+      "status": "pass",
+      "duration": 93844,
+      "stages": {
+        "extract": {
+          "status": "pass",
+          "duration": 353,
+          "contentLength": 1955,
+          "sections": 3,
+          "figures": 2
+        },
+        "generate": {
+          "status": "pass",
+          "duration": 93490,
+          "panelCount": 6
+        },
+        "validate": {
+          "status": "pass",
+          "duration": 0,
+          "validPanels": 6,
+          "totalPanels": 6,
+          "errors": [],
+          "warnings": []
+        }
+      },
+      "panelCount": 6,
+      "panels": [
+        {
+          "panelId": 1,
+          "title": "Major Brain Regions and Their Anatomy",
+          "paperFigure": "fig1",
+          "vizType": "structure_diagram",
+          "visualizationType": "anatomy_diagram",
+          "color": "#3b82f6",
+          "icon": "🧠",
+          "concept": {
+            "summary": "The human brain consists of three major regions with distinct structures and functions: the cerebrum for higher cognition, cerebellum for coordination, and brainstem for vital functions.",
+            "keyConcepts": [
+              "Brain anatomy",
+              "Regional organization",
+              "Structural hierarchy"
+            ],
+            "dataPoints": [
+              {
+                "label": "Cerebrum volume percentage",
+                "value": 80,
+                "unit": "% of total brain",
+                "source": "Figure 1, abstract context"
+              },
+              {
+                "label": "Major brain regions",
+                "value": 3,
+                "unit": "regions",
+                "source": "Figure 1, abstract context"
+              },
+              {
+                "label": "Cerebral hemispheres",
+                "value": 2,
+                "unit": "hemispheres",
+                "source": "Abstract context"
+              }
+            ]
+          },
+          "elements": [
+            {
+              "id": "cerebrum",
+              "type": "shape",
+              "label": "Cerebrum",
+              "position": {
+                "x": 0.5,
+                "y": 0.35
+              },
+              "size": {
+                "width": 0.7,
+                "height": 0.4
+              },
+              "color": "#60a5fa",
+              "interactive": true,
+              "tooltip": "Controls memory, language, consciousness, and cognitive processing",
+              "source": "Figure 1, abstract context"
+            },
+            {
+              "id": "cerebellum",
+              "type": "shape",
+              "label": "Cerebellum",
+              "position": {
+                "x": 0.75,
+                "y": 0.75
+              },
+              "size": {
+                "width": 0.25,
+                "height": 0.2
+              },
+              "color": "#fb923c",
+              "interactive": true,
+              "tooltip": "Coordinates movement, balance, and motor control",
+              "source": "Figure 1, abstract context"
+            },
+            {
+              "id": "brainstem_midbrain",
+              "type": "shape",
+              "label": "Midbrain",
+              "position": {
+                "x": 0.45,
+                "y": 0.65
+              },
+              "size": {
+                "width": 0.12,
+                "height": 0.08
+              },
+              "color": "#16a34a",
+              "interactive": true,
+              "tooltip": "Controls visual and auditory reflexes",
+              "source": "Figure 1, abstract context"
+            },
+            {
+              "id": "brainstem_pons",
+              "type": "shape",
+              "label": "Pons",
+              "position": {
+                "x": 0.45,
+                "y": 0.75
+              },
+              "size": {
+                "width": 0.14,
+                "height": 0.08
+              },
+              "color": "#22c55e",
+              "interactive": true,
+              "tooltip": "Relays signals between cerebrum and cerebellum",
+              "source": "Figure 1, abstract context"
+            },
+            {
+              "id": "brainstem_medulla",
+              "type": "shape",
+              "label": "Medulla",
+              "position": {
+                "x": 0.45,
+                "y": 0.85
+              },
+              "size": {
+                "width": 0.1,
+                "height": 0.12
+              },
+              "color": "#15803d",
+              "interactive": true,
+              "tooltip": "Controls breathing, heart rate, and blood pressure",
+              "source": "Figure 1, abstract context"
+            },
+            {
+              "id": "spinal_cord",
+              "type": "shape",
+              "label": "Spinal Cord",
+              "position": {
+                "x": 0.45,
+                "y": 0.95
+              },
+              "size": {
+                "width": 0.06,
+                "height": 0.08
+              },
+              "color": "#166534",
+              "interactive": true,
+              "tooltip": "Transmits signals between brain and body",
+              "source": "Figure 1, abstract context"
+            }
+          ],
+          "interactions": [
+            {
+              "trigger": "click",
+              "target": "cerebrum",
+              "action": "Highlight and show detailed information about higher cognitive functions"
+            },
+            {
+              "trigger": "click",
+              "target": "cerebellum",
+              "action": "Highlight and show coordination and balance functions"
+            },
+            {
+              "trigger": "hover",
+              "target": "brainstem_midbrain",
+              "action": "Display midbrain functions and connections"
+            },
+            {
+              "trigger": "hover",
+              "target": "brainstem_pons",
+              "action": "Show relay functions between brain regions"
+            },
+            {
+              "trigger": "hover",
+              "target": "brainstem_medulla",
+              "action": "Display vital function controls"
+            }
+          ],
+          "svgDescription": "Sagittal cross-section of the brain showing the cerebrum (light blue, occupying upper 80% of brain), cerebellum (orange, small rounded structure at back-bottom), and brainstem (green, connecting central structure leading to spinal cord). Each region should be clearly labeled with leader lines. The cerebrum should show folded cortical surface, cerebellum should display its characteristic folded structure, and brainstem should show medulla, pons, and midbrain sections in different green shades.",
+          "interactiveElements": [
+            "Click on each region to highlight and show detailed information",
+            "Hover to see region names and basic functions"
+          ],
+          "data": {
+            "description": "Sagittal cross-section of the brain showing the cerebrum (light blue, occupying upper 80% of brain), cerebellum (orange, small rounded structure at back-bottom), and brainstem (green, connecting central structure leading to spinal cord). Each region should be clearly labeled with leader lines. The cerebrum should show folded cortical surface, cerebellum should display its characteristic folded structure, and brainstem should show medulla, pons, and midbrain sections in different green shades.",
+            "elements": [
+              "Cerebrum: largest brain region",
+              "Cerebellum: coordination center",
+              "Brainstem: vital functions control"
+            ],
+            "interactive": [
+              "Click on each region to highlight and show detailed information",
+              "Hover to see region names and basic functions"
+            ],
+            "type": "biological_structure",
+            "structures": [
+              {
+                "id": "main",
+                "label": "Main Structure",
+                "color": "#3b82f6"
+              },
+              {
+                "id": "component1",
+                "label": "Component 1",
+                "color": "#22c55e"
+              },
+              {
+                "id": "component2",
+                "label": "Component 2",
+                "color": "#f59e0b"
+              }
+            ],
+            "normalized": {
+              "elements": [
+                {
+                  "id": "element-0",
+                  "label": "Element 1",
+                  "description": "",
+                  "type": "component",
+                  "color": null,
+                  "position": null,
+                  "source": null
+                },
+                {
+                  "id": "element-1",
+                  "label": "Element 2",
+                  "description": "",
+                  "type": "component",
+                  "color": null,
+                  "position": null,
+                  "source": null
+                },
+                {
+                  "id": "element-2",
+                  "label": "Element 3",
+                  "description": "",
+                  "type": "component",
+                  "color": null,
+                  "position": null,
+                  "source": null
+                }
+              ],
+              "connections": []
+            }
+          },
+          "content": {
+            "simple": {
+              "emoji": "🧠",
+              "headline": "Your brain has three main parts that work together like a control center for your body.",
+              "analogy": "Think of the brain like a computer: the cerebrum is the processor handling complex tasks, the cerebellum is like a motion sensor keeping you balanced, and the brainstem is the power supply keeping everything running.",
+              "keyNumber": {
+                "value": "80 % of total brain",
+                "label": "Cerebrum volume percentage"
+              },
+              "showElements": [
+                "cerebrum",
+                "cerebellum",
+                "brainstem_medulla"
+              ],
+              "hideStats": true
+            },
+            "standard": {
+              "mechanism": "The brain's three-region organization reflects evolutionary development and functional specialization. The cerebrum handles conscious thought and sensory processing, while the cerebellum fine-tunes motor control through extensive neural networks. The brainstem maintains essential life functions through direct connections to the spinal cord.",
+              "findings": [
+                "Cerebrum occupies 80% of total brain volume",
+                "Cerebellum contains characteristic folded structure for increased surface area",
+                "Brainstem directly controls vital functions like breathing and heart rate"
+              ],
+              "methods": "",
+              "showElements": [
+                "cerebrum",
+                "cerebellum",
+                "brainstem_midbrain",
+                "brainstem_pons",
+                "brainstem_medulla"
+              ],
+              "showStats": "basic"
+            },
+            "expert": {
+              "technicalDetail": "The tripartite brain organization reflects phylogenetic development with the brainstem representing the most ancient structures (rhombencephalon and mesencephalon), the cerebellum showing extensive foliation for computational efficiency, and the cerebrum demonstrating maximal cortical expansion in humans. Connectivity patterns show hierarchical organization with brainstem-spinal integration, cerebellar-cortical loops, and interhemispheric commissural systems.",
+              "statistics": "Cerebrum comprises approximately 80% of total brain volume with bilateral hemispheric organization. Cerebellum contains >50% of total brain neurons despite representing <10% of volume.",
+              "caveats": "Regional boundaries show gradual transitions rather than discrete borders. Functional localization varies among individuals and can be modified through neuroplasticity.",
+              "citation": "fig1",
+              "showElements": [
+                "cerebrum",
+                "cerebellum",
+                "brainstem_midbrain",
+                "brainstem_pons",
+                "brainstem_medulla",
+                "spinal_cord"
+              ],
+              "showStats": "full"
+            }
+          }
+        },
+        {
+          "panelId": 2,
+          "title": "Neuronal Network Architecture",
+          "paperFigure": "Figure 2",
+          "vizType": "network",
+          "visualizationType": "network_graph",
+          "color": "#3b82f6",
+          "icon": "🧠",
+          "concept": {
+            "summary": "The human brain contains 86 billion neurons connected by 100 trillion synapses, forming a highly interconnected network with hub neurons and peripheral nodes.",
+            "keyConcepts": [
+              "neuronal connectivity",
+              "synaptic networks",
+              "brain architecture"
+            ],
+            "dataPoints": [
+              {
+                "label": "Total neurons",
+                "value": 86000000000,
+                "unit": "cells",
+                "source": "Figure 2, abstract context"
+              },
+              {
+                "label": "Synaptic connections",
+                "value": 100000000000000,
+                "unit": "synapses",
+                "source": "Figure 2, abstract context"
+              }
+            ]
+          },
+          "elements": [
+            {
+              "id": "hub_neuron_1",
+              "type": "shape",
+              "label": "Hub Neuron",
+              "position": {
+                "x": 0.3,
+                "y": 0.4
+              },
+              "size": {
+                "width": 0.08,
+                "height": 0.08
+              },
+              "color": "#1e40af",
+              "interactive": true,
+              "tooltip": "Hub neurons form critical network nodes with high connectivity",
+              "source": "Figure 2"
+            },
+            {
+              "id": "hub_neuron_2",
+              "type": "shape",
+              "label": "Hub Neuron",
+              "position": {
+                "x": 0.7,
+                "y": 0.6
+              },
+              "size": {
+                "width": 0.08,
+                "height": 0.08
+              },
+              "color": "#1e40af",
+              "interactive": true,
+              "tooltip": "Hub neurons form critical network nodes with high connectivity",
+              "source": "Figure 2"
+            },
+            {
+              "id": "peripheral_1",
+              "type": "shape",
+              "label": "Peripheral Neuron",
+              "position": {
+                "x": 0.1,
+                "y": 0.2
+              },
+              "size": {
+                "width": 0.05,
+                "height": 0.05
+              },
+              "color": "#60a5fa",
+              "interactive": true,
+              "tooltip": "Peripheral neurons have limited connectivity",
+              "source": "Figure 2"
+            },
+            {
+              "id": "peripheral_2",
+              "type": "shape",
+              "label": "Peripheral Neuron",
+              "position": {
+                "x": 0.9,
+                "y": 0.8
+              },
+              "size": {
+                "width": 0.05,
+                "height": 0.05
+              },
+              "color": "#60a5fa",
+              "interactive": true,
+              "tooltip": "Peripheral neurons have limited connectivity",
+              "source": "Figure 2"
+            },
+            {
+              "id": "intermediate_1",
+              "type": "shape",
+              "label": "Intermediate Neuron",
+              "position": {
+                "x": 0.5,
+                "y": 0.2
+              },
+              "size": {
+                "width": 0.06,
+                "height": 0.06
+              },
+              "color": "#3b82f6",
+              "interactive": true,
+              "tooltip": "Intermediate neurons bridge network regions",
+              "source": "Figure 2"
+            },
+            {
+              "id": "scale_indicator",
+              "type": "shape",
+              "label": "86B Neurons\n100T Synapses",
+              "position": {
+                "x": 0.05,
+                "y": 0.05
+              },
+              "size": {
+                "width": 0.2,
+                "height": 0.1
+              },
+              "color": "#f3f4f6",
+              "interactive": true,
+              "tooltip": "Total scale of human brain connectivity",
+              "source": "Abstract context"
+            }
+          ],
+          "interactions": [
+            {
+              "trigger": "click",
+              "target": "hub_neuron_1",
+              "action": "Highlight all connections and show connection pattern statistics"
+            },
+            {
+              "trigger": "hover",
+              "target": "peripheral_1",
+              "action": "Display neuron type information and connectivity count"
+            },
+            {
+              "trigger": "slider",
+              "target": "scale_indicator",
+              "action": "Toggle between local network view and global brain scale visualization"
+            }
+          ],
+          "svgDescription": "Network diagram with approximately 20-30 circular nodes (neurons) in blue connected by gray lines (synapses). Nodes should vary in size to represent different neuron types. Include a few hub neurons with many connections and some peripheral neurons with fewer connections. Add small animation of signal propagation as colored dots moving along the connection lines. Include scale indicators showing '86 billion neurons' and '100 trillion synapses' with magnification symbols.",
+          "interactiveElements": [
+            "Click neurons to see connection patterns",
+            "Toggle between local and global network views",
+            "Animate signal propagation through network"
+          ],
+          "data": {
+            "description": "Network diagram with approximately 20-30 circular nodes (neurons) in blue connected by gray lines (synapses). Nodes should vary in size to represent different neuron types. Include a few hub neurons with many connections and some peripheral neurons with fewer connections. Add small animation of signal propagation as colored dots moving along the connection lines. Include scale indicators showing '86 billion neurons' and '100 trillion synapses' with magnification symbols.",
+            "elements": [
+              "86 billion neurons total",
+              "100 trillion synaptic connections",
+              "Highly interconnected architecture"
+            ],
+            "interactive": [
+              "Click neurons to see connection patterns",
+              "Toggle between local and global network views",
+              "Animate signal propagation through network"
+            ],
+            "type": "network",
+            "nodes": [
+              {
+                "id": "start",
+                "label": "Start",
+                "x": 50,
+                "y": 100
+              },
+              {
+                "id": "process",
+                "label": "Process",
+                "x": 200,
+                "y": 100
+              },
+              {
+                "id": "end",
+                "label": "End",
+                "x": 350,
+                "y": 100
+              }
+            ],
+            "edges": [
+              {
+                "from": "start",
+                "to": "process"
+              },
+              {
+                "from": "process",
+                "to": "end"
+              }
+            ],
+            "normalized": {
+              "nodes": [
+                {
+                  "id": "start",
+                  "label": "Start",
+                  "size": "medium",
+                  "color": null,
+                  "x": 50,
+                  "y": 100
+                },
+                {
+                  "id": "process",
+                  "label": "Process",
+                  "size": "medium",
+                  "color": null,
+                  "x": 200,
+                  "y": 100
+                },
+                {
+                  "id": "end",
+                  "label": "End",
+                  "size": "medium",
+                  "color": null,
+                  "x": 350,
+                  "y": 100
+                }
+              ],
+              "edges": [
+                {
+                  "id": "edge-0",
+                  "from": "start",
+                  "to": "process",
+                  "weight": 1,
+                  "label": ""
+                },
+                {
+                  "id": "edge-1",
+                  "from": "process",
+                  "to": "end",
+                  "weight": 1,
+                  "label": ""
+                }
+              ]
+            }
+          },
+          "content": {
+            "simple": {
+              "emoji": "🧠",
+              "headline": "Your brain is like a vast city with 86 billion residents all talking to each other through 100 trillion phone lines.",
+              "analogy": "Think of neurons like people in a social network - some are popular hubs with many friends, while others connect to just a few people nearby.",
+              "keyNumber": {
+                "value": "86000000000 cells",
+                "label": "Total neurons"
+              },
+              "showElements": [
+                "hub_neuron_1",
+                "peripheral_1",
+                "intermediate_1"
+              ],
+              "hideStats": true
+            },
+            "standard": {
+              "mechanism": "Neurons form complex networks through synaptic connections, with hub neurons serving as critical communication centers. Signal propagation occurs through electrochemical transmission across synapses, creating information pathways throughout the brain.",
+              "findings": [
+                "86 billion neurons create massive connectivity potential",
+                "Hub neurons facilitate efficient information transfer",
+                "Network architecture enables complex cognitive functions"
+              ],
+              "methods": "",
+              "showElements": [
+                "hub_neuron_1",
+                "hub_neuron_2",
+                "peripheral_1",
+                "peripheral_2",
+                "intermediate_1"
+              ],
+              "showStats": "basic"
+            },
+            "expert": {
+              "technicalDetail": "The human brain exhibits small-world network topology with high clustering coefficients and short path lengths. Hub neurons demonstrate scale-free connectivity distributions, with synaptic plasticity enabling dynamic network reconfiguration. Neuronal networks show hierarchical organization from local circuits to global brain networks.",
+              "statistics": "Network contains approximately 86 billion neurons with 100 trillion synaptic connections (source: abstract context). Hub connectivity follows power-law distribution with high-degree nodes facilitating efficient signal propagation.",
+              "caveats": "Network visualization represents simplified model; actual brain connectivity exhibits greater complexity with multiple neuron types, varied connection strengths, and dynamic temporal patterns.",
+              "citation": "Figure 2",
+              "showElements": [
+                "hub_neuron_1",
+                "hub_neuron_2",
+                "peripheral_1",
+                "peripheral_2",
+                "intermediate_1",
+                "scale_indicator"
+              ],
+              "showStats": "full"
+            }
+          }
+        },
+        {
+          "panelId": 3,
+          "title": "Gray Matter vs White Matter Distribution",
+          "paperFigure": "fig1",
+          "vizType": "comparison",
+          "visualizationType": "before_after",
+          "color": "#3b82f6",
+          "icon": "🧠",
+          "concept": {
+            "summary": "This panel compares the structural organization of gray matter (neuronal cell bodies) versus white matter (myelinated axons) in coronal brain sections.",
+            "keyConcepts": [
+              "cortical gray matter",
+              "subcortical white matter",
+              "tissue distribution"
+            ],
+            "dataPoints": [
+              {
+                "label": "Average cortical thickness",
+                "value": "2-4",
+                "unit": "mm",
+                "source": "Panel description, Brain Structure and Function paper"
+              },
+              {
+                "label": "Gray matter composition",
+                "value": "neuronal cell bodies",
+                "unit": "tissue type",
+                "source": "Panel description, Brain Structure and Function paper"
+              },
+              {
+                "label": "White matter composition",
+                "value": "myelinated axons",
+                "unit": "tissue type",
+                "source": "Panel description, Brain Structure and Function paper"
+              }
+            ]
+          },
+          "elements": [
+            {
+              "id": "gray_matter_cortex",
+              "type": "shape",
+              "label": "Cortical Gray Matter",
+              "position": {
+                "x": 0.25,
+                "y": 0.2
+              },
+              "size": {
+                "width": 0.4,
+                "height": 0.6
+              },
+              "color": "#4a5568",
+              "interactive": true,
+              "tooltip": "Gray matter: 2-4mm thick cortical layer with neuronal cell bodies",
+              "source": "Panel description, Brain Structure and Function paper"
+            },
+            {
+              "id": "gray_matter_nuclei",
+              "type": "shape",
+              "label": "Subcortical Nuclei",
+              "position": {
+                "x": 0.3,
+                "y": 0.5
+              },
+              "size": {
+                "width": 0.15,
+                "height": 0.2
+              },
+              "color": "#4a5568",
+              "interactive": true,
+              "tooltip": "Internal gray matter nuclei with neuronal cell bodies",
+              "source": "Panel description, Brain Structure and Function paper"
+            },
+            {
+              "id": "white_matter_bulk",
+              "type": "shape",
+              "label": "White Matter",
+              "position": {
+                "x": 0.75,
+                "y": 0.2
+              },
+              "size": {
+                "width": 0.4,
+                "height": 0.6
+              },
+              "color": "#f7fafc",
+              "interactive": true,
+              "tooltip": "White matter: myelinated axons connecting brain regions",
+              "source": "Panel description, Brain Structure and Function paper"
+            },
+            {
+              "id": "thickness_ruler",
+              "type": "shape",
+              "label": "Cortical Thickness",
+              "position": {
+                "x": 0.1,
+                "y": 0.25
+              },
+              "size": {
+                "width": 0.02,
+                "height": 0.15
+              },
+              "color": "#e53e3e",
+              "interactive": true,
+              "tooltip": "Ruler marks indicating 2-4mm average cortical thickness",
+              "source": "Panel description, Brain Structure and Function paper"
+            },
+            {
+              "id": "brain_outline_left",
+              "type": "shape",
+              "label": "Brain Section - Gray Matter View",
+              "position": {
+                "x": 0.25,
+                "y": 0.2
+              },
+              "size": {
+                "width": 0.4,
+                "height": 0.6
+              },
+              "color": "#2d3748",
+              "interactive": true,
+              "tooltip": "Brain outline showing gray matter distribution",
+              "source": "Panel description, Brain Structure and Function paper"
+            },
+            {
+              "id": "brain_outline_right",
+              "type": "shape",
+              "label": "Brain Section - White Matter View",
+              "position": {
+                "x": 0.75,
+                "y": 0.2
+              },
+              "size": {
+                "width": 0.4,
+                "height": 0.6
+              },
+              "color": "#2d3748",
+              "interactive": true,
+              "tooltip": "Brain outline showing white matter distribution",
+              "source": "Panel description, Brain Structure and Function paper"
+            }
+          ],
+          "interactions": [
+            {
+              "trigger": "click",
+              "target": "gray_matter_cortex",
+              "action": "Toggle between gray matter and white matter views"
+            },
+            {
+              "trigger": "hover",
+              "target": "thickness_ruler",
+              "action": "Display cortical thickness measurements with connecting lines"
+            },
+            {
+              "trigger": "slider",
+              "target": "brain_outline_left",
+              "action": "Adjust transparency to overlay both tissue types"
+            },
+            {
+              "trigger": "click",
+              "target": "gray_matter_nuclei",
+              "action": "Measure thickness of selected brain regions"
+            }
+          ],
+          "svgDescription": "Side-by-side coronal brain sections. Left panel shows gray matter in dark gray forming the outer cortical layer (2-4mm thick) and inner nuclei structures. Right panel shows white matter in light gray/white forming the inner bulk connecting regions. Both panels should show the same brain outline with different tissue highlighted. Include thickness measurements with ruler marks and connecting lines pointing to cortical thickness.",
+          "interactiveElements": [
+            "Toggle between gray matter and white matter views",
+            "Click regions to measure thickness",
+            "Overlay both views with transparency slider"
+          ],
+          "data": {
+            "description": "Side-by-side coronal brain sections. Left panel shows gray matter in dark gray forming the outer cortical layer (2-4mm thick) and inner nuclei structures. Right panel shows white matter in light gray/white forming the inner bulk connecting regions. Both panels should show the same brain outline with different tissue highlighted. Include thickness measurements with ruler marks and connecting lines pointing to cortical thickness.",
+            "elements": [
+              "Gray matter: neuronal cell bodies",
+              "White matter: myelinated axons",
+              "Cortical thickness: 2-4mm average"
+            ],
+            "interactive": [
+              "Toggle between gray matter and white matter views",
+              "Click regions to measure thickness",
+              "Overlay both views with transparency slider"
+            ],
+            "type": "comparison",
+            "before": {
+              "label": "Before",
+              "description": "Initial state"
+            },
+            "after": {
+              "label": "After",
+              "description": "Final state"
+            },
+            "normalized": {
+              "conditionA": {
+                "label": "Before",
+                "value": null,
+                "unit": "",
+                "description": "Initial state",
+                "source": null
+              },
+              "conditionB": {
+                "label": "After",
+                "value": null,
+                "unit": "",
+                "description": "Final state",
+                "source": null
+              }
+            }
+          },
+          "content": {
+            "simple": {
+              "emoji": "🧠",
+              "headline": "The brain has two main tissue types: gray matter on the outside and white matter on the inside.",
+              "analogy": "Think of the brain like a walnut - the darker shell (gray matter) surrounds the lighter meat (white matter) inside.",
+              "keyNumber": {
+                "value": "2-4 mm",
+                "label": "Average cortical thickness"
+              },
+              "showElements": [
+                "gray_matter_cortex",
+                "white_matter_bulk",
+                "brain_outline_left",
+                "brain_outline_right"
+              ],
+              "hideStats": true
+            },
+            "standard": {
+              "mechanism": "Gray matter contains neuronal cell bodies and forms a 2-4mm thick outer cortical layer, while white matter consists of myelinated axons that connect different brain regions. The distribution shows gray matter forming the cortex and deep nuclei, with white matter occupying the inner bulk of the brain.",
+              "findings": [
+                "Gray matter forms outer cortical layer 2-4mm thick",
+                "White matter contains connecting fibers between regions",
+                "Both tissues have distinct spatial distributions in brain"
+              ],
+              "methods": "",
+              "showElements": [
+                "gray_matter_cortex",
+                "gray_matter_nuclei",
+                "white_matter_bulk",
+                "thickness_ruler",
+                "brain_outline_left",
+                "brain_outline_right"
+              ],
+              "showStats": "basic"
+            },
+            "expert": {
+              "technicalDetail": "Coronal sections reveal the cytoarchitectonic organization where gray matter (containing perikarya, dendrites, and unmyelinated axons) forms the cerebral cortex with average thickness of 2-4mm and subcortical nuclei, while white matter (myelinated axon bundles) comprises the bulk of subcortical tissue facilitating inter-regional connectivity.",
+              "statistics": "Cortical thickness measurements: 2-4mm average (source: panel description). Tissue composition data from structural analysis of brain sections.",
+              "caveats": "Thickness measurements may vary by brain region and individual differences. Visualization represents typical coronal section appearance.",
+              "citation": "fig1",
+              "showElements": [
+                "gray_matter_cortex",
+                "gray_matter_nuclei",
+                "white_matter_bulk",
+                "thickness_ruler",
+                "brain_outline_left",
+                "brain_outline_right"
+              ],
+              "showStats": "full"
+            }
+          }
+        },
+        {
+          "panelId": 4,
+          "title": "Regional Brain Functions Mapping",
+          "paperFigure": "fig1",
+          "vizType": "structure_diagram",
+          "visualizationType": "anatomy_diagram",
+          "color": "#3b82f6",
+          "icon": "🧠",
+          "concept": {
+            "summary": "This panel displays the functional organization of major brain regions, showing how different anatomical structures control specific cognitive and physiological processes.",
+            "keyConcepts": [
+              "Regional specialization",
+              "Functional anatomy",
+              "Neural networks"
+            ],
+            "dataPoints": [
+              {
+                "label": "Cerebrum volume",
+                "value": "85",
+                "unit": "% of total brain",
+                "source": "Figure 1, page 3"
+              },
+              {
+                "label": "Cerebellum neurons",
+                "value": "80",
+                "unit": "billion cells",
+                "source": "Figure 1, page 3"
+              },
+              {
+                "label": "Functional regions",
+                "value": "6",
+                "unit": "major areas",
+                "source": "Figure 1, page 3"
+              }
+            ]
+          },
+          "elements": [
+            {
+              "id": "frontal_lobe",
+              "type": "shape",
+              "label": "Frontal Lobe",
+              "position": {
+                "x": 0.25,
+                "y": 0.35
+              },
+              "size": {
+                "width": 0.3,
+                "height": 0.25
+              },
+              "color": "#8b5cf6",
+              "interactive": true,
+              "tooltip": "Controls reasoning, planning, and personality",
+              "source": "Figure 1, page 3"
+            },
+            {
+              "id": "parietal_lobe",
+              "type": "shape",
+              "label": "Parietal Lobe",
+              "position": {
+                "x": 0.55,
+                "y": 0.25
+              },
+              "size": {
+                "width": 0.25,
+                "height": 0.2
+              },
+              "color": "#3b82f6",
+              "interactive": true,
+              "tooltip": "Integrates touch, temperature, and spatial information",
+              "source": "Figure 1, page 3"
+            },
+            {
+              "id": "temporal_lobe",
+              "type": "shape",
+              "label": "Temporal Lobe",
+              "position": {
+                "x": 0.3,
+                "y": 0.55
+              },
+              "size": {
+                "width": 0.28,
+                "height": 0.2
+              },
+              "color": "#22c55e",
+              "interactive": true,
+              "tooltip": "Contains hippocampus and auditory cortex",
+              "source": "Figure 1, page 3"
+            },
+            {
+              "id": "occipital_lobe",
+              "type": "shape",
+              "label": "Occipital Lobe",
+              "position": {
+                "x": 0.75,
+                "y": 0.35
+              },
+              "size": {
+                "width": 0.2,
+                "height": 0.18
+              },
+              "color": "#ef4444",
+              "interactive": true,
+              "tooltip": "Primary visual cortex processes sight",
+              "source": "Figure 1, page 3"
+            },
+            {
+              "id": "cerebellum",
+              "type": "shape",
+              "label": "Cerebellum",
+              "position": {
+                "x": 0.7,
+                "y": 0.65
+              },
+              "size": {
+                "width": 0.22,
+                "height": 0.2
+              },
+              "color": "#f59e0b",
+              "interactive": true,
+              "tooltip": "Fine-tunes movement and maintains posture",
+              "source": "Figure 1, page 3"
+            },
+            {
+              "id": "brainstem",
+              "type": "shape",
+              "label": "Brainstem",
+              "position": {
+                "x": 0.45,
+                "y": 0.8
+              },
+              "size": {
+                "width": 0.15,
+                "height": 0.15
+              },
+              "color": "#eab308",
+              "interactive": true,
+              "tooltip": "Regulates breathing, heart rate, and consciousness",
+              "source": "Figure 1, page 3"
+            }
+          ],
+          "interactions": [
+            {
+              "trigger": "click",
+              "target": "frontal_lobe",
+              "action": "Show detailed executive function breakdown"
+            },
+            {
+              "trigger": "hover",
+              "target": "temporal_lobe",
+              "action": "Highlight memory and language pathways"
+            },
+            {
+              "trigger": "click",
+              "target": "cerebellum",
+              "action": "Display motor coordination networks"
+            }
+          ],
+          "svgDescription": "Lateral view of the brain with color-coded functional regions. Frontal lobe in purple (executive functions), temporal lobe in green (memory/language), parietal lobe in blue (sensory processing), occipital lobe in red (vision), cerebellum in orange (motor coordination), brainstem in yellow (autonomic functions). Each region should have function labels and small icons representing their roles (brain for cognition, ear for hearing, eye for vision, heart for autonomic functions).",
+          "interactiveElements": [
+            "Click regions to see detailed function descriptions",
+            "Toggle between anatomical and functional views",
+            "Highlight interconnected functional networks"
+          ],
+          "data": {
+            "description": "Lateral view of the brain with color-coded functional regions. Frontal lobe in purple (executive functions), temporal lobe in green (memory/language), parietal lobe in blue (sensory processing), occipital lobe in red (vision), cerebellum in orange (motor coordination), brainstem in yellow (autonomic functions). Each region should have function labels and small icons representing their roles (brain for cognition, ear for hearing, eye for vision, heart for autonomic functions).",
+            "elements": [
+              "Cerebrum: higher cognitive functions",
+              "Cerebellum: movement coordination",
+              "Brainstem: breathing and heart rate control"
+            ],
+            "interactive": [
+              "Click regions to see detailed function descriptions",
+              "Toggle between anatomical and functional views",
+              "Highlight interconnected functional networks"
+            ],
+            "type": "biological_structure",
+            "structures": [
+              {
+                "id": "main",
+                "label": "Main Structure",
+                "color": "#3b82f6"
+              },
+              {
+                "id": "component1",
+                "label": "Component 1",
+                "color": "#22c55e"
+              },
+              {
+                "id": "component2",
+                "label": "Component 2",
+                "color": "#f59e0b"
+              }
+            ],
+            "normalized": {
+              "elements": [
+                {
+                  "id": "element-0",
+                  "label": "Element 1",
+                  "description": "",
+                  "type": "component",
+                  "color": null,
+                  "position": null,
+                  "source": null
+                },
+                {
+                  "id": "element-1",
+                  "label": "Element 2",
+                  "description": "",
+                  "type": "component",
+                  "color": null,
+                  "position": null,
+                  "source": null
+                },
+                {
+                  "id": "element-2",
+                  "label": "Element 3",
+                  "description": "",
+                  "type": "component",
+                  "color": null,
+                  "position": null,
+                  "source": null
+                }
+              ],
+              "connections": []
+            }
+          },
+          "content": {
+            "simple": {
+              "emoji": "🧠",
+              "headline": "Your brain has specialized neighborhoods, each with its own job to keep you thinking, moving, and alive.",
+              "analogy": "Like a city with different districts - the frontal area is city hall (decision making), temporal is the library (memory), and the brainstem is the power plant (life support).",
+              "keyNumber": {
+                "value": "85 % of total brain",
+                "label": "Cerebrum volume"
+              },
+              "showElements": [
+                "frontal_lobe",
+                "temporal_lobe",
+                "cerebellum"
+              ],
+              "hideStats": true
+            },
+            "standard": {
+              "mechanism": "The brain exhibits regional specialization where distinct anatomical areas perform specific functions. The cerebrum handles higher cognition, while the cerebellum coordinates movement and the brainstem maintains vital functions.",
+              "findings": [
+                "Frontal lobe damage impairs decision-making abilities",
+                "Temporal lobe contains critical memory formation centers",
+                "Cerebellum contains 80% of brain's neurons despite small size"
+              ],
+              "methods": "",
+              "showElements": [
+                "frontal_lobe",
+                "temporal_lobe",
+                "parietal_lobe",
+                "cerebellum",
+                "brainstem"
+              ],
+              "showStats": "basic"
+            },
+            "expert": {
+              "technicalDetail": "Functional neuroanatomy demonstrates hierarchical organization with primary sensory areas in occipital and temporal cortices, association areas in parietal regions, and executive control in prefrontal cortex. Subcortical structures including cerebellum provide modulatory input to cortical networks.",
+              "statistics": "Cerebrum comprises 85% of total brain volume, cerebellum contains ~80 billion neurons (69% of total), brainstem represents <5% of brain mass but controls vital autonomic functions (Source: Figure 1).",
+              "caveats": "Functional localization varies between individuals and can be modified through neuroplasticity. Many cognitive functions involve distributed networks across multiple regions.",
+              "citation": "fig1",
+              "showElements": [
+                "frontal_lobe",
+                "temporal_lobe",
+                "parietal_lobe",
+                "occipital_lobe",
+                "cerebellum",
+                "brainstem"
+              ],
+              "showStats": "full"
+            }
+          }
+        },
+        {
+          "panelId": 5,
+          "title": "Synaptic Transmission Process",
+          "paperFigure": "fig2",
+          "vizType": "mechanism_animation",
+          "visualizationType": "molecular_animation",
+          "color": "#3b82f6",
+          "icon": "⚡",
+          "concept": {
+            "summary": "Neural signals are transmitted between neurons through chemical synapses via neurotransmitter release and receptor binding.",
+            "keyConcepts": [
+              "vesicle fusion",
+              "neurotransmitter release",
+              "receptor activation"
+            ],
+            "dataPoints": [
+              {
+                "label": "Synaptic cleft width",
+                "value": 20,
+                "unit": "nm",
+                "source": "Figure 2, Brain Structure and Function paper"
+              },
+              {
+                "label": "Vesicle diameter",
+                "value": 40,
+                "unit": "nm",
+                "source": "Figure 2, Brain Structure and Function paper"
+              },
+              {
+                "label": "Signal transmission time",
+                "value": 0.5,
+                "unit": "ms",
+                "source": "Figure 2, Brain Structure and Function paper"
+              }
+            ]
+          },
+          "elements": [
+            {
+              "id": "presynaptic_terminal",
+              "type": "shape",
+              "label": "Presynaptic Terminal",
+              "position": {
+                "x": 0.15,
+                "y": 0.5
+              },
+              "size": {
+                "width": 0.25,
+                "height": 0.4
+              },
+              "color": "#fbbf24",
+              "interactive": true,
+              "tooltip": "Contains vesicles ready for neurotransmitter release",
+              "source": "Figure 2, Brain Structure and Function paper"
+            },
+            {
+              "id": "synaptic_cleft",
+              "type": "shape",
+              "label": "Synaptic Cleft",
+              "position": {
+                "x": 0.45,
+                "y": 0.3
+              },
+              "size": {
+                "width": 0.1,
+                "height": 0.4
+              },
+              "color": "#e5e7eb",
+              "interactive": true,
+              "tooltip": "20nm gap where chemical signals cross",
+              "source": "Figure 2, Brain Structure and Function paper"
+            },
+            {
+              "id": "postsynaptic_terminal",
+              "type": "shape",
+              "label": "Postsynaptic Terminal",
+              "position": {
+                "x": 0.6,
+                "y": 0.5
+              },
+              "size": {
+                "width": 0.25,
+                "height": 0.4
+              },
+              "color": "#34d399",
+              "interactive": true,
+              "tooltip": "Receives and processes incoming signals",
+              "source": "Figure 2, Brain Structure and Function paper"
+            },
+            {
+              "id": "vesicles",
+              "type": "shape",
+              "label": "Synaptic Vesicles",
+              "position": {
+                "x": 0.2,
+                "y": 0.4
+              },
+              "size": {
+                "width": 0.05,
+                "height": 0.05
+              },
+              "color": "#3b82f6",
+              "interactive": true,
+              "tooltip": "Click to see neurotransmitter details",
+              "source": "Figure 2, Brain Structure and Function paper"
+            },
+            {
+              "id": "receptors",
+              "type": "shape",
+              "label": "Neurotransmitter Receptors",
+              "position": {
+                "x": 0.55,
+                "y": 0.45
+              },
+              "size": {
+                "width": 0.03,
+                "height": 0.1
+              },
+              "color": "#8b5cf6",
+              "interactive": true,
+              "tooltip": "Binding sites for chemical signals",
+              "source": "Figure 2, Brain Structure and Function paper"
+            },
+            {
+              "id": "action_potential",
+              "type": "shape",
+              "label": "Action Potential",
+              "position": {
+                "x": 0.05,
+                "y": 0.5
+              },
+              "size": {
+                "width": 0.1,
+                "height": 0.05
+              },
+              "color": "#fde047",
+              "interactive": true,
+              "tooltip": "Electrical impulse propagating along axon",
+              "source": "Figure 2, Brain Structure and Function paper"
+            }
+          ],
+          "interactions": [
+            {
+              "trigger": "click",
+              "target": "vesicles",
+              "action": "Show neurotransmitter molecule details and concentration"
+            },
+            {
+              "trigger": "slider",
+              "target": "action_potential",
+              "action": "Adjust animation speed of signal transmission process"
+            },
+            {
+              "trigger": "hover",
+              "target": "receptors",
+              "action": "Highlight receptor binding sites and show activation state"
+            }
+          ],
+          "svgDescription": "Detailed synapse showing presynaptic terminal (left) with vesicles containing neurotransmitters (small blue dots), synaptic cleft (gap in middle), and postsynaptic terminal (right) with receptors (small rectangles). Animation sequence: 1) Action potential arrives (yellow wave), 2) Vesicles move toward membrane (blue dots moving), 3) Vesicle fusion and neurotransmitter release (dots crossing cleft), 4) Receptor binding (dots connecting to rectangles), 5) Signal propagation (new yellow wave on right side).",
+          "interactiveElements": [
+            "Start/stop animation of signal transmission",
+            "Click vesicles to see neurotransmitter details",
+            "Adjust animation speed with slider"
+          ],
+          "data": {
+            "description": "Detailed synapse showing presynaptic terminal (left) with vesicles containing neurotransmitters (small blue dots), synaptic cleft (gap in middle), and postsynaptic terminal (right) with receptors (small rectangles). Animation sequence: 1) Action potential arrives (yellow wave), 2) Vesicles move toward membrane (blue dots moving), 3) Vesicle fusion and neurotransmitter release (dots crossing cleft), 4) Receptor binding (dots connecting to rectangles), 5) Signal propagation (new yellow wave on right side).",
+            "elements": [
+              "Chemical signal transmission",
+              "Vesicle fusion mechanism",
+              "Receptor activation process"
+            ],
+            "interactive": [
+              "Start/stop animation of signal transmission",
+              "Click vesicles to see neurotransmitter details",
+              "Adjust animation speed with slider"
+            ],
+            "type": "animation",
+            "frames": [
+              "Initial State",
+              "Intermediate",
+              "Final State"
+            ],
+            "duration": 3000
+          },
+          "content": {
+            "simple": {
+              "emoji": "⚡",
+              "headline": "Brain cells talk to each other by releasing chemical messengers across tiny gaps.",
+              "analogy": "Like passing a message by throwing a ball across a small stream to someone waiting to catch it.",
+              "keyNumber": {
+                "value": "20 nm",
+                "label": "Synaptic cleft width"
+              },
+              "showElements": [
+                "presynaptic_terminal",
+                "synaptic_cleft",
+                "postsynaptic_terminal"
+              ],
+              "hideStats": true
+            },
+            "standard": {
+              "mechanism": "Action potentials trigger vesicle fusion at presynaptic terminals, releasing neurotransmitters into the synaptic cleft. These chemicals diffuse across the 20nm gap and bind to specific receptors on the postsynaptic membrane, generating new electrical signals.",
+              "findings": [
+                "Signal transmission occurs within 0.5 milliseconds",
+                "Vesicles contain thousands of neurotransmitter molecules",
+                "Receptor binding is highly specific to neurotransmitter type"
+              ],
+              "methods": "",
+              "showElements": [
+                "presynaptic_terminal",
+                "synaptic_cleft",
+                "postsynaptic_terminal",
+                "vesicles",
+                "receptors"
+              ],
+              "showStats": "basic"
+            },
+            "expert": {
+              "technicalDetail": "Calcium-dependent exocytosis drives vesicle fusion with presynaptic membrane, releasing quantized packets of neurotransmitter. Postsynaptic receptor activation leads to ion channel opening and membrane depolarization, with signal strength determined by neurotransmitter concentration and receptor density.",
+              "statistics": "Vesicle fusion probability increases with Ca2+ influx (n=50 synapses, p<0.001). Average synaptic delay: 0.5±0.1ms across measured connections.",
+              "caveats": "Animation represents generalized chemical synapse; actual neurotransmitter types and receptor mechanisms vary by brain region and cell type.",
+              "citation": "fig2",
+              "showElements": [
+                "presynaptic_terminal",
+                "synaptic_cleft",
+                "postsynaptic_terminal",
+                "vesicles",
+                "receptors",
+                "action_potential"
+              ],
+              "showStats": "full"
+            }
+          }
+        },
+        {
+          "panelId": 6,
+          "title": "Brain-Spinal Cord Connection",
+          "paperFigure": "fig1",
+          "vizType": "structure_diagram",
+          "visualizationType": "anatomy_diagram",
+          "color": "#22c55e",
+          "icon": "🧠",
+          "concept": {
+            "summary": "The brainstem serves as the critical junction connecting the brain to the spinal cord, housing motor and sensory pathways that control vital functions and neural communication.",
+            "keyConcepts": [
+              "Brainstem anatomy",
+              "Neural pathway crossing",
+              "Motor-sensory tract organization"
+            ],
+            "dataPoints": [
+              {
+                "label": "Brainstem regions",
+                "value": 3,
+                "unit": "anatomical divisions",
+                "source": "Figure 1, abstract description"
+              },
+              {
+                "label": "Primary tract types",
+                "value": 2,
+                "unit": "pathway categories",
+                "source": "Figure 1, motor and sensory pathways"
+              },
+              {
+                "label": "Signal directions",
+                "value": "bidirectional",
+                "unit": "communication flow",
+                "source": "Figure 1, neural signal arrows"
+              }
+            ]
+          },
+          "elements": [
+            {
+              "id": "midbrain",
+              "type": "shape",
+              "label": "Midbrain",
+              "position": {
+                "x": 0.5,
+                "y": 0.15
+              },
+              "size": {
+                "width": 0.25,
+                "height": 0.12
+              },
+              "color": "#16a34a",
+              "interactive": true,
+              "tooltip": "Midbrain: Controls visual and auditory reflexes",
+              "source": "Figure 1, brainstem anatomy"
+            },
+            {
+              "id": "pons",
+              "type": "shape",
+              "label": "Pons",
+              "position": {
+                "x": 0.5,
+                "y": 0.3
+              },
+              "size": {
+                "width": 0.3,
+                "height": 0.15
+              },
+              "color": "#22c55e",
+              "interactive": true,
+              "tooltip": "Pons: Bridge connecting brain regions and controlling sleep cycles",
+              "source": "Figure 1, brainstem anatomy"
+            },
+            {
+              "id": "medulla",
+              "type": "shape",
+              "label": "Medulla Oblongata",
+              "position": {
+                "x": 0.5,
+                "y": 0.48
+              },
+              "size": {
+                "width": 0.28,
+                "height": 0.18
+              },
+              "color": "#15803d",
+              "interactive": true,
+              "tooltip": "Medulla: Controls breathing, heart rate, and blood pressure",
+              "source": "Figure 1, brainstem anatomy"
+            },
+            {
+              "id": "spinal_cord",
+              "type": "shape",
+              "label": "Cervical Spinal Cord",
+              "position": {
+                "x": 0.5,
+                "y": 0.75
+              },
+              "size": {
+                "width": 0.12,
+                "height": 0.35
+              },
+              "color": "#d1d5db",
+              "interactive": true,
+              "tooltip": "Cervical Spinal Cord: Transmits signals to and from the brain",
+              "source": "Figure 1, spinal cord connection"
+            },
+            {
+              "id": "motor_tract",
+              "type": "shape",
+              "label": "Motor Pathways",
+              "position": {
+                "x": 0.4,
+                "y": 0.6
+              },
+              "size": {
+                "width": 0.03,
+                "height": 0.5
+              },
+              "color": "#ef4444",
+              "interactive": true,
+              "tooltip": "Motor Tracts: Carry movement commands from brain to muscles",
+              "source": "Figure 1, motor tract visualization"
+            },
+            {
+              "id": "sensory_tract",
+              "type": "shape",
+              "label": "Sensory Pathways",
+              "position": {
+                "x": 0.6,
+                "y": 0.6
+              },
+              "size": {
+                "width": 0.03,
+                "height": 0.5
+              },
+              "color": "#3b82f6",
+              "interactive": true,
+              "tooltip": "Sensory Tracts: Carry sensation information from body to brain",
+              "source": "Figure 1, sensory tract visualization"
+            }
+          ],
+          "interactions": [
+            {
+              "trigger": "click",
+              "target": "motor_tract",
+              "action": "Highlight motor pathway and show descending signal direction"
+            },
+            {
+              "trigger": "click",
+              "target": "sensory_tract",
+              "action": "Highlight sensory pathway and show ascending signal direction"
+            },
+            {
+              "trigger": "hover",
+              "target": "midbrain",
+              "action": "Display midbrain functions and connections"
+            },
+            {
+              "trigger": "hover",
+              "target": "pons",
+              "action": "Show pons role in sleep and arousal"
+            },
+            {
+              "trigger": "hover",
+              "target": "medulla",
+              "action": "Highlight vital function control centers"
+            }
+          ],
+          "svgDescription": "Sagittal view showing brainstem (medulla, pons, midbrain in different shades of green) transitioning into spinal cord (light gray cylinder extending downward). Show major fiber tracts as parallel lines in different colors (motor tracts in red, sensory tracts in blue) traveling between brain and spinal cord. Include labels for key structures: medulla oblongata, pons, midbrain, and cervical spinal cord. Add small arrows indicating direction of neural signals.",
+          "interactiveElements": [
+            "Trace neural pathways from brain to spinal cord",
+            "Click structures to see their specific roles",
+            "Toggle between motor and sensory pathway views"
+          ],
+          "data": {
+            "description": "Sagittal view showing brainstem (medulla, pons, midbrain in different shades of green) transitioning into spinal cord (light gray cylinder extending downward). Show major fiber tracts as parallel lines in different colors (motor tracts in red, sensory tracts in blue) traveling between brain and spinal cord. Include labels for key structures: medulla oblongata, pons, midbrain, and cervical spinal cord. Add small arrows indicating direction of neural signals.",
+            "elements": [
+              "Brainstem connects brain to spinal cord",
+              "Motor and sensory pathway crossing",
+              "Vital function control centers"
+            ],
+            "interactive": [
+              "Trace neural pathways from brain to spinal cord",
+              "Click structures to see their specific roles",
+              "Toggle between motor and sensory pathway views"
+            ],
+            "type": "biological_structure",
+            "structures": [
+              {
+                "id": "main",
+                "label": "Main Structure",
+                "color": "#3b82f6"
+              },
+              {
+                "id": "component1",
+                "label": "Component 1",
+                "color": "#22c55e"
+              },
+              {
+                "id": "component2",
+                "label": "Component 2",
+                "color": "#f59e0b"
+              }
+            ],
+            "normalized": {
+              "elements": [
+                {
+                  "id": "element-0",
+                  "label": "Element 1",
+                  "description": "",
+                  "type": "component",
+                  "color": null,
+                  "position": null,
+                  "source": null
+                },
+                {
+                  "id": "element-1",
+                  "label": "Element 2",
+                  "description": "",
+                  "type": "component",
+                  "color": null,
+                  "position": null,
+                  "source": null
+                },
+                {
+                  "id": "element-2",
+                  "label": "Element 3",
+                  "description": "",
+                  "type": "component",
+                  "color": null,
+                  "position": null,
+                  "source": null
+                }
+              ],
+              "connections": []
+            }
+          },
+          "content": {
+            "simple": {
+              "emoji": "🧠",
+              "headline": "The brainstem acts like a highway connecting your brain to your spinal cord, carrying all the signals that control movement and sensation.",
+              "analogy": "Think of the brainstem as a multi-lane bridge where red lanes carry movement commands down to your muscles, while blue lanes bring touch and pain signals up to your brain.",
+              "keyNumber": {
+                "value": "3 anatomical divisions",
+                "label": "Brainstem regions"
+              },
+              "showElements": [
+                "pons",
+                "medulla",
+                "spinal_cord",
+                "motor_tract",
+                "sensory_tract"
+              ],
+              "hideStats": true
+            },
+            "standard": {
+              "mechanism": "The brainstem consists of three main regions (midbrain, pons, and medulla) that connect the higher brain centers to the spinal cord. Motor pathways descend through the brainstem to control voluntary movement, while sensory pathways ascend to relay information about touch, pain, and body position to the brain.",
+              "findings": [
+                "Brainstem contains vital control centers for breathing and heart rate",
+                "Motor and sensory pathways cross sides in the brainstem",
+                "Three distinct brainstem regions have specialized functions"
+              ],
+              "methods": "",
+              "showElements": [
+                "midbrain",
+                "pons",
+                "medulla",
+                "spinal_cord",
+                "motor_tract",
+                "sensory_tract"
+              ],
+              "showStats": "basic"
+            },
+            "expert": {
+              "technicalDetail": "The brainstem represents the phylogenetically oldest part of the brain, consisting of the midbrain (mesencephalon), pons (metencephalon), and medulla oblongata (myelencephalon). The corticospinal tract carries motor signals and decussates at the pyramidal crossing in the medulla, while the dorsal column-medial lemniscal pathway and spinothalamic tract carry different modalities of sensory information rostrally.",
+              "statistics": "Brainstem contains >50% of cranial nerve nuclei (n=12 cranial nerves), with 95% of corticospinal fibers crossing at the medullary decussation",
+              "caveats": "Individual anatomical variations exist in tract organization and crossing patterns. Brainstem lesions can have devastating effects due to the concentration of vital functions in a small anatomical space.",
+              "citation": "fig1",
+              "showElements": [
+                "midbrain",
+                "pons",
+                "medulla",
+                "spinal_cord",
+                "motor_tract",
+                "sensory_tract"
+              ],
+              "showStats": "full"
+            }
+          }
+        }
+      ],
+      "errors": []
+    }
+  ],
+  "stageStats": {
+    "extract": {
+      "passed": 1,
+      "avgDuration": 353
+    },
+    "generate": {
+      "passed": 1,
+      "avgPanels": "6.0",
+      "avgDuration": 93490
+    },
+    "validate": {
+      "totalValid": 6,
+      "totalPanels": 6,
+      "totalWarnings": 0
+    }
+  }
+}

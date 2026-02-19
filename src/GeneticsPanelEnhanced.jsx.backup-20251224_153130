@@ -1,0 +1,144 @@
+import { useState, useEffect, useRef } from 'react'
+import { useResponsive } from './hooks/useResponsive';
+
+const glossary = {
+  knockout: "Knockout (KO) — completely removing a gene's function, usually by deleting it",
+  knockdown: "Knockdown (KD) — reducing a gene's expression using siRNA or shRNA",
+  siRNA: "siRNA — small interfering RNA that degrades specific mRNA, reducing protein levels",
+  CRISPR: "CRISPR — gene editing tool that can delete, modify, or insert DNA sequences",
+  phenotype: "Phenotype — the observable characteristics resulting from gene expression"
+}
+
+const genes = {
+  MCU: { role: 'Ca²⁺ channel', effect: 'Blocks Class I', color: '#22c55e' },
+  MICU1: { role: 'MCU regulator', effect: 'Alters Ca²⁺ threshold', color: '#22c55e' },
+  MIRO1: { role: 'Motor adaptor', effect: 'Blocks Class II', color: '#3b82f6' },
+  DRP1: { role: 'Fission protein', effect: 'Blocks fission', color: '#8b5cf6' },
+  OPA1: { role: 'Fusion protein', effect: 'Fragments network', color: '#f59e0b' }
+}
+
+const SmartTooltip = ({ children, show, maxWidth = 220 }) => {
+  const ref = useRef(null)
+  const [pos, setPos] = useState({ left: 0, right: 'auto' })
+  useEffect(() => { if (show && ref.current) { const r = ref.current.getBoundingClientRect(); setPos(r.right > window.innerWidth - 20 ? { left: 'auto', right: 0 } : { left: 0, right: 'auto' }) } }, [show])
+  if (!show) return null
+  return <span ref={ref} style={{ position: 'absolute', bottom: '100%', left: pos.left, right: pos.right, background: '#1e293b', color: 'white', padding: '6px 10px', borderRadius: '6px', fontSize: '10px', zIndex: 1000, marginBottom: '4px', maxWidth, whiteSpace: 'normal', lineHeight: '1.4', boxShadow: '0 4px 12px rgba(0,0,0,0.2)' }}>{children}</span>
+}
+
+const FigureLink = ({ fig, children }) => {
+  const [show, setShow] = useState(false)
+  return <span style={{ position: 'relative' }} onMouseEnter={() => setShow(true)} onMouseLeave={() => setShow(false)}><a href="https://doi.org/10.1091/mbc.E25-06-0302" target="_blank" rel="noopener noreferrer" style={{ color: '#8b5cf6', textDecoration: 'underline', fontWeight: '600', fontSize: '11px' }}>{children || `Fig. ${fig}`}</a><SmartTooltip show={show}>Figure {fig} - Genetic analysis</SmartTooltip></span>
+}
+
+const DefTerm = ({ term, children }) => {
+  const [show, setShow] = useState(false)
+  return <span style={{ position: 'relative' }} onMouseEnter={() => setShow(true)} onMouseLeave={() => setShow(false)}><span style={{ fontWeight: '600', color: '#7c3aed', borderBottom: '1px dashed #7c3aed', cursor: 'help' }}>{children || term}</span><SmartTooltip show={show && glossary[term]}>{glossary[term]}</SmartTooltip></span>
+}
+
+const GeneticsViz = ({ progress, selectedGene, size = 'normal' }) => {
+  const t = progress / 100
+  const w = size === 'small' ? 200 : 400, h = size === 'small' ? 140 : 180
+  const cx = w / 2, cy = h / 2 + 10
+  
+  const gene = genes[selectedGene] || genes.MCU
+  const isKO = t > 0.3
+  const showEffect = t > 0.6
+  
+  const phase = t < 0.2 ? '1. Normal gene expression' : t < 0.4 ? '2. Apply knockout/knockdown' : t < 0.6 ? '3. Protein absent' : t < 0.85 ? '4. Observe phenotype change' : '5. Pearling affected!'
+
+  return (
+    <svg viewBox={`0 0 ${w} ${h}`} style={{ width: '100%', maxWidth: w }}>
+      <defs>
+        <linearGradient id={`gg${size}`} x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%" stopColor={gene.color} stopOpacity="0.8"/><stop offset="100%" stopColor={gene.color}/></linearGradient>
+      </defs>
+      <text x={w/2} y={14} fontSize={size === 'small' ? '8' : '11'} fill="#64748b" textAnchor="middle" fontWeight="600">{phase}</text>
+      
+      {/* Gene → Protein → Function flow */}
+      <g transform={`translate(${size === 'small' ? 20 : 40}, ${cy - 30})`}>
+        {/* Gene box */}
+        <rect x={0} y={0} width={size === 'small' ? 40 : 60} height={25} rx={4} fill={isKO ? '#ef4444' : '#e2e8f0'} stroke={isKO ? '#dc2626' : '#94a3b8'} strokeWidth={isKO ? 2 : 1}/>
+        <text x={size === 'small' ? 20 : 30} y={16} fontSize={size === 'small' ? '8' : '10'} fill={isKO ? 'white' : '#374151'} textAnchor="middle" fontWeight="600">{selectedGene}</text>
+        {isKO && <line x1={5} y1={5} x2={(size === 'small' ? 35 : 55)} y2={20} stroke="#dc2626" strokeWidth="3"/>}
+        
+        {/* Arrow 1 */}
+        <path d={`M ${size === 'small' ? 45 : 65} 12 L ${size === 'small' ? 55 : 80} 12`} stroke="#94a3b8" strokeWidth="2" markerEnd="url(#arrGen)"/>
+        
+        {/* Protein box */}
+        <rect x={size === 'small' ? 60 : 85} y={0} width={size === 'small' ? 40 : 60} height={25} rx={4} fill={isKO ? '#fecaca' : gene.color} opacity={isKO ? 0.3 : 1}/>
+        <text x={size === 'small' ? 80 : 115} y={16} fontSize={size === 'small' ? '7' : '9'} fill={isKO ? '#94a3b8' : 'white'} textAnchor="middle" fontWeight="600">{isKO ? '(absent)' : 'Protein'}</text>
+        
+        {/* Arrow 2 */}
+        <path d={`M ${size === 'small' ? 105 : 150} 12 L ${size === 'small' ? 115 : 165} 12`} stroke="#94a3b8" strokeWidth="2" markerEnd="url(#arrGen)"/>
+        
+        {/* Function box */}
+        <rect x={size === 'small' ? 120 : 170} y={0} width={size === 'small' ? 50 : 70} height={25} rx={4} fill={showEffect ? '#fef3c7' : '#f1f5f9'} stroke={showEffect ? '#f59e0b' : '#e2e8f0'}/>
+        <text x={size === 'small' ? 145 : 205} y={16} fontSize={size === 'small' ? '6' : '8'} fill={showEffect ? '#92400e' : '#64748b'} textAnchor="middle" fontWeight="600">{showEffect ? gene.effect : gene.role}</text>
+      </g>
+      
+      {/* Result visualization */}
+      <g transform={`translate(${cx - 60}, ${cy + 15})`}>
+        <text x={60} y={-5} fontSize="9" fill="#64748b" textAnchor="middle">{showEffect ? 'Result:' : 'Normal:'}</text>
+        {/* Mini tubule */}
+        <rect x={10} y={5} width={100} height={16} rx={8} fill={showEffect ? '#fecaca' : gene.color} opacity={showEffect ? 0.5 : 0.8}/>
+        {showEffect && selectedGene === 'MCU' && <text x={60} y={16} fontSize="8" fill="#dc2626" textAnchor="middle">No Class I pearling</text>}
+        {showEffect && selectedGene === 'MIRO1' && <text x={60} y={16} fontSize="8" fill="#dc2626" textAnchor="middle">No Class II pearling</text>}
+        {showEffect && selectedGene === 'DRP1' && <text x={60} y={16} fontSize="8" fill="#dc2626" textAnchor="middle">No fission</text>}
+      </g>
+      
+      {size === 'small' && <text x={cx} y={h - 2} fontSize="6" fill="#8b5cf6" textAnchor="middle" fontWeight="600">Genetics</text>}
+      <defs><marker id="arrGen" markerWidth="6" markerHeight="6" refX="6" refY="3" orient="auto"><polygon points="0 0, 6 3, 0 6" fill="#94a3b8"/></marker></defs>
+    </svg>
+  )
+}
+
+export default function GeneticsPanelEnhanced() {
+  const { isMobile, isTablet } = useResponsive();
+  const [progress, setProgress] = useState(0), [isPlaying, setIsPlaying] = useState(true), [tab, setTab] = useState('paper'), [speed, setSpeed] = useState(1), [selectedGene, setSelectedGene] = useState('MCU')
+  useEffect(() => { if (!isPlaying) return; const i = setInterval(() => setProgress(p => (p + 0.4 * speed) % 100), 50); return () => clearInterval(i) }, [isPlaying, speed])
+
+  return (
+    <div style={{ display: 'flex', gap: '16px', fontFamily: 'system-ui', height: isMobile ? 'auto' : 'calc(100vh - 200px)', maxHeight: isMobile ? 'none' : '620px', minHeight: isMobile ? 'auto' : '480px' }}>
+      <div style={{ flex: 1, display: 'flex', flexDirection: 'column', gap: '10px' }}>
+        <div style={{ fontSize: '18px', fontWeight: '700', color: '#1e293b' }}>Genetic Analysis</div>
+        <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
+          <button onClick={() => setIsPlaying(!isPlaying)} style={{ width: '40px', height: '40px', borderRadius: '10px', border: 'none', background: isPlaying ? '#ef4444' : '#22c55e', color: 'white', fontSize: '14px', cursor: 'pointer' }}>{isPlaying ? '❚❚' : '▶'}</button>
+          <div style={{ flex: 1, height: '8px', borderRadius: '4px', background: '#e2e8f0', cursor: 'pointer' }} onClick={(e) => { const r = e.currentTarget.getBoundingClientRect(); setProgress(((e.clientX - r.left) / r.width) * 100) }}><div style={{ height: '100%', width: `${progress}%`, borderRadius: '4px', background: 'linear-gradient(90deg, #8b5cf6, #a78bfa)' }}/></div>
+          <span style={{ fontSize: '12px', color: '#64748b', minWidth: '35px' }}>{Math.round(progress)}%</span>
+          {[0.5, 1, 2].map(s => <button key={s} onClick={() => setSpeed(s)} style={{ padding: '4px 8px', border: 'none', borderRadius: '4px', fontSize: '10px', cursor: 'pointer', background: speed === s ? '#8b5cf6' : '#e2e8f0', color: speed === s ? 'white' : '#64748b' }}>{s}x</button>)}
+        </div>
+        <div style={{ display: 'flex', gap: '4px', flexWrap: 'wrap' }}>
+          {Object.keys(genes).map(g => <button key={g} onClick={() => setSelectedGene(g)} style={{ padding: '4px 10px', border: 'none', borderRadius: '6px', fontSize: '10px', cursor: 'pointer', background: selectedGene === g ? genes[g].color : '#f1f5f9', color: selectedGene === g ? 'white' : '#64748b', fontWeight: '600' }}>{g}</button>)}
+        </div>
+        <div style={{ flex: 1, background: 'white', borderRadius: '12px', border: '1px solid #e2e8f0', display: 'flex', flexDirection: 'column' }}>
+          <div style={{ padding: '10px 14px', borderBottom: '1px solid #e2e8f0', background: '#faf5ff' }}><div style={{ fontSize: '11px', fontWeight: '700', color: '#7c3aed' }}>🧬 Gene knockout → Protein absent → Phenotype change</div></div>
+          <div style={{ flex: 1, display: 'flex', alignItems: 'center', justifyContent: 'center', padding: '16px' }}><GeneticsViz progress={progress} selectedGene={selectedGene}/></div>
+          <div style={{ padding: '10px', background: '#faf5ff', borderTop: '1px solid #e2e8f0', fontSize: '11px', color: '#7c3aed' }}><strong>{selectedGene}:</strong> {genes[selectedGene]?.role} → {genes[selectedGene]?.effect}</div>
+        </div>
+        <div style={{ display: 'flex', gap: '8px' }}>
+          {[['MCU KO', 'No Class I', '#22c55e'], ['MIRO KO', 'No Class II', '#3b82f6'], ['DRP1 KO', 'No fission', '#8b5cf6']].map(([v, l, c]) => <div key={l} style={{ flex: 1, padding: '10px', background: `${c}10`, borderRadius: '10px', border: `2px solid ${c}`, textAlign: 'center' }}><div style={{ fontSize: '14px', fontWeight: '700', color: c }}>{v}</div><div style={{ fontSize: '8px', color: c }}>{l}</div></div>)}
+        </div>
+      </div>
+      <div style={{ width: '340px', display: 'flex', flexDirection: 'column' }}>
+        <div style={{ flex: 1, background: 'white', borderRadius: '12px', border: '1px solid #e2e8f0', display: 'flex', flexDirection: 'column' }}>
+          <div style={{ padding: '10px', borderBottom: '1px solid #e2e8f0', display: 'flex', gap: '3px' }}>
+            {[['paper', '📖'], ['data', '📊'], ['legend', '🔍'], ['info', '🔬'], ['qa', '❓']].map(([t, e]) => <button key={t} onClick={() => setTab(t)} style={{ padding: '4px 8px', border: 'none', borderRadius: '8px', cursor: 'pointer', fontSize: '10px', fontWeight: '600', background: tab === t ? '#8b5cf6' : '#f1f5f9', color: tab === t ? 'white' : '#64748b' }}>{e} {t.charAt(0).toUpperCase() + t.slice(1)}</button>)}
+          </div>
+          <div style={{ flex: 1, overflowY: 'auto', padding: '12px' }}>
+            {tab === 'paper' && <div>
+              <div style={{ fontSize: '14px', fontWeight: '700', marginBottom: '4px' }}>📖 Genetic Requirements</div>
+              <div style={{ fontSize: '11px', color: '#64748b', marginBottom: '12px' }}>Sturm et al., 2025 — <FigureLink fig="6A-H"/></div>
+              <div style={{ padding: '10px', background: '#f8fafc', borderRadius: '8px', marginBottom: '14px', borderLeft: '4px solid #64748b' }}><div style={{ fontSize: '10px', fontWeight: '700', color: '#475569', marginBottom: '4px' }}>💡 THE APPROACH</div><div style={{ fontSize: '11px', color: '#64748b', lineHeight: '1.5' }}><DefTerm term="knockout">Knock out</DefTerm> specific genes, then test if pearling still occurs. This reveals which proteins are required.</div></div>
+              <div style={{ padding: '10px', background: '#faf5ff', borderRadius: '8px', marginBottom: '14px', fontSize: '11px' }}><strong>Watch the animation:</strong><br/>1. Normal gene expression<br/>2. Apply <DefTerm term="CRISPR">CRISPR</DefTerm> knockout<br/>3. Protein <span style={{color:'#ef4444', fontWeight:'600'}}>absent</span><br/>4. Observe <span style={{color:'#f59e0b', fontWeight:'600'}}>phenotype</span> change</div>
+              <p style={{ fontSize: '11px', color: '#64748b', marginBottom: '14px', lineHeight: '1.6' }}>Key finding: <strong>MCU knockout</strong> blocks Class I. <strong>MIRO knockout</strong> blocks Class II. This confirms the two pathways are independent.</p>
+              <div style={{ padding: '12px', background: '#ecfdf5', borderRadius: '8px', borderLeft: '4px solid #22c55e' }}><div style={{ fontSize: '10px', fontWeight: '700', color: '#166534', marginBottom: '4px' }}>📌 KEY FINDING</div><div style={{ fontSize: '11px', color: '#166534' }}>Each pearling class has <strong>distinct genetic requirements</strong> — proving they're separate pathways.</div></div>
+            </div>}
+            {tab === 'data' && <div><div style={{ fontSize: '14px', fontWeight: '700', marginBottom: '14px' }}>📊 Knockout Effects</div><table style={{ width: '100%', fontSize: '10px', borderCollapse: 'collapse' }}><thead><tr style={{ borderBottom: '2px solid #e2e8f0' }}><th style={{ textAlign: 'left', padding: '4px', color: '#64748b' }}>Gene</th><th style={{ textAlign: 'left', padding: '4px', color: '#64748b' }}>Role</th><th style={{ textAlign: 'left', padding: '4px', color: '#64748b' }}>KO Effect</th></tr></thead><tbody>{Object.entries(genes).map(([g, v], i) => <tr key={i} style={{ borderBottom: '1px solid #f1f5f9' }}><td style={{ padding: '4px', color: v.color, fontWeight: '600' }}>{g}</td><td style={{ padding: '4px', color: '#64748b' }}>{v.role}</td><td style={{ padding: '4px', color: '#374151' }}>{v.effect}</td></tr>)}</tbody></table></div>}
+            {tab === 'legend' && <div><div style={{ fontSize: '14px', fontWeight: '700', marginBottom: '14px' }}>🔍 Legend</div><div style={{ fontSize: '11px', lineHeight: '2' }}><div><strong style={{color:'#22c55e'}}>Green genes:</strong> Class I pathway</div><div><strong style={{color:'#3b82f6'}}>Blue genes:</strong> Class II pathway</div><div><strong style={{color:'#8b5cf6'}}>Purple genes:</strong> Fission pathway</div><div><strong style={{color:'#ef4444'}}>Red X:</strong> Knockout</div></div></div>}
+            {tab === 'info' && <div><div style={{ fontSize: '14px', fontWeight: '700', marginBottom: '14px' }}>🔬 Methods</div><div style={{ fontSize: '11px', lineHeight: '1.8' }}>• <DefTerm term="knockout">Knockout (KO)</DefTerm><br/>• <DefTerm term="knockdown">Knockdown (KD)</DefTerm><br/>• <DefTerm term="siRNA">siRNA</DefTerm><br/>• <DefTerm term="CRISPR">CRISPR</DefTerm></div></div>}
+            {tab === 'qa' && <div><div style={{ fontSize: '14px', fontWeight: '700', marginBottom: '14px' }}>❓ Q&A</div>{[{q: "Why use knockouts?", a: "Removing a gene completely shows if that protein is required for the process."}, {q: "What's the difference from inhibitors?", a: "Drugs can have off-target effects. Genetic knockouts are more specific."}].map((x, i) => <div key={i} style={{ marginBottom: '10px', padding: '10px', background: '#f8fafc', borderRadius: '8px' }}><div style={{ fontSize: '11px', fontWeight: '700', marginBottom: '4px' }}>Q: {x.q}</div><div style={{ fontSize: '10px', color: '#64748b' }}>A: {x.a}</div></div>)}</div>}
+          </div>
+        </div>
+      </div>
+    </div>
+  )
+}

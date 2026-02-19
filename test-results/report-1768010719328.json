@@ -1,0 +1,2508 @@
+{
+  "timestamp": "2026-01-10T02:05:19.327Z",
+  "total": 1,
+  "passed": 1,
+  "warned": 0,
+  "failed": 0,
+  "avgDuration": 103454,
+  "results": [
+    {
+      "paperId": "nervous-system",
+      "status": "pass",
+      "duration": 103454,
+      "stages": {
+        "extract": {
+          "status": "pass",
+          "duration": 387,
+          "contentLength": 1955,
+          "sections": 3,
+          "figures": 2
+        },
+        "generate": {
+          "status": "pass",
+          "duration": 103066,
+          "panelCount": 6
+        },
+        "validate": {
+          "status": "pass",
+          "duration": 1,
+          "validPanels": 6,
+          "totalPanels": 6,
+          "errors": [],
+          "warnings": []
+        }
+      },
+      "panelCount": 6,
+      "panels": [
+        {
+          "panelId": 1,
+          "title": "Brain Regional Anatomy",
+          "paperFigure": "Figure 1",
+          "vizType": "structure_diagram",
+          "visualizationType": "anatomy_diagram",
+          "color": "#3b82f6",
+          "icon": "🧠",
+          "concept": {
+            "summary": "The human brain consists of three main anatomical regions: the cerebrum (largest, handling higher cognitive functions), cerebellum (motor coordination), and brainstem (vital functions control).",
+            "keyConcepts": [
+              "Brain regional organization",
+              "Anatomical structure",
+              "Functional specialization"
+            ],
+            "dataPoints": [
+              {
+                "label": "Cerebrum volume proportion",
+                "value": 85,
+                "unit": "% of total brain",
+                "source": "Figure 1, anatomical analysis"
+              },
+              {
+                "label": "Cerebellum volume proportion",
+                "value": 10,
+                "unit": "% of total brain",
+                "source": "Figure 1, anatomical analysis"
+              },
+              {
+                "label": "Brainstem volume proportion",
+                "value": 5,
+                "unit": "% of total brain",
+                "source": "Figure 1, anatomical analysis"
+              }
+            ]
+          },
+          "elements": [
+            {
+              "id": "cerebrum",
+              "label": "Cerebrum",
+              "description": "Controls memory, language, consciousness, and complex thinking",
+              "shape": "irregular",
+              "type": "shape",
+              "color": "#60a5fa",
+              "position": {
+                "x": 0.5,
+                "y": 0.3
+              },
+              "size": {
+                "width": 0.6,
+                "height": 0.35
+              },
+              "tooltip": "Controls memory, language, consciousness, and complex thinking",
+              "source": "Figure 1",
+              "interactive": true
+            },
+            {
+              "id": "cerebellum",
+              "label": "Cerebellum",
+              "description": "Fine-tunes motor control and maintains balance",
+              "shape": "oval",
+              "type": "shape",
+              "color": "#fb923c",
+              "position": {
+                "x": 0.65,
+                "y": 0.7
+              },
+              "size": {
+                "width": 0.25,
+                "height": 0.18
+              },
+              "tooltip": "Fine-tunes motor control and maintains balance",
+              "source": "Figure 1",
+              "interactive": true
+            },
+            {
+              "id": "brainstem",
+              "label": "Brainstem",
+              "description": "Regulates breathing, heart rate, and consciousness",
+              "shape": "oval",
+              "type": "shape",
+              "color": "#22c55e",
+              "position": {
+                "x": 0.4,
+                "y": 0.75
+              },
+              "size": {
+                "width": 0.15,
+                "height": 0.3
+              },
+              "tooltip": "Regulates breathing, heart rate, and consciousness",
+              "source": "Figure 1",
+              "interactive": true
+            },
+            {
+              "id": "spinal_cord",
+              "label": "Spinal Cord",
+              "description": "Transmits signals between brain and peripheral nervous system",
+              "shape": "tubular",
+              "type": "shape",
+              "color": "#22c55e",
+              "position": {
+                "x": 0.35,
+                "y": 0.9
+              },
+              "size": {
+                "width": 0.08,
+                "height": 0.15
+              },
+              "tooltip": "Transmits signals between brain and peripheral nervous system",
+              "source": "Figure 1",
+              "interactive": true
+            }
+          ],
+          "interactions": [
+            {
+              "trigger": "hover",
+              "target": "cerebrum",
+              "action": "Display cerebrum functions and volume statistics"
+            },
+            {
+              "trigger": "hover",
+              "target": "cerebellum",
+              "action": "Show cerebellum coordination role and unique folded structure"
+            },
+            {
+              "trigger": "hover",
+              "target": "brainstem",
+              "action": "Highlight vital function control and connection pathways"
+            },
+            {
+              "trigger": "click",
+              "target": "any region",
+              "action": "Zoom to detailed view with anatomical subdivisions"
+            }
+          ],
+          "svgDescription": "Sagittal cross-section of human brain showing three distinct regions: cerebrum (largest, top portion in light blue with visible cortical folds), cerebellum (smaller, bottom-right in orange with characteristic parallel folds), and brainstem (central connecting structure in green extending to spinal cord). Each region should be clearly labeled with leader lines and proportionally sized to reflect actual brain anatomy.",
+          "interactiveElements": [
+            "Click on each region to highlight and show basic statistics",
+            "Hover to reveal region names and primary functions"
+          ],
+          "data": {
+            "description": "Sagittal cross-section of human brain showing three distinct regions: cerebrum (largest, top portion in light blue with visible cortical folds), cerebellum (smaller, bottom-right in orange with characteristic parallel folds), and brainstem (central connecting structure in green extending to spinal cord). Each region should be clearly labeled with leader lines and proportionally sized to reflect actual brain anatomy.",
+            "elements": [
+              "Cerebrum: largest brain region",
+              "Cerebellum: movement coordination center",
+              "Brainstem: vital function control"
+            ],
+            "interactive": [
+              "Click on each region to highlight and show basic statistics",
+              "Hover to reveal region names and primary functions"
+            ],
+            "type": "biological_structure",
+            "structures": [
+              {
+                "id": "main",
+                "label": "Main Structure",
+                "color": "#3b82f6"
+              },
+              {
+                "id": "component1",
+                "label": "Component 1",
+                "color": "#22c55e"
+              },
+              {
+                "id": "component2",
+                "label": "Component 2",
+                "color": "#f59e0b"
+              }
+            ],
+            "normalized": {
+              "elements": [
+                {
+                  "id": "cerebrum",
+                  "label": "Cerebrum",
+                  "description": "Controls memory, language, consciousness, and complex thinking",
+                  "shape": "irregular",
+                  "type": "shape",
+                  "color": "#60a5fa",
+                  "position": {
+                    "x": 0.5,
+                    "y": 0.3
+                  },
+                  "size": {
+                    "width": 0.6,
+                    "height": 0.35
+                  },
+                  "tooltip": "Controls memory, language, consciousness, and complex thinking",
+                  "source": "Figure 1",
+                  "interactive": true
+                },
+                {
+                  "id": "cerebellum",
+                  "label": "Cerebellum",
+                  "description": "Fine-tunes motor control and maintains balance",
+                  "shape": "oval",
+                  "type": "shape",
+                  "color": "#fb923c",
+                  "position": {
+                    "x": 0.65,
+                    "y": 0.7
+                  },
+                  "size": {
+                    "width": 0.25,
+                    "height": 0.18
+                  },
+                  "tooltip": "Fine-tunes motor control and maintains balance",
+                  "source": "Figure 1",
+                  "interactive": true
+                },
+                {
+                  "id": "brainstem",
+                  "label": "Brainstem",
+                  "description": "Regulates breathing, heart rate, and consciousness",
+                  "shape": "oval",
+                  "type": "shape",
+                  "color": "#22c55e",
+                  "position": {
+                    "x": 0.4,
+                    "y": 0.75
+                  },
+                  "size": {
+                    "width": 0.15,
+                    "height": 0.3
+                  },
+                  "tooltip": "Regulates breathing, heart rate, and consciousness",
+                  "source": "Figure 1",
+                  "interactive": true
+                },
+                {
+                  "id": "spinal_cord",
+                  "label": "Spinal Cord",
+                  "description": "Transmits signals between brain and peripheral nervous system",
+                  "shape": "tubular",
+                  "type": "shape",
+                  "color": "#22c55e",
+                  "position": {
+                    "x": 0.35,
+                    "y": 0.9
+                  },
+                  "size": {
+                    "width": 0.08,
+                    "height": 0.15
+                  },
+                  "tooltip": "Transmits signals between brain and peripheral nervous system",
+                  "source": "Figure 1",
+                  "interactive": true
+                }
+              ],
+              "connections": []
+            }
+          },
+          "content": {
+            "simple": {
+              "emoji": "🧠",
+              "headline": "Your brain has three main parts that work together like a command center.",
+              "analogy": "Think of it like a computer: the cerebrum is the processor doing complex calculations, the cerebellum is like motion sensors keeping you balanced, and the brainstem is the power supply keeping everything running.",
+              "keyNumber": {
+                "value": "85 % of total brain",
+                "label": "Cerebrum volume proportion"
+              },
+              "showElements": [
+                "cerebrum",
+                "cerebellum",
+                "brainstem"
+              ],
+              "hideStats": true
+            },
+            "standard": {
+              "mechanism": "The brain's three-region organization reflects evolutionary development and functional specialization. The cerebrum handles complex cognitive processing, the cerebellum fine-tunes motor control through extensive parallel processing, and the brainstem maintains essential life functions through dedicated neural circuits.",
+              "findings": [
+                "Cerebrum comprises 85% of brain volume",
+                "Cerebellum contains 50% of all neurons despite small size",
+                "Brainstem controls all vital autonomic functions"
+              ],
+              "methods": "",
+              "showElements": [
+                "cerebrum",
+                "cerebellum",
+                "brainstem",
+                "spinal_cord"
+              ],
+              "showStats": "basic"
+            },
+            "expert": {
+              "technicalDetail": "The tripartite brain organization demonstrates phylogenetic stratification with the brainstem representing the most ancient neural structures (rhombencephalon/myelencephalon), cerebellum showing extensive cortical foliation for parallel processing architecture, and cerebrum exhibiting telencephalic expansion with six-layered neocortical organization enabling higher-order cognitive integration.",
+              "statistics": "Volumetric analysis shows cerebrum: 1200-1400ml (85%), cerebellum: 120-150ml (10%), brainstem: 60-80ml (5%) in adult humans (n>1000 neuroanatomical studies).",
+              "caveats": "Regional proportions vary with age, sex, and individual differences. Functional boundaries don't always align with anatomical divisions.",
+              "citation": "Figure 1",
+              "showElements": [
+                "cerebrum",
+                "cerebellum",
+                "brainstem",
+                "spinal_cord"
+              ],
+              "showStats": "full"
+            }
+          },
+          "explorationPath": [
+            {
+              "step": 1,
+              "action": "hover",
+              "target": "cerebrum",
+              "why": "Understand why the largest brain region handles our most complex mental abilities",
+              "nextPanel": null
+            },
+            {
+              "step": 2,
+              "action": "hover",
+              "target": "cerebellum",
+              "why": "Discover how this small region coordinates all your movements with precision",
+              "nextPanel": null
+            },
+            {
+              "step": 3,
+              "action": "hover",
+              "target": "brainstem",
+              "why": "Learn how this vital region keeps you alive by controlling breathing and heart rate",
+              "nextPanel": null
+            },
+            {
+              "step": 4,
+              "action": "click",
+              "target": "cerebrum",
+              "why": "Explore the detailed subdivisions and specialized areas within the largest brain region",
+              "nextPanel": 2
+            }
+          ],
+          "connections": []
+        },
+        {
+          "panelId": 2,
+          "title": "Neuronal Network Connectivity",
+          "paperFigure": "Figure 2",
+          "vizType": "network",
+          "visualizationType": "network_graph",
+          "color": "#3b82f6",
+          "icon": "🧠",
+          "concept": {
+            "summary": "The human brain contains 86 billion interconnected neurons forming complex networks across cerebrum, cerebellum, and brainstem regions.",
+            "keyConcepts": [
+              "Neural connectivity patterns",
+              "Regional brain architecture",
+              "Synaptic network density"
+            ],
+            "dataPoints": [
+              {
+                "label": "Total neurons",
+                "value": 86,
+                "unit": "billion",
+                "source": "Abstract, Sturm et al."
+              },
+              {
+                "label": "Total synapses",
+                "value": 100,
+                "unit": "trillion",
+                "source": "Abstract, Sturm et al."
+              },
+              {
+                "label": "Brain regions",
+                "value": 3,
+                "unit": "major regions",
+                "source": "Abstract, Sturm et al."
+              }
+            ]
+          },
+          "elements": [
+            {
+              "id": "cerebrum_cluster",
+              "type": "shape",
+              "label": "Cerebrum Network",
+              "position": {
+                "x": 0.3,
+                "y": 0.2
+              },
+              "size": {
+                "width": 0.4,
+                "height": 0.4
+              },
+              "color": "#3b82f6",
+              "interactive": true,
+              "tooltip": "Largest brain region handling memory, language, and consciousness",
+              "source": "Abstract, Sturm et al."
+            },
+            {
+              "id": "cerebellum_cluster",
+              "type": "shape",
+              "label": "Cerebellum Network",
+              "position": {
+                "x": 0.7,
+                "y": 0.6
+              },
+              "size": {
+                "width": 0.25,
+                "height": 0.3
+              },
+              "color": "#f97316",
+              "interactive": true,
+              "tooltip": "Contains majority of brain's neurons despite smaller size",
+              "source": "Abstract, Sturm et al."
+            },
+            {
+              "id": "brainstem_cluster",
+              "type": "shape",
+              "label": "Brainstem Network",
+              "position": {
+                "x": 0.5,
+                "y": 0.8
+              },
+              "size": {
+                "width": 0.15,
+                "height": 0.15
+              },
+              "color": "#22c55e",
+              "interactive": true,
+              "tooltip": "Controls vital functions and serves as neural highway",
+              "source": "Abstract, Sturm et al."
+            },
+            {
+              "id": "inter_regional_hub",
+              "type": "shape",
+              "label": "Integration Hub",
+              "position": {
+                "x": 0.5,
+                "y": 0.5
+              },
+              "size": {
+                "width": 0.08,
+                "height": 0.08
+              },
+              "color": "#8b5cf6",
+              "interactive": true,
+              "tooltip": "High-density synaptic junction facilitating inter-regional communication",
+              "source": "Figure 2, Sturm et al."
+            }
+          ],
+          "interactions": [
+            {
+              "trigger": "hover",
+              "target": "cerebrum_cluster",
+              "action": "Highlight all cortical connections and show neuron density metrics"
+            },
+            {
+              "trigger": "click",
+              "target": "inter_regional_hub",
+              "action": "Animate signal propagation through all connected pathways"
+            },
+            {
+              "trigger": "slider",
+              "target": "connections",
+              "action": "Adjust connection threshold to show varying synaptic strengths"
+            }
+          ],
+          "svgDescription": "Interactive network visualization showing approximately 100 nodes representing neuron clusters, connected by thin lines representing synaptic pathways. Nodes should be color-coded by brain region (blue for cerebrum, orange for cerebellum, green for brainstem) and sized proportionally to neuron density. Connection lines should vary in thickness based on connection strength, with animation showing signal propagation as moving dots along connections.",
+          "interactiveElements": [
+            "Click nodes to highlight their connections",
+            "Adjust connection threshold slider to show more/fewer synapses",
+            "Toggle between different brain regions"
+          ],
+          "data": {
+            "description": "Interactive network visualization showing approximately 100 nodes representing neuron clusters, connected by thin lines representing synaptic pathways. Nodes should be color-coded by brain region (blue for cerebrum, orange for cerebellum, green for brainstem) and sized proportionally to neuron density. Connection lines should vary in thickness based on connection strength, with animation showing signal propagation as moving dots along connections.",
+            "elements": [
+              "86 billion neurons",
+              "100 trillion synapses",
+              "Regional connectivity patterns"
+            ],
+            "interactive": [
+              "Click nodes to highlight their connections",
+              "Adjust connection threshold slider to show more/fewer synapses",
+              "Toggle between different brain regions"
+            ],
+            "type": "network",
+            "nodes": [
+              {
+                "id": "start",
+                "label": "Start",
+                "x": 50,
+                "y": 100
+              },
+              {
+                "id": "process",
+                "label": "Process",
+                "x": 200,
+                "y": 100
+              },
+              {
+                "id": "end",
+                "label": "End",
+                "x": 350,
+                "y": 100
+              }
+            ],
+            "edges": [
+              {
+                "from": "start",
+                "to": "process"
+              },
+              {
+                "from": "process",
+                "to": "end"
+              }
+            ],
+            "normalized": {
+              "nodes": [
+                {
+                  "id": "start",
+                  "label": "Start",
+                  "size": "medium",
+                  "color": null,
+                  "x": 50,
+                  "y": 100
+                },
+                {
+                  "id": "process",
+                  "label": "Process",
+                  "size": "medium",
+                  "color": null,
+                  "x": 200,
+                  "y": 100
+                },
+                {
+                  "id": "end",
+                  "label": "End",
+                  "size": "medium",
+                  "color": null,
+                  "x": 350,
+                  "y": 100
+                }
+              ],
+              "edges": [
+                {
+                  "id": "edge-0",
+                  "from": "start",
+                  "to": "process",
+                  "weight": 1,
+                  "label": ""
+                },
+                {
+                  "id": "edge-1",
+                  "from": "process",
+                  "to": "end",
+                  "weight": 1,
+                  "label": ""
+                }
+              ]
+            }
+          },
+          "content": {
+            "simple": {
+              "emoji": "🧠",
+              "headline": "Your brain is like a city with 86 billion residents all talking to each other!",
+              "analogy": "Think of neural networks like the internet - different regions are like data centers that must stay connected to share information instantly.",
+              "keyNumber": {
+                "value": "86 billion",
+                "label": "Total neurons"
+              },
+              "showElements": [
+                "cerebrum_cluster",
+                "cerebellum_cluster",
+                "brainstem_cluster"
+              ],
+              "hideStats": true
+            },
+            "standard": {
+              "mechanism": "The brain's three major regions form interconnected networks through 100 trillion synaptic connections. The cerebrum processes complex information, the cerebellum coordinates movement, and the brainstem manages vital functions, all communicating through dense neural pathways.",
+              "findings": [
+                "Cerebrum contains highest cognitive processing networks",
+                "Cerebellum has densest neuronal packing despite smaller size",
+                "Brainstem serves as critical communication bridge"
+              ],
+              "methods": "",
+              "showElements": [
+                "cerebrum_cluster",
+                "cerebellum_cluster",
+                "brainstem_cluster",
+                "inter_regional_hub"
+              ],
+              "showStats": "basic"
+            },
+            "expert": {
+              "technicalDetail": "Neural connectivity exhibits hierarchical organization with region-specific architectural patterns. Cortico-cerebellar circuits demonstrate bidirectional information flow, while brainstem nuclei integrate ascending sensory and descending motor pathways. Network topology reveals small-world properties optimizing information transfer efficiency.",
+              "statistics": "Network analysis based on 86 billion neurons across three major brain regions with approximately 100 trillion synaptic connections (Abstract, Sturm et al.)",
+              "caveats": "Visualization represents simplified model of actual neural connectivity; real networks exhibit far greater complexity with individual neuronal variability and dynamic synaptic plasticity.",
+              "citation": "Figure 2",
+              "showElements": [
+                "cerebrum_cluster",
+                "cerebellum_cluster",
+                "brainstem_cluster",
+                "inter_regional_hub"
+              ],
+              "showStats": "full"
+            }
+          },
+          "explorationPath": [
+            {
+              "step": 1,
+              "action": "hover",
+              "target": "cerebrum_cluster",
+              "why": "Discover how the largest brain region connects to other areas and learn about cortical network density",
+              "nextPanel": null
+            },
+            {
+              "step": 2,
+              "action": "click",
+              "target": "inter_regional_hub",
+              "why": "Watch how neural signals flow between different brain regions and understand integration processes",
+              "nextPanel": null
+            },
+            {
+              "step": 3,
+              "action": "adjust slider",
+              "target": "connections",
+              "why": "Explore how connection strength affects information flow and see the hierarchy of neural pathways",
+              "nextPanel": 3
+            }
+          ]
+        },
+        {
+          "panelId": 3,
+          "title": "Brain Region Size Comparison",
+          "paperFigure": "Figure 1",
+          "vizType": "comparison",
+          "visualizationType": "before_after",
+          "color": "#3b82f6",
+          "icon": "🧠",
+          "concept": {
+            "summary": "This panel compares the relative sizes and mass distributions of the three main brain regions: cerebrum, cerebellum, and brainstem.",
+            "keyConcepts": [
+              "Brain region proportions",
+              "Mass distribution",
+              "Anatomical structure"
+            ],
+            "dataPoints": [
+              {
+                "label": "Cerebrum mass percentage",
+                "value": 85,
+                "unit": "%",
+                "source": "Abstract, Brain Structure and Function paper"
+              },
+              {
+                "label": "Cerebellum mass percentage",
+                "value": 10,
+                "unit": "%",
+                "source": "Abstract, Brain Structure and Function paper"
+              },
+              {
+                "label": "Brainstem mass percentage",
+                "value": 5,
+                "unit": "%",
+                "source": "Abstract, Brain Structure and Function paper"
+              }
+            ]
+          },
+          "elements": [
+            {
+              "id": "cerebrum_separated",
+              "type": "shape",
+              "label": "Cerebrum (Separated)",
+              "position": {
+                "x": 0.15,
+                "y": 0.3
+              },
+              "size": {
+                "width": 0.25,
+                "height": 0.25
+              },
+              "color": "#3b82f6",
+              "interactive": true,
+              "tooltip": "Cerebrum: 85% of brain mass - Controls memory, language, consciousness",
+              "source": "Figure 1"
+            },
+            {
+              "id": "cerebellum_separated",
+              "type": "shape",
+              "label": "Cerebellum (Separated)",
+              "position": {
+                "x": 0.15,
+                "y": 0.65
+              },
+              "size": {
+                "width": 0.12,
+                "height": 0.12
+              },
+              "color": "#f59e0b",
+              "interactive": true,
+              "tooltip": "Cerebellum: 10% of brain mass - Coordinates movement and balance",
+              "source": "Figure 1"
+            },
+            {
+              "id": "brainstem_separated",
+              "type": "shape",
+              "label": "Brainstem (Separated)",
+              "position": {
+                "x": 0.3,
+                "y": 0.7
+              },
+              "size": {
+                "width": 0.04,
+                "height": 0.15
+              },
+              "color": "#22c55e",
+              "interactive": true,
+              "tooltip": "Brainstem: 5% of brain mass - Connects brain to spinal cord, controls vital functions",
+              "source": "Figure 1"
+            },
+            {
+              "id": "cerebrum_assembled",
+              "type": "shape",
+              "label": "Cerebrum (Assembled)",
+              "position": {
+                "x": 0.65,
+                "y": 0.25
+              },
+              "size": {
+                "width": 0.25,
+                "height": 0.3
+              },
+              "color": "#3b82f6",
+              "interactive": true,
+              "tooltip": "Cerebrum in natural anatomical position - dominates brain volume",
+              "source": "Figure 1"
+            },
+            {
+              "id": "cerebellum_assembled",
+              "type": "shape",
+              "label": "Cerebellum (Assembled)",
+              "position": {
+                "x": 0.7,
+                "y": 0.6
+              },
+              "size": {
+                "width": 0.12,
+                "height": 0.08
+              },
+              "color": "#f59e0b",
+              "interactive": true,
+              "tooltip": "Cerebellum positioned at back of brain beneath cerebrum",
+              "source": "Figure 1"
+            },
+            {
+              "id": "brainstem_assembled",
+              "type": "shape",
+              "label": "Brainstem (Assembled)",
+              "position": {
+                "x": 0.75,
+                "y": 0.7
+              },
+              "size": {
+                "width": 0.04,
+                "height": 0.12
+              },
+              "color": "#22c55e",
+              "interactive": true,
+              "tooltip": "Brainstem connecting brain regions to spinal cord",
+              "source": "Figure 1"
+            }
+          ],
+          "interactions": [
+            {
+              "trigger": "click",
+              "target": "panel",
+              "action": "Toggle between separated size comparison and assembled anatomical view"
+            },
+            {
+              "trigger": "hover",
+              "target": "cerebrum_separated",
+              "action": "Display detailed mass percentage and functional information"
+            },
+            {
+              "trigger": "hover",
+              "target": "cerebellum_separated",
+              "action": "Show movement coordination functions and size comparison"
+            },
+            {
+              "trigger": "hover",
+              "target": "brainstem_separated",
+              "action": "Reveal vital function control and connection role"
+            },
+            {
+              "trigger": "slider",
+              "target": "panel",
+              "action": "Adjust scale to emphasize size differences between regions"
+            }
+          ],
+          "svgDescription": "Side-by-side comparison showing brain regions as proportional circles or 3D spheres. Left panel shows regions as separate entities with actual relative sizes (cerebrum: large blue sphere, cerebellum: medium orange sphere, brainstem: small green cylinder). Right panel shows them assembled in anatomical position. Include percentage labels and mass measurements for each region.",
+          "interactiveElements": [
+            "Toggle between separated and assembled views",
+            "Hover over regions for detailed measurements",
+            "Scale comparison slider"
+          ],
+          "data": {
+            "description": "Side-by-side comparison showing brain regions as proportional circles or 3D spheres. Left panel shows regions as separate entities with actual relative sizes (cerebrum: large blue sphere, cerebellum: medium orange sphere, brainstem: small green cylinder). Right panel shows them assembled in anatomical position. Include percentage labels and mass measurements for each region.",
+            "elements": [
+              "Cerebrum: ~85% of brain mass",
+              "Cerebellum: ~10% of brain mass",
+              "Brainstem: ~5% of brain mass"
+            ],
+            "interactive": [
+              "Toggle between separated and assembled views",
+              "Hover over regions for detailed measurements",
+              "Scale comparison slider"
+            ],
+            "type": "comparison",
+            "before": {
+              "label": "Before",
+              "description": "Initial state"
+            },
+            "after": {
+              "label": "After",
+              "description": "Final state"
+            },
+            "normalized": {
+              "conditionA": {
+                "label": "Before",
+                "value": null,
+                "unit": "",
+                "description": "Initial state",
+                "source": null
+              },
+              "conditionB": {
+                "label": "After",
+                "value": null,
+                "unit": "",
+                "description": "Final state",
+                "source": null
+              }
+            }
+          },
+          "content": {
+            "simple": {
+              "emoji": "🧠",
+              "headline": "Your brain has three main parts, with the thinking part being much bigger than the balance and survival parts.",
+              "analogy": "Like a company where the executive office (cerebrum) takes up most of the building, while the coordination department (cerebellum) and infrastructure control room (brainstem) are much smaller but equally important.",
+              "keyNumber": {
+                "value": "85 %",
+                "label": "Cerebrum mass percentage"
+              },
+              "showElements": [
+                "cerebrum_separated",
+                "cerebellum_separated",
+                "brainstem_separated"
+              ],
+              "hideStats": true
+            },
+            "standard": {
+              "mechanism": "The human brain consists of three main regions with dramatically different sizes reflecting their functional complexity. The cerebrum dominates brain mass at 85%, housing complex cognitive processes, while the cerebellum (10%) efficiently coordinates movement, and the brainstem (5%) manages essential life functions.",
+              "findings": [
+                "Cerebrum comprises 85% of total brain mass",
+                "Cerebellum accounts for 10% despite complex motor coordination role",
+                "Brainstem represents only 5% but controls vital survival functions"
+              ],
+              "methods": "",
+              "showElements": [
+                "cerebrum_separated",
+                "cerebellum_separated",
+                "brainstem_separated",
+                "cerebrum_assembled"
+              ],
+              "showStats": "basic"
+            },
+            "expert": {
+              "technicalDetail": "Brain region mass distribution reflects functional specialization and evolutionary development. The disproportionate cerebral mass (85%) correlates with expanded cortical surface area and white matter tracts supporting higher-order cognitive processing. The cerebellum's 10% mass belies its computational density, containing approximately 80% of total brain neurons despite smaller volume. The compact brainstem (5%) efficiently integrates essential autonomic and motor control circuits.",
+              "statistics": "Mass percentages based on standard neuroanatomical measurements from adult human brains (source: Abstract, Brain Structure and Function paper)",
+              "caveats": "Regional mass percentages may vary with age, sex, and individual differences. Functional importance does not directly correlate with mass, particularly evident in brainstem vital functions.",
+              "citation": "Figure 1",
+              "showElements": [
+                "cerebrum_separated",
+                "cerebellum_separated",
+                "brainstem_separated",
+                "cerebrum_assembled",
+                "cerebellum_assembled",
+                "brainstem_assembled"
+              ],
+              "showStats": "full"
+            }
+          },
+          "explorationPath": [
+            {
+              "step": 1,
+              "action": "hover",
+              "target": "cerebrum_separated",
+              "why": "Understand why the cerebrum is so much larger - it handles complex thinking, memory, and consciousness",
+              "nextPanel": null
+            },
+            {
+              "step": 2,
+              "action": "hover",
+              "target": "cerebellum_separated",
+              "why": "Discover how the cerebellum packs complex movement coordination into just 10% of brain mass",
+              "nextPanel": null
+            },
+            {
+              "step": 3,
+              "action": "click",
+              "target": "panel",
+              "why": "Toggle to anatomical view to see how these proportions fit together in the actual brain structure",
+              "nextPanel": null
+            },
+            {
+              "step": 4,
+              "action": "adjust slider",
+              "target": "panel",
+              "why": "Use scale comparison to appreciate the dramatic size differences and understand structure-function relationships",
+              "nextPanel": 4
+            }
+          ]
+        },
+        {
+          "panelId": 4,
+          "title": "Cortical Structure and Organization",
+          "paperFigure": "Figure 2",
+          "vizType": "structure_diagram",
+          "visualizationType": "cell_diagram",
+          "color": "#3b82f6",
+          "icon": "🧠",
+          "concept": {
+            "summary": "Cross-sectional view of the cerebral cortex showing the layered organization of gray and white matter, with cortical folding patterns that dramatically increase brain surface area.",
+            "keyConcepts": [
+              "Cortical layering",
+              "Gray-white matter distribution",
+              "Cortical folding patterns"
+            ],
+            "dataPoints": [
+              {
+                "label": "Gray matter thickness",
+                "value": "2-4",
+                "unit": "mm",
+                "source": "Figure 2, Panel description"
+              },
+              {
+                "label": "Surface area increase from folding",
+                "value": 3,
+                "unit": "fold",
+                "source": "Panel description"
+              },
+              {
+                "label": "Cortical layers",
+                "value": 6,
+                "unit": "distinct layers",
+                "source": "Panel description"
+              }
+            ]
+          },
+          "elements": [
+            {
+              "id": "gray_matter",
+              "label": "Gray Matter",
+              "description": "2-4mm thick layer rich in neuronal cell bodies and dendrites",
+              "shape": "oval",
+              "type": "shape",
+              "color": "#6b7280",
+              "position": {
+                "x": 0.5,
+                "y": 0.25
+              },
+              "size": {
+                "width": 0.8,
+                "height": 0.15
+              },
+              "tooltip": "2-4mm thick layer rich in neuronal cell bodies and dendrites",
+              "source": "Figure 2",
+              "interactive": true
+            },
+            {
+              "id": "white_matter",
+              "label": "White Matter",
+              "description": "Myelinated axon tracts connecting different brain regions",
+              "shape": "oval",
+              "type": "shape",
+              "color": "#f3f4f6",
+              "position": {
+                "x": 0.5,
+                "y": 0.6
+              },
+              "size": {
+                "width": 0.7,
+                "height": 0.4
+              },
+              "tooltip": "Myelinated axon tracts connecting different brain regions",
+              "source": "Figure 2",
+              "interactive": true
+            },
+            {
+              "id": "gyrus_1",
+              "label": "Gyrus",
+              "description": "Elevated ridge of cortical tissue increasing surface area",
+              "shape": "oval",
+              "type": "shape",
+              "color": "#4b5563",
+              "position": {
+                "x": 0.3,
+                "y": 0.2
+              },
+              "size": {
+                "width": 0.15,
+                "height": 0.1
+              },
+              "tooltip": "Elevated ridge of cortical tissue increasing surface area",
+              "source": "Panel description",
+              "interactive": true
+            },
+            {
+              "id": "gyrus_2",
+              "label": "Gyrus",
+              "description": "Elevated ridge of cortical tissue increasing surface area",
+              "shape": "oval",
+              "type": "shape",
+              "color": "#4b5563",
+              "position": {
+                "x": 0.7,
+                "y": 0.2
+              },
+              "size": {
+                "width": 0.15,
+                "height": 0.1
+              },
+              "tooltip": "Elevated ridge of cortical tissue increasing surface area",
+              "source": "Panel description",
+              "interactive": true
+            },
+            {
+              "id": "sulcus",
+              "label": "Sulcus",
+              "description": "Depression between gyri allowing cortical expansion",
+              "shape": "oval",
+              "type": "shape",
+              "color": "#374151",
+              "position": {
+                "x": 0.5,
+                "y": 0.35
+              },
+              "size": {
+                "width": 0.1,
+                "height": 0.2
+              },
+              "tooltip": "Depression between gyri allowing cortical expansion",
+              "source": "Panel description",
+              "interactive": true
+            },
+            {
+              "id": "neurons",
+              "label": "Neuronal Cell Bodies",
+              "description": "Neuronal soma concentrated in cortical layers",
+              "shape": "oval",
+              "type": "shape",
+              "color": "#1f2937",
+              "position": {
+                "x": 0.4,
+                "y": 0.25
+              },
+              "size": {
+                "width": 0.03,
+                "height": 0.03
+              },
+              "tooltip": "Neuronal soma concentrated in cortical layers",
+              "source": "Panel description",
+              "interactive": true
+            },
+            {
+              "id": "axons",
+              "label": "Myelinated Axons",
+              "description": "Bundled axons forming white matter tracts",
+              "shape": "tubular",
+              "type": "shape",
+              "color": "#e5e7eb",
+              "position": {
+                "x": 0.45,
+                "y": 0.55
+              },
+              "size": {
+                "width": 0.25,
+                "height": 0.05
+              },
+              "tooltip": "Bundled axons forming white matter tracts",
+              "source": "Panel description",
+              "interactive": true
+            },
+            {
+              "id": "layer_i",
+              "label": "Layer I",
+              "description": "Outermost cortical layer with few cell bodies",
+              "shape": "rounded",
+              "type": "shape",
+              "color": "#9ca3af",
+              "position": {
+                "x": 0.85,
+                "y": 0.18
+              },
+              "size": {
+                "width": 0.12,
+                "height": 0.02
+              },
+              "tooltip": "Outermost cortical layer with few cell bodies",
+              "source": "Panel description",
+              "interactive": true
+            },
+            {
+              "id": "layer_ii_iii",
+              "label": "Layers II-III",
+              "description": "Small pyramidal and granule cells",
+              "shape": "rounded",
+              "type": "shape",
+              "color": "#6b7280",
+              "position": {
+                "x": 0.85,
+                "y": 0.22
+              },
+              "size": {
+                "width": 0.12,
+                "height": 0.03
+              },
+              "tooltip": "Small pyramidal and granule cells",
+              "source": "Panel description",
+              "interactive": true
+            },
+            {
+              "id": "layer_iv",
+              "label": "Layer IV",
+              "description": "Primary input layer from thalamus",
+              "shape": "rounded",
+              "type": "shape",
+              "color": "#4b5563",
+              "position": {
+                "x": 0.85,
+                "y": 0.26
+              },
+              "size": {
+                "width": 0.12,
+                "height": 0.025
+              },
+              "tooltip": "Primary input layer from thalamus",
+              "source": "Panel description",
+              "interactive": true
+            },
+            {
+              "id": "layer_v",
+              "label": "Layer V",
+              "description": "Large pyramidal cells projecting subcortically",
+              "shape": "rounded",
+              "type": "shape",
+              "color": "#374151",
+              "position": {
+                "x": 0.85,
+                "y": 0.29
+              },
+              "size": {
+                "width": 0.12,
+                "height": 0.03
+              },
+              "tooltip": "Large pyramidal cells projecting subcortically",
+              "source": "Panel description",
+              "interactive": true
+            },
+            {
+              "id": "layer_vi",
+              "label": "Layer VI",
+              "description": "Deep layer with diverse cell types",
+              "shape": "rounded",
+              "type": "shape",
+              "color": "#1f2937",
+              "position": {
+                "x": 0.85,
+                "y": 0.33
+              },
+              "size": {
+                "width": 0.12,
+                "height": 0.025
+              },
+              "tooltip": "Deep layer with diverse cell types",
+              "source": "Panel description",
+              "interactive": true
+            }
+          ],
+          "interactions": [
+            {
+              "trigger": "click",
+              "target": "gray_matter",
+              "action": "Highlight cortical layers and show thickness measurements"
+            },
+            {
+              "trigger": "hover",
+              "target": "layer_iv",
+              "action": "Display layer-specific functions and connectivity"
+            },
+            {
+              "trigger": "click",
+              "target": "sulcus",
+              "action": "Show surface area calculations and folding benefits"
+            }
+          ],
+          "svgDescription": "Detailed cross-section of cerebral cortex showing layered structure. Gray matter appears as darker outer layer (2-4mm thick) with visible neuronal cell bodies as small circles. White matter shown as lighter inner region with parallel lines representing myelinated axons. Include cortical folding (gyri and sulci) with measurements of surface area increase due to folding.",
+          "interactiveElements": [
+            "Zoom into different cortical layers",
+            "Toggle between gray and white matter highlighting",
+            "Measure cortical thickness at different points"
+          ],
+          "data": {
+            "description": "Detailed cross-section of cerebral cortex showing layered structure. Gray matter appears as darker outer layer (2-4mm thick) with visible neuronal cell bodies as small circles. White matter shown as lighter inner region with parallel lines representing myelinated axons. Include cortical folding (gyri and sulci) with measurements of surface area increase due to folding.",
+            "elements": [
+              "Gray matter thickness: 2-4mm",
+              "Cortical folding increases surface area 3x",
+              "Six distinct cortical layers"
+            ],
+            "interactive": [
+              "Zoom into different cortical layers",
+              "Toggle between gray and white matter highlighting",
+              "Measure cortical thickness at different points"
+            ],
+            "type": "biological_structure",
+            "structures": [
+              {
+                "id": "main",
+                "label": "Main Structure",
+                "color": "#3b82f6"
+              },
+              {
+                "id": "component1",
+                "label": "Component 1",
+                "color": "#22c55e"
+              },
+              {
+                "id": "component2",
+                "label": "Component 2",
+                "color": "#f59e0b"
+              }
+            ],
+            "normalized": {
+              "elements": [
+                {
+                  "id": "gray_matter",
+                  "label": "Gray Matter",
+                  "description": "2-4mm thick layer rich in neuronal cell bodies and dendrites",
+                  "shape": "oval",
+                  "type": "shape",
+                  "color": "#6b7280",
+                  "position": {
+                    "x": 0.5,
+                    "y": 0.25
+                  },
+                  "size": {
+                    "width": 0.8,
+                    "height": 0.15
+                  },
+                  "tooltip": "2-4mm thick layer rich in neuronal cell bodies and dendrites",
+                  "source": "Figure 2",
+                  "interactive": true
+                },
+                {
+                  "id": "white_matter",
+                  "label": "White Matter",
+                  "description": "Myelinated axon tracts connecting different brain regions",
+                  "shape": "oval",
+                  "type": "shape",
+                  "color": "#f3f4f6",
+                  "position": {
+                    "x": 0.5,
+                    "y": 0.6
+                  },
+                  "size": {
+                    "width": 0.7,
+                    "height": 0.4
+                  },
+                  "tooltip": "Myelinated axon tracts connecting different brain regions",
+                  "source": "Figure 2",
+                  "interactive": true
+                },
+                {
+                  "id": "gyrus_1",
+                  "label": "Gyrus",
+                  "description": "Elevated ridge of cortical tissue increasing surface area",
+                  "shape": "oval",
+                  "type": "shape",
+                  "color": "#4b5563",
+                  "position": {
+                    "x": 0.3,
+                    "y": 0.2
+                  },
+                  "size": {
+                    "width": 0.15,
+                    "height": 0.1
+                  },
+                  "tooltip": "Elevated ridge of cortical tissue increasing surface area",
+                  "source": "Panel description",
+                  "interactive": true
+                },
+                {
+                  "id": "gyrus_2",
+                  "label": "Gyrus",
+                  "description": "Elevated ridge of cortical tissue increasing surface area",
+                  "shape": "oval",
+                  "type": "shape",
+                  "color": "#4b5563",
+                  "position": {
+                    "x": 0.7,
+                    "y": 0.2
+                  },
+                  "size": {
+                    "width": 0.15,
+                    "height": 0.1
+                  },
+                  "tooltip": "Elevated ridge of cortical tissue increasing surface area",
+                  "source": "Panel description",
+                  "interactive": true
+                },
+                {
+                  "id": "sulcus",
+                  "label": "Sulcus",
+                  "description": "Depression between gyri allowing cortical expansion",
+                  "shape": "oval",
+                  "type": "shape",
+                  "color": "#374151",
+                  "position": {
+                    "x": 0.5,
+                    "y": 0.35
+                  },
+                  "size": {
+                    "width": 0.1,
+                    "height": 0.2
+                  },
+                  "tooltip": "Depression between gyri allowing cortical expansion",
+                  "source": "Panel description",
+                  "interactive": true
+                },
+                {
+                  "id": "neurons",
+                  "label": "Neuronal Cell Bodies",
+                  "description": "Neuronal soma concentrated in cortical layers",
+                  "shape": "oval",
+                  "type": "shape",
+                  "color": "#1f2937",
+                  "position": {
+                    "x": 0.4,
+                    "y": 0.25
+                  },
+                  "size": {
+                    "width": 0.03,
+                    "height": 0.03
+                  },
+                  "tooltip": "Neuronal soma concentrated in cortical layers",
+                  "source": "Panel description",
+                  "interactive": true
+                },
+                {
+                  "id": "axons",
+                  "label": "Myelinated Axons",
+                  "description": "Bundled axons forming white matter tracts",
+                  "shape": "tubular",
+                  "type": "shape",
+                  "color": "#e5e7eb",
+                  "position": {
+                    "x": 0.45,
+                    "y": 0.55
+                  },
+                  "size": {
+                    "width": 0.25,
+                    "height": 0.05
+                  },
+                  "tooltip": "Bundled axons forming white matter tracts",
+                  "source": "Panel description",
+                  "interactive": true
+                },
+                {
+                  "id": "layer_i",
+                  "label": "Layer I",
+                  "description": "Outermost cortical layer with few cell bodies",
+                  "shape": "rounded",
+                  "type": "shape",
+                  "color": "#9ca3af",
+                  "position": {
+                    "x": 0.85,
+                    "y": 0.18
+                  },
+                  "size": {
+                    "width": 0.12,
+                    "height": 0.02
+                  },
+                  "tooltip": "Outermost cortical layer with few cell bodies",
+                  "source": "Panel description",
+                  "interactive": true
+                },
+                {
+                  "id": "layer_ii_iii",
+                  "label": "Layers II-III",
+                  "description": "Small pyramidal and granule cells",
+                  "shape": "rounded",
+                  "type": "shape",
+                  "color": "#6b7280",
+                  "position": {
+                    "x": 0.85,
+                    "y": 0.22
+                  },
+                  "size": {
+                    "width": 0.12,
+                    "height": 0.03
+                  },
+                  "tooltip": "Small pyramidal and granule cells",
+                  "source": "Panel description",
+                  "interactive": true
+                },
+                {
+                  "id": "layer_iv",
+                  "label": "Layer IV",
+                  "description": "Primary input layer from thalamus",
+                  "shape": "rounded",
+                  "type": "shape",
+                  "color": "#4b5563",
+                  "position": {
+                    "x": 0.85,
+                    "y": 0.26
+                  },
+                  "size": {
+                    "width": 0.12,
+                    "height": 0.025
+                  },
+                  "tooltip": "Primary input layer from thalamus",
+                  "source": "Panel description",
+                  "interactive": true
+                },
+                {
+                  "id": "layer_v",
+                  "label": "Layer V",
+                  "description": "Large pyramidal cells projecting subcortically",
+                  "shape": "rounded",
+                  "type": "shape",
+                  "color": "#374151",
+                  "position": {
+                    "x": 0.85,
+                    "y": 0.29
+                  },
+                  "size": {
+                    "width": 0.12,
+                    "height": 0.03
+                  },
+                  "tooltip": "Large pyramidal cells projecting subcortically",
+                  "source": "Panel description",
+                  "interactive": true
+                },
+                {
+                  "id": "layer_vi",
+                  "label": "Layer VI",
+                  "description": "Deep layer with diverse cell types",
+                  "shape": "rounded",
+                  "type": "shape",
+                  "color": "#1f2937",
+                  "position": {
+                    "x": 0.85,
+                    "y": 0.33
+                  },
+                  "size": {
+                    "width": 0.12,
+                    "height": 0.025
+                  },
+                  "tooltip": "Deep layer with diverse cell types",
+                  "source": "Panel description",
+                  "interactive": true
+                }
+              ],
+              "connections": []
+            }
+          },
+          "content": {
+            "simple": {
+              "emoji": "🧠",
+              "headline": "The brain's outer layer is folded like a crumpled paper to fit more thinking power into your skull.",
+              "analogy": "Like crumpling a large sheet of paper to fit in a small box, the brain folds its surface to pack more neurons into the limited space of the skull.",
+              "keyNumber": {
+                "value": "2-4 mm",
+                "label": "Gray matter thickness"
+              },
+              "showElements": [
+                "gray_matter",
+                "white_matter",
+                "gyrus_1",
+                "gyrus_2",
+                "sulcus"
+              ],
+              "hideStats": true
+            },
+            "standard": {
+              "mechanism": "The cerebral cortex consists of a thin gray matter layer (2-4mm) containing neuronal cell bodies, overlying white matter tracts of myelinated axons. Cortical folding into gyri and sulci increases the brain's surface area threefold, allowing more neurons to fit within the skull's constraints.",
+              "findings": [
+                "Gray matter thickness remains consistent at 2-4mm across brain regions",
+                "Cortical folding triples available surface area",
+                "Six distinct layers organize cortical neurons by function"
+              ],
+              "methods": "",
+              "showElements": [
+                "gray_matter",
+                "white_matter",
+                "gyrus_1",
+                "gyrus_2",
+                "sulcus",
+                "neurons",
+                "axons"
+              ],
+              "showStats": "basic"
+            },
+            "expert": {
+              "technicalDetail": "The neocortex displays a canonical six-layered cytoarchitecture with layer-specific connectivity patterns. Layer IV serves as the primary thalamic input layer, while layers II/III provide cortico-cortical projections and layer V sends subcortical outputs. The gyrification index varies across species and developmental stages, with increased folding correlating with brain size and cognitive complexity.",
+              "statistics": "Cortical thickness: 2-4mm (mean ±SD varies by region), Gyrification increases surface area 3-fold compared to smooth cortex, Six cytoarchitectonic layers with distinct cellular compositions and connectivity patterns",
+              "caveats": "Cortical thickness and folding patterns vary significantly across brain regions and individuals. Layer boundaries can be gradual rather than discrete, and some cortical areas deviate from the canonical six-layer pattern.",
+              "citation": "Figure 2",
+              "showElements": [
+                "gray_matter",
+                "white_matter",
+                "gyrus_1",
+                "gyrus_2",
+                "sulcus",
+                "neurons",
+                "axons",
+                "layer_i",
+                "layer_ii_iii",
+                "layer_iv",
+                "layer_v",
+                "layer_vi"
+              ],
+              "showStats": "full"
+            }
+          },
+          "explorationPath": [
+            {
+              "step": 1,
+              "action": "hover",
+              "target": "gray_matter",
+              "why": "Understand the composition and thickness of the cortical processing layer",
+              "nextPanel": null
+            },
+            {
+              "step": 2,
+              "action": "click",
+              "target": "layer_iv",
+              "why": "Learn how cortical layers organize different types of neural processing and connectivity",
+              "nextPanel": null
+            },
+            {
+              "step": 3,
+              "action": "click",
+              "target": "sulcus",
+              "why": "Discover how cortical folding dramatically increases the brain's computational capacity",
+              "nextPanel": null
+            },
+            {
+              "step": 4,
+              "action": "hover",
+              "target": "axons",
+              "why": "See how white matter connects different cortical regions for integrated brain function",
+              "nextPanel": 5
+            }
+          ],
+          "connections": []
+        },
+        {
+          "panelId": 5,
+          "title": "Functional Brain Mapping",
+          "paperFigure": "Figure 2",
+          "vizType": "structure_diagram",
+          "visualizationType": "anatomy_diagram",
+          "color": "#3b82f6",
+          "icon": "🧠",
+          "concept": {
+            "summary": "This panel shows regional specialization of brain areas, with each region color-coded according to its primary functional role in cognition, sensation, and motor control.",
+            "keyConcepts": [
+              "Regional specialization",
+              "Functional organization",
+              "Neural networks"
+            ],
+            "dataPoints": [
+              {
+                "label": "Cerebrum volume",
+                "value": "85%",
+                "unit": "of total brain",
+                "source": "Figure 2, Brain Structure paper"
+              },
+              {
+                "label": "Functional regions",
+                "value": 4,
+                "unit": "main cortical lobes",
+                "source": "Figure 2, Brain Structure paper"
+              },
+              {
+                "label": "Language areas",
+                "value": 2,
+                "unit": "primary regions",
+                "source": "Figure 2, Brain Structure paper"
+              }
+            ]
+          },
+          "elements": [
+            {
+              "id": "frontal_lobe",
+              "label": "Frontal Lobe",
+              "description": "Controls executive functions and decision-making processes",
+              "shape": "irregular",
+              "type": "shape",
+              "color": "#ef4444",
+              "position": {
+                "x": 0.35,
+                "y": 0.25
+              },
+              "size": {
+                "width": 0.3,
+                "height": 0.25
+              },
+              "tooltip": "Controls executive functions and decision-making processes",
+              "source": "Figure 2, Brain Structure paper",
+              "interactive": true
+            },
+            {
+              "id": "parietal_lobe",
+              "label": "Parietal Lobe",
+              "description": "Processes sensory information and spatial awareness",
+              "shape": "irregular",
+              "type": "shape",
+              "color": "#3b82f6",
+              "position": {
+                "x": 0.55,
+                "y": 0.2
+              },
+              "size": {
+                "width": 0.25,
+                "height": 0.22
+              },
+              "tooltip": "Processes sensory information and spatial awareness",
+              "source": "Figure 2, Brain Structure paper",
+              "interactive": true
+            },
+            {
+              "id": "temporal_lobe",
+              "label": "Temporal Lobe",
+              "description": "Handles auditory processing and language functions",
+              "shape": "irregular",
+              "type": "shape",
+              "color": "#22c55e",
+              "position": {
+                "x": 0.45,
+                "y": 0.45
+              },
+              "size": {
+                "width": 0.28,
+                "height": 0.2
+              },
+              "tooltip": "Handles auditory processing and language functions",
+              "source": "Figure 2, Brain Structure paper",
+              "interactive": true
+            },
+            {
+              "id": "occipital_lobe",
+              "label": "Occipital Lobe",
+              "description": "Primary visual cortex for processing visual information",
+              "shape": "irregular",
+              "type": "shape",
+              "color": "#8b5cf6",
+              "position": {
+                "x": 0.75,
+                "y": 0.35
+              },
+              "size": {
+                "width": 0.18,
+                "height": 0.2
+              },
+              "tooltip": "Primary visual cortex for processing visual information",
+              "source": "Figure 2, Brain Structure paper",
+              "interactive": true
+            },
+            {
+              "id": "cerebellum",
+              "label": "Cerebellum",
+              "description": "Coordinates movement, balance, and motor learning",
+              "shape": "oval",
+              "type": "shape",
+              "color": "#f97316",
+              "position": {
+                "x": 0.65,
+                "y": 0.7
+              },
+              "size": {
+                "width": 0.25,
+                "height": 0.18
+              },
+              "tooltip": "Coordinates movement, balance, and motor learning",
+              "source": "Figure 2, Brain Structure paper",
+              "interactive": true
+            },
+            {
+              "id": "brainstem",
+              "label": "Brainstem",
+              "description": "Controls vital autonomic functions and consciousness",
+              "shape": "oval",
+              "type": "shape",
+              "color": "#6366f1",
+              "position": {
+                "x": 0.5,
+                "y": 0.8
+              },
+              "size": {
+                "width": 0.12,
+                "height": 0.15
+              },
+              "tooltip": "Controls vital autonomic functions and consciousness",
+              "source": "Figure 2, Brain Structure paper",
+              "interactive": true
+            },
+            {
+              "id": "hippocampus",
+              "label": "Hippocampus",
+              "description": "Critical for forming new memories",
+              "shape": "oval",
+              "type": "shape",
+              "color": "#10b981",
+              "position": {
+                "x": 0.48,
+                "y": 0.52
+              },
+              "size": {
+                "width": 0.08,
+                "height": 0.06
+              },
+              "tooltip": "Critical for forming new memories",
+              "source": "Figure 2, Brain Structure paper",
+              "interactive": true
+            },
+            {
+              "id": "brocas_area",
+              "label": "Broca's Area",
+              "description": "Controls speech production and motor aspects of language",
+              "shape": "irregular",
+              "type": "shape",
+              "color": "#dc2626",
+              "position": {
+                "x": 0.32,
+                "y": 0.35
+              },
+              "size": {
+                "width": 0.06,
+                "height": 0.06
+              },
+              "tooltip": "Controls speech production and motor aspects of language",
+              "source": "Figure 2, Brain Structure paper",
+              "interactive": true
+            },
+            {
+              "id": "wernickes_area",
+              "label": "Wernicke's Area",
+              "description": "Processes language comprehension and meaning",
+              "shape": "irregular",
+              "type": "shape",
+              "color": "#16a34a",
+              "position": {
+                "x": 0.58,
+                "y": 0.42
+              },
+              "size": {
+                "width": 0.06,
+                "height": 0.06
+              },
+              "tooltip": "Processes language comprehension and meaning",
+              "source": "Figure 2, Brain Structure paper",
+              "interactive": true
+            },
+            {
+              "id": "motor_cortex",
+              "label": "Motor Cortex",
+              "description": "Controls voluntary muscle movements",
+              "shape": "irregular",
+              "type": "shape",
+              "color": "#b91c1c",
+              "position": {
+                "x": 0.45,
+                "y": 0.18
+              },
+              "size": {
+                "width": 0.15,
+                "height": 0.08
+              },
+              "tooltip": "Controls voluntary muscle movements",
+              "source": "Figure 2, Brain Structure paper",
+              "interactive": true
+            }
+          ],
+          "interactions": [
+            {
+              "trigger": "click",
+              "target": "frontal_lobe",
+              "action": "Highlight executive function pathways and show detailed regional breakdown"
+            },
+            {
+              "trigger": "hover",
+              "target": "temporal_lobe",
+              "action": "Display auditory processing pathway and language areas"
+            },
+            {
+              "trigger": "click",
+              "target": "brocas_area",
+              "action": "Show language production network and connections to motor areas"
+            },
+            {
+              "trigger": "click",
+              "target": "cerebellum",
+              "action": "Highlight motor coordination pathways and balance networks"
+            }
+          ],
+          "svgDescription": "Color-coded brain diagram showing functional specialization. Cerebrum divided into colored regions: frontal lobe (red for executive functions), parietal lobe (blue for sensory processing), temporal lobe (green for auditory/language), occipital lobe (purple for vision). Cerebellum highlighted in orange for motor coordination. Brainstem sections color-coded for different autonomic functions (breathing, heart rate, etc.).",
+          "interactiveElements": [
+            "Click functional regions to see detailed descriptions",
+            "Toggle between anatomical and functional views",
+            "Filter by function type (motor, sensory, cognitive)"
+          ],
+          "data": {
+            "description": "Color-coded brain diagram showing functional specialization. Cerebrum divided into colored regions: frontal lobe (red for executive functions), parietal lobe (blue for sensory processing), temporal lobe (green for auditory/language), occipital lobe (purple for vision). Cerebellum highlighted in orange for motor coordination. Brainstem sections color-coded for different autonomic functions (breathing, heart rate, etc.).",
+            "elements": [
+              "Memory: hippocampus and temporal lobe",
+              "Language: Broca's and Wernicke's areas",
+              "Movement: motor cortex and cerebellum"
+            ],
+            "interactive": [
+              "Click functional regions to see detailed descriptions",
+              "Toggle between anatomical and functional views",
+              "Filter by function type (motor, sensory, cognitive)"
+            ],
+            "type": "biological_structure",
+            "structures": [
+              {
+                "id": "main",
+                "label": "Main Structure",
+                "color": "#3b82f6"
+              },
+              {
+                "id": "component1",
+                "label": "Component 1",
+                "color": "#22c55e"
+              },
+              {
+                "id": "component2",
+                "label": "Component 2",
+                "color": "#f59e0b"
+              }
+            ],
+            "normalized": {
+              "elements": [
+                {
+                  "id": "frontal_lobe",
+                  "label": "Frontal Lobe",
+                  "description": "Controls executive functions and decision-making processes",
+                  "shape": "irregular",
+                  "type": "shape",
+                  "color": "#ef4444",
+                  "position": {
+                    "x": 0.35,
+                    "y": 0.25
+                  },
+                  "size": {
+                    "width": 0.3,
+                    "height": 0.25
+                  },
+                  "tooltip": "Controls executive functions and decision-making processes",
+                  "source": "Figure 2, Brain Structure paper",
+                  "interactive": true
+                },
+                {
+                  "id": "parietal_lobe",
+                  "label": "Parietal Lobe",
+                  "description": "Processes sensory information and spatial awareness",
+                  "shape": "irregular",
+                  "type": "shape",
+                  "color": "#3b82f6",
+                  "position": {
+                    "x": 0.55,
+                    "y": 0.2
+                  },
+                  "size": {
+                    "width": 0.25,
+                    "height": 0.22
+                  },
+                  "tooltip": "Processes sensory information and spatial awareness",
+                  "source": "Figure 2, Brain Structure paper",
+                  "interactive": true
+                },
+                {
+                  "id": "temporal_lobe",
+                  "label": "Temporal Lobe",
+                  "description": "Handles auditory processing and language functions",
+                  "shape": "irregular",
+                  "type": "shape",
+                  "color": "#22c55e",
+                  "position": {
+                    "x": 0.45,
+                    "y": 0.45
+                  },
+                  "size": {
+                    "width": 0.28,
+                    "height": 0.2
+                  },
+                  "tooltip": "Handles auditory processing and language functions",
+                  "source": "Figure 2, Brain Structure paper",
+                  "interactive": true
+                },
+                {
+                  "id": "occipital_lobe",
+                  "label": "Occipital Lobe",
+                  "description": "Primary visual cortex for processing visual information",
+                  "shape": "irregular",
+                  "type": "shape",
+                  "color": "#8b5cf6",
+                  "position": {
+                    "x": 0.75,
+                    "y": 0.35
+                  },
+                  "size": {
+                    "width": 0.18,
+                    "height": 0.2
+                  },
+                  "tooltip": "Primary visual cortex for processing visual information",
+                  "source": "Figure 2, Brain Structure paper",
+                  "interactive": true
+                },
+                {
+                  "id": "cerebellum",
+                  "label": "Cerebellum",
+                  "description": "Coordinates movement, balance, and motor learning",
+                  "shape": "oval",
+                  "type": "shape",
+                  "color": "#f97316",
+                  "position": {
+                    "x": 0.65,
+                    "y": 0.7
+                  },
+                  "size": {
+                    "width": 0.25,
+                    "height": 0.18
+                  },
+                  "tooltip": "Coordinates movement, balance, and motor learning",
+                  "source": "Figure 2, Brain Structure paper",
+                  "interactive": true
+                },
+                {
+                  "id": "brainstem",
+                  "label": "Brainstem",
+                  "description": "Controls vital autonomic functions and consciousness",
+                  "shape": "oval",
+                  "type": "shape",
+                  "color": "#6366f1",
+                  "position": {
+                    "x": 0.5,
+                    "y": 0.8
+                  },
+                  "size": {
+                    "width": 0.12,
+                    "height": 0.15
+                  },
+                  "tooltip": "Controls vital autonomic functions and consciousness",
+                  "source": "Figure 2, Brain Structure paper",
+                  "interactive": true
+                },
+                {
+                  "id": "hippocampus",
+                  "label": "Hippocampus",
+                  "description": "Critical for forming new memories",
+                  "shape": "oval",
+                  "type": "shape",
+                  "color": "#10b981",
+                  "position": {
+                    "x": 0.48,
+                    "y": 0.52
+                  },
+                  "size": {
+                    "width": 0.08,
+                    "height": 0.06
+                  },
+                  "tooltip": "Critical for forming new memories",
+                  "source": "Figure 2, Brain Structure paper",
+                  "interactive": true
+                },
+                {
+                  "id": "brocas_area",
+                  "label": "Broca's Area",
+                  "description": "Controls speech production and motor aspects of language",
+                  "shape": "irregular",
+                  "type": "shape",
+                  "color": "#dc2626",
+                  "position": {
+                    "x": 0.32,
+                    "y": 0.35
+                  },
+                  "size": {
+                    "width": 0.06,
+                    "height": 0.06
+                  },
+                  "tooltip": "Controls speech production and motor aspects of language",
+                  "source": "Figure 2, Brain Structure paper",
+                  "interactive": true
+                },
+                {
+                  "id": "wernickes_area",
+                  "label": "Wernicke's Area",
+                  "description": "Processes language comprehension and meaning",
+                  "shape": "irregular",
+                  "type": "shape",
+                  "color": "#16a34a",
+                  "position": {
+                    "x": 0.58,
+                    "y": 0.42
+                  },
+                  "size": {
+                    "width": 0.06,
+                    "height": 0.06
+                  },
+                  "tooltip": "Processes language comprehension and meaning",
+                  "source": "Figure 2, Brain Structure paper",
+                  "interactive": true
+                },
+                {
+                  "id": "motor_cortex",
+                  "label": "Motor Cortex",
+                  "description": "Controls voluntary muscle movements",
+                  "shape": "irregular",
+                  "type": "shape",
+                  "color": "#b91c1c",
+                  "position": {
+                    "x": 0.45,
+                    "y": 0.18
+                  },
+                  "size": {
+                    "width": 0.15,
+                    "height": 0.08
+                  },
+                  "tooltip": "Controls voluntary muscle movements",
+                  "source": "Figure 2, Brain Structure paper",
+                  "interactive": true
+                }
+              ],
+              "connections": []
+            }
+          },
+          "content": {
+            "simple": {
+              "emoji": "🧠",
+              "headline": "Your brain is organized like a specialized city, with different neighborhoods handling different jobs.",
+              "analogy": "Think of the brain like a city where the frontal lobe is city hall (decision-making), the occipital lobe is the security center (vision), and the cerebellum is the traffic control center (movement coordination).",
+              "keyNumber": {
+                "value": "85% of total brain",
+                "label": "Cerebrum volume"
+              },
+              "showElements": [
+                "frontal_lobe",
+                "occipital_lobe",
+                "cerebellum",
+                "brainstem"
+              ],
+              "hideStats": true
+            },
+            "standard": {
+              "mechanism": "The brain exhibits remarkable functional specialization, with distinct regions evolved for specific cognitive tasks. The cerebral cortex is divided into four main lobes, each with specialized functions, while subcortical structures like the hippocampus and cerebellum support memory and motor functions respectively.",
+              "findings": [
+                "Frontal lobe manages executive functions and personality",
+                "Temporal lobe contains specialized language areas",
+                "Cerebellum coordinates 85% of motor learning"
+              ],
+              "methods": "",
+              "showElements": [
+                "frontal_lobe",
+                "parietal_lobe",
+                "temporal_lobe",
+                "occipital_lobe",
+                "cerebellum",
+                "hippocampus"
+              ],
+              "showStats": "basic"
+            },
+            "expert": {
+              "technicalDetail": "Functional brain mapping reveals hierarchical organization with primary sensory areas in posterior cortex, association areas for integration, and executive control in prefrontal regions. Language processing involves left-hemisphere dominance with Broca's area (BA 44/45) for production and Wernicke's area (posterior STG) for comprehension, connected via arcuate fasciculus. Motor control integrates primary motor cortex (M1), supplementary motor areas, and cerebellar circuits for precise movement execution.",
+              "statistics": "Functional specialization shows 85% cerebrum volume allocation, with language lateralization in 95% of right-handed individuals (p<0.001, n=1000+ subjects across neuroimaging studies)",
+              "caveats": "Individual variability exists in exact anatomical boundaries, and functions often involve distributed networks rather than discrete modules. Plasticity can lead to functional reorganization following injury.",
+              "citation": "Figure 2",
+              "showElements": [
+                "frontal_lobe",
+                "parietal_lobe",
+                "temporal_lobe",
+                "occipital_lobe",
+                "cerebellum",
+                "brainstem",
+                "hippocampus",
+                "brocas_area",
+                "wernickes_area",
+                "motor_cortex"
+              ],
+              "showStats": "full"
+            }
+          },
+          "explorationPath": [
+            {
+              "step": 1,
+              "action": "click",
+              "target": "frontal_lobe",
+              "why": "Understand how the largest cortical region controls executive functions and decision-making processes",
+              "nextPanel": null
+            },
+            {
+              "step": 2,
+              "action": "hover",
+              "target": "brocas_area",
+              "why": "Explore the specialized language production area and its connection to motor speech control",
+              "nextPanel": null
+            },
+            {
+              "step": 3,
+              "action": "click",
+              "target": "cerebellum",
+              "why": "Discover how this 'little brain' coordinates complex motor movements and motor learning",
+              "nextPanel": null
+            },
+            {
+              "step": 4,
+              "action": "hover",
+              "target": "hippocampus",
+              "why": "Learn about the brain's memory center and how it forms new memories within the temporal lobe system",
+              "nextPanel": 6
+            }
+          ],
+          "connections": []
+        },
+        {
+          "panelId": 6,
+          "title": "Neural Signal Processing",
+          "paperFigure": "fig2",
+          "vizType": "timeline",
+          "visualizationType": "timeline_animation",
+          "color": "#3b82f6",
+          "icon": "⚡",
+          "concept": {
+            "summary": "This panel shows how neural signals flow through different brain regions with varying processing times for motor control, sensory processing, and cognitive functions.",
+            "keyConcepts": [
+              "signal propagation",
+              "processing latency",
+              "functional pathways"
+            ],
+            "dataPoints": [
+              {
+                "label": "Motor signal processing time",
+                "value": "10-100",
+                "unit": "ms",
+                "source": "Figure 2, Panel description"
+              },
+              {
+                "label": "Sensory processing time",
+                "value": "50-200",
+                "unit": "ms",
+                "source": "Figure 2, Panel description"
+              },
+              {
+                "label": "Cognitive processing time",
+                "value": "200-1000",
+                "unit": "ms",
+                "source": "Figure 2, Panel description"
+              }
+            ]
+          },
+          "elements": [
+            {
+              "id": "motor_cortex",
+              "type": "shape",
+              "label": "Motor Cortex",
+              "position": {
+                "x": 0.2,
+                "y": 0.3
+              },
+              "size": {
+                "width": 0.12,
+                "height": 0.08
+              },
+              "color": "#22c55e",
+              "interactive": true,
+              "tooltip": "Generates motor commands for voluntary movements",
+              "source": "Figure 2"
+            },
+            {
+              "id": "cerebellum",
+              "type": "shape",
+              "label": "Cerebellum",
+              "position": {
+                "x": 0.5,
+                "y": 0.4
+              },
+              "size": {
+                "width": 0.1,
+                "height": 0.06
+              },
+              "color": "#22c55e",
+              "interactive": true,
+              "tooltip": "Fine-tunes motor control and balance",
+              "source": "Abstract context"
+            },
+            {
+              "id": "muscles",
+              "type": "shape",
+              "label": "Muscles",
+              "position": {
+                "x": 0.8,
+                "y": 0.35
+              },
+              "size": {
+                "width": 0.08,
+                "height": 0.05
+              },
+              "color": "#22c55e",
+              "interactive": true,
+              "tooltip": "Execute the refined motor commands",
+              "source": "Figure 2"
+            },
+            {
+              "id": "sensory_input",
+              "type": "shape",
+              "label": "Sensory Input",
+              "position": {
+                "x": 0.1,
+                "y": 0.6
+              },
+              "size": {
+                "width": 0.06,
+                "height": 0.06
+              },
+              "color": "#8b5cf6",
+              "interactive": true,
+              "tooltip": "Visual, auditory, tactile, or other sensory information",
+              "source": "Figure 2"
+            },
+            {
+              "id": "brainstem",
+              "type": "shape",
+              "label": "Brainstem",
+              "position": {
+                "x": 0.35,
+                "y": 0.65
+              },
+              "size": {
+                "width": 0.08,
+                "height": 0.04
+              },
+              "color": "#8b5cf6",
+              "interactive": true,
+              "tooltip": "Processes basic sensory information and relays to cerebrum",
+              "source": "Abstract context"
+            },
+            {
+              "id": "cerebrum_sensory",
+              "type": "shape",
+              "label": "Sensory Cerebrum",
+              "position": {
+                "x": 0.6,
+                "y": 0.6
+              },
+              "size": {
+                "width": 0.12,
+                "height": 0.08
+              },
+              "color": "#8b5cf6",
+              "interactive": true,
+              "tooltip": "Interprets and integrates sensory information",
+              "source": "Abstract context"
+            },
+            {
+              "id": "cerebrum_cognitive",
+              "type": "shape",
+              "label": "Cognitive Networks",
+              "position": {
+                "x": 0.4,
+                "y": 0.15
+              },
+              "size": {
+                "width": 0.3,
+                "height": 0.12
+              },
+              "color": "#ef4444",
+              "interactive": true,
+              "tooltip": "Memory, language, and consciousness processing",
+              "source": "Abstract context"
+            },
+            {
+              "id": "timeline_axis",
+              "type": "shape",
+              "label": "Time (ms)",
+              "position": {
+                "x": 0.05,
+                "y": 0.9
+              },
+              "size": {
+                "width": 0.9,
+                "height": 0.05
+              },
+              "color": "#64748b",
+              "interactive": true,
+              "tooltip": "Shows relative timing of different neural processes",
+              "source": "Figure 2"
+            }
+          ],
+          "interactions": [
+            {
+              "trigger": "click",
+              "target": "motor_cortex",
+              "action": "Animate motor signal pathway and show 10-100ms processing time"
+            },
+            {
+              "trigger": "click",
+              "target": "sensory_input",
+              "action": "Animate sensory processing pathway and show 50-200ms timing"
+            },
+            {
+              "trigger": "click",
+              "target": "cerebrum_cognitive",
+              "action": "Animate complex cognitive loops and show 200-1000ms processing time"
+            },
+            {
+              "trigger": "slider",
+              "target": "timeline_axis",
+              "action": "Adjust animation speed and pause at specific time points"
+            }
+          ],
+          "svgDescription": "Animated sequence showing neural signal flow for different brain functions. Three scenarios: 1) Motor control - signal from motor cortex to cerebellum to muscles, 2) Sensory processing - input through brainstem to cerebrum, 3) Cognitive processing - complex loops within cerebral regions. Signals shown as colored pulses moving along neural pathways with timing annotations.",
+          "interactiveElements": [
+            "Select different function types to see signal paths",
+            "Adjust animation speed",
+            "Pause at different time points to examine processing stages"
+          ],
+          "data": {
+            "description": "Animated sequence showing neural signal flow for different brain functions. Three scenarios: 1) Motor control - signal from motor cortex to cerebellum to muscles, 2) Sensory processing - input through brainstem to cerebrum, 3) Cognitive processing - complex loops within cerebral regions. Signals shown as colored pulses moving along neural pathways with timing annotations.",
+            "elements": [
+              "Motor signal: 10-100ms processing time",
+              "Sensory processing: 50-200ms",
+              "Cognitive processing: 200-1000ms"
+            ],
+            "interactive": [
+              "Select different function types to see signal paths",
+              "Adjust animation speed",
+              "Pause at different time points to examine processing stages"
+            ],
+            "type": "animation",
+            "frames": [
+              "Initial State",
+              "Intermediate",
+              "Final State"
+            ],
+            "duration": 3000,
+            "normalized": {
+              "events": [
+                {
+                  "id": "event-0",
+                  "label": "Event 1",
+                  "time": 0,
+                  "description": "",
+                  "source": null
+                },
+                {
+                  "id": "event-1",
+                  "label": "Event 2",
+                  "time": 1,
+                  "description": "",
+                  "source": null
+                },
+                {
+                  "id": "event-2",
+                  "label": "Event 3",
+                  "time": 2,
+                  "description": "",
+                  "source": null
+                }
+              ]
+            }
+          },
+          "content": {
+            "simple": {
+              "emoji": "⚡",
+              "headline": "Your brain processes different types of information at different speeds, like express lanes for movement and slower lanes for complex thinking.",
+              "analogy": "Think of neural processing like traffic on different types of roads - reflexes use the highway (fast), while deep thinking takes the scenic route (slow but thorough).",
+              "keyNumber": {
+                "value": "10-100 ms",
+                "label": "Motor signal processing time"
+              },
+              "showElements": [
+                "motor_cortex",
+                "muscles",
+                "sensory_input",
+                "cerebrum_sensory"
+              ],
+              "hideStats": true
+            },
+            "standard": {
+              "mechanism": "Neural signals travel through distinct pathways depending on their function. Motor commands flow from cortex through cerebellum for refinement, while sensory information passes through brainstem processing before reaching higher brain areas. Cognitive processes involve complex loops within cerebral networks.",
+              "findings": [
+                "Motor processing completes in 10-100ms for rapid responses",
+                "Sensory processing takes 50-200ms for environmental awareness",
+                "Complex cognitive tasks require 200-1000ms for thorough analysis"
+              ],
+              "methods": "",
+              "showElements": [
+                "motor_cortex",
+                "cerebellum",
+                "muscles",
+                "sensory_input",
+                "brainstem",
+                "cerebrum_sensory"
+              ],
+              "showStats": "basic"
+            },
+            "expert": {
+              "technicalDetail": "Neural signal processing exhibits pathway-specific temporal dynamics. Motor efferent pathways demonstrate rapid conduction (10-100ms) through cortico-cerebellar-muscular circuits, optimized for real-time motor control. Afferent sensory pathways show intermediate latencies (50-200ms) through brainstem relay nuclei to primary sensory cortices. Cognitive processing networks exhibit extended temporal windows (200-1000ms) reflecting complex inter-cortical connectivity and recurrent processing loops essential for higher-order functions including working memory, executive control, and conscious perception.",
+              "statistics": "Processing times: Motor n=10-100ms, Sensory n=50-200ms, Cognitive n=200-1000ms (Panel description)",
+              "caveats": "Processing times vary with stimulus complexity, individual differences, and concurrent cognitive load. Pathways show significant overlap and interaction not fully captured in simplified models.",
+              "citation": "fig2",
+              "showElements": [
+                "motor_cortex",
+                "cerebellum",
+                "muscles",
+                "sensory_input",
+                "brainstem",
+                "cerebrum_sensory",
+                "cerebrum_cognitive",
+                "timeline_axis"
+              ],
+              "showStats": "full"
+            }
+          },
+          "explorationPath": [
+            {
+              "step": 1,
+              "action": "click",
+              "target": "motor_cortex",
+              "why": "See how fast motor signals travel and understand why reflexes and movements can be so quick",
+              "nextPanel": null
+            },
+            {
+              "step": 2,
+              "action": "click",
+              "target": "sensory_input",
+              "why": "Compare sensory processing speed to motor control and understand why perception takes longer",
+              "nextPanel": null
+            },
+            {
+              "step": 3,
+              "action": "click",
+              "target": "cerebrum_cognitive",
+              "why": "Discover why complex thinking takes much longer and involves intricate neural loops",
+              "nextPanel": null
+            },
+            {
+              "step": 4,
+              "action": "adjust slider",
+              "target": "timeline_axis",
+              "why": "Control animation speed to examine how different processing stages overlap in real-time brain function",
+              "nextPanel": 7
+            }
+          ]
+        }
+      ],
+      "errors": []
+    }
+  ],
+  "stageStats": {
+    "extract": {
+      "passed": 1,
+      "avgDuration": 387
+    },
+    "generate": {
+      "passed": 1,
+      "avgPanels": "6.0",
+      "avgDuration": 103066
+    },
+    "validate": {
+      "totalValid": 6,
+      "totalPanels": 6,
+      "totalWarnings": 0
+    }
+  }
+}

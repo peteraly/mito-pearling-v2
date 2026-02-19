@@ -1,0 +1,305 @@
+import { useState, useEffect } from "react"
+
+const FigureLink = ({ fig, title }) => (
+  <span style={{ 
+    color: '#6366f1', 
+    cursor: 'help',
+    borderBottom: '1px dashed #6366f1'
+  }} title={title}>
+    {fig}
+  </span>
+)
+
+const Term = ({ color, onClick, type, children, setHovered }) => (
+  <span 
+    onClick={onClick} 
+    onMouseEnter={() => setHovered && setHovered(type)}
+    onMouseLeave={() => setHovered && setHovered(null)}
+    style={{ 
+      color: color || '#3b82f6', 
+      fontWeight: '600', 
+      cursor: onClick ? 'pointer' : 'default', 
+      borderBottom: `2px solid ${color || '#3b82f6'}`,
+      padding: '0 2px',
+      borderRadius: '2px',
+      transition: 'all 0.2s'
+    }}
+  >
+    {children}
+  </span>
+)
+
+export default function OverviewPanelEnhanced({ mode = "standard", playing, setPlaying, progress, phase }) {
+  const [selectedPhase, setSelectedPhase] = useState(null)
+  const [showCristae, setShowCristae] = useState(true)
+  const [selectedBadge, setSelectedBadge] = useState(null)
+  const [animSpeed, setAnimSpeed] = useState(1)
+  const [hoveredTerm, setHoveredTerm] = useState(null)
+  const [infoTab, setInfoTab] = useState('paper')
+
+  const pearlPhase = progress / 100
+  const currentPhase = pearlPhase < 0.3 ? "tubule" : pearlPhase < 0.7 ? "constricting" : "pearled"
+
+  const phases = [
+    { id: "tubule", label: "Tubule", range: "0-30%", color: "#22c55e", description: "Normal elongated mitochondrial morphology", simple: "Like a long water balloon", expert: "Cylindrical geometry with radius R = 150-250nm" },
+    { id: "constricting", label: "Constricting", range: "30-70%", color: "#f59e0b", description: "Periodic constrictions forming along the tubule", simple: "Starting to pinch in spots", expert: "Instability wavelength λ ≈ 2πR initiates" },
+    { id: "pearled", label: "Pearled", range: "70-100%", color: "#ef4444", description: "Stable bead-on-string morphology", simple: "Now looks like a pearl necklace!", expert: "Spherical beads (r = 320-480nm) connected by thin tethers (~50nm)" }
+  ]
+
+  const measurements = [
+    { id: "width", value: "320-480", unit: "nm", label: "Pearl Width", color: "#22c55e", error: "±40", n: 156, citation: "Fig 1B", simple: "Each bead is about 1/2000th of a millimeter", expert: "Mean diameter 392±38nm (n=156), measured by confocal microscopy" },
+    { id: "spacing", value: "0.8-1.3", unit: "μm", label: "Spacing", color: "#3b82f6", error: "±0.2", n: 89, citation: "Fig 1C", simple: "Beads are spaced like pearls on a necklace", expert: "Inter-pearl distance 1.05±0.18μm, consistent with λ=2πR prediction" },
+    { id: "duration", value: "2-120", unit: "s", label: "Duration", color: "#f59e0b", error: null, n: 234, citation: "Fig 1D", simple: "The whole thing happens in seconds to minutes", expert: "Transformation time varies by trigger: Ca²⁺ (2-30s), osmotic (10-60s), mechanical (5-120s)" }
+  ]
+
+  const currentPhaseData = phases.find(p => p.id === currentPhase)
+
+  return (
+    <>
+      {mode === "simple" && (
+        <div style={{background:"linear-gradient(135deg,#f0f9ff,#e0f2fe)",border:"2px solid #bfdbfe",borderRadius:12,padding:16,marginBottom:20}}>
+          <h4 style={{marginTop:0,color:"#1e40af"}}>🎈 Think of it like this...</h4>
+          <p style={{color:"#374151",margin:0}}>Imagine a long water balloon. If you squeeze it in several spots, it bulges into a chain of round sections - like beads on a string. That is exactly what happens to mitochondria!</p>
+        </div>
+      )}
+
+      {mode === "expert" && (
+        <div style={{background:"#f8fafc",borderLeft:"4px solid #3b82f6",borderRadius:8,padding:16,marginBottom:20}}>
+          <h4 style={{marginTop:0,color:"#1e40af"}}>📐 Governing Equation</h4>
+          <div style={{fontFamily:"serif",fontSize:18,textAlign:"center",margin:"12px 0",color:"#1e293b"}}>
+            Pearling occurs when: <strong>σ {">"} κ/R²</strong>
+          </div>
+          <div style={{display:"grid",gridTemplateColumns:"1fr 1fr 1fr",gap:8,fontSize:12,color:"#64748b"}}>
+            <div><strong>σ</strong> = membrane tension (0.01-0.1 mN/m)</div>
+            <div><strong>κ</strong> = bending modulus (10-20 kᵦT)</div>
+            <div><strong>R</strong> = tubule radius (150-250 nm)</div>
+          </div>
+        </div>
+      )}
+
+      <div style={{display:"flex",alignItems:"center",gap:12,marginBottom:16,padding:"12px 16px",background:"linear-gradient(135deg,#f8fafc,#f1f5f9)",borderRadius:12}}>
+        <button onClick={() => setPlaying(!playing)} style={{width:44,height:44,border:"none",background:"linear-gradient(135deg,#3b82f6,#2563eb)",color:"white",borderRadius:"50%",cursor:"pointer",fontSize:16,boxShadow:"0 2px 8px rgba(59,130,246,0.4)"}}>{playing ? "❚❚" : "▶"}</button>
+        <div style={{flex:1,height:8,background:"#e2e8f0",borderRadius:4,overflow:"hidden",position:"relative"}}>
+          <div style={{height:"100%",width:progress+"%",background:"linear-gradient(90deg,#22c55e,#f59e0b,#ef4444)",transition:"width 0.1s"}}/>
+          {phases.map((p,i) => <div key={p.id} style={{position:"absolute",top:-2,left:(i===0?0:i===1?30:70)+"%",width:4,height:12,background:currentPhase===p.id?"#1e293b":"#94a3b8",borderRadius:2}}/>)}
+        </div>
+        <span style={{fontSize:12,color:"#64748b",minWidth:40}}>{progress.toFixed(0)}%</span>
+        {mode === "expert" && (
+          <select value={animSpeed} onChange={e=>setAnimSpeed(Number(e.target.value))} style={{padding:"4px 8px",border:"1px solid #e2e8f0",borderRadius:6,fontSize:11}}>
+            <option value={0.5}>0.5x</option>
+            <option value={1}>1x</option>
+            <option value={2}>2x</option>
+          </select>
+        )}
+      </div>
+
+      <div style={{display:"flex",gap:8,marginBottom:16,justifyContent:"center"}}>
+        {phases.map(p => (
+          <button key={p.id} onClick={() => setSelectedPhase(selectedPhase === p.id ? null : p.id)} style={{padding:"8px 16px",border:"2px solid",borderColor:currentPhase===p.id?p.color:"#e2e8f0",background:currentPhase===p.id?p.color+"15":"white",color:currentPhase===p.id?p.color:"#64748b",borderRadius:8,cursor:"pointer",fontSize:12,fontWeight:currentPhase===p.id?600:400,transition:"all 0.2s"}}>
+            {p.id === "tubule" ? "●" : p.id === "constricting" ? "◐" : "○"} {p.label}
+          </button>
+        ))}
+      </div>
+
+      <svg viewBox="0 0 500 180" style={{width:"100%",maxWidth:550,display:"block",margin:"0 auto"}}>
+        <defs>
+          <linearGradient id="mitoGradE" x1="0%" y1="0%" x2="0%" y2="100%">
+            <stop offset="0%" stopColor="#4ade80"/><stop offset="100%" stopColor="#16a34a"/>
+          </linearGradient>
+          <linearGradient id="pearlGradE" x1="0%" y1="0%" x2="0%" y2="100%">
+            <stop offset="0%" stopColor="#fbbf24"/><stop offset="100%" stopColor="#d97706"/>
+          </linearGradient>
+          <pattern id="cristae" patternUnits="userSpaceOnUse" width="8" height="20">
+            <path d="M 0 10 Q 4 5 8 10 Q 4 15 0 10" fill="none" stroke="#15803d" strokeWidth="1" opacity="0.6"/>
+          </pattern>
+        </defs>
+        <rect x="0" y="0" width="500" height="180" fill="#f8fafc" rx="12"/>
+        
+        {mode === "expert" && <><line x1="50" y1="150" x2="150" y2="150" stroke="#64748b" strokeWidth="2"/><text x="100" y="165" textAnchor="middle" fontSize="10" fill="#64748b">1 μm</text></>}
+        
+        {pearlPhase < 0.3 ? (
+          <g>
+            <ellipse cx="250" cy="75" rx={200 - pearlPhase * 100} ry={40 + pearlPhase * 10} fill="url(#mitoGradE)"/>
+            {showCristae && <ellipse cx="250" cy="75" rx={180 - pearlPhase * 100} ry={30 + pearlPhase * 10} fill="url(#cristae)"/>}
+          </g>
+        ) : pearlPhase < 0.7 ? (
+          <g>
+            {[0,1,2,3,4].map(i => {
+              const squeeze = (pearlPhase - 0.3) * 2.5
+              const ry = i % 2 === 0 ? 40 - squeeze * 25 : 40
+              return <ellipse key={i} cx={70 + i * 95} cy="75" rx={40} ry={ry} fill={i % 2 === 0 ? "url(#pearlGradE)" : "url(#mitoGradE)"}/>
+            })}
+          </g>
+        ) : (
+          <g>
+            {[0,1,2,3,4].map(i => (
+              <g key={i}>
+                <circle cx={60 + i * 100} cy="75" r={35 + Math.sin(phase + i * 0.5) * 3} fill="url(#pearlGradE)"/>
+                {showCristae && <circle cx={60 + i * 100} cy="75" r={25 + Math.sin(phase + i * 0.5) * 2} fill="url(#cristae)"/>}
+                {i < 4 && <line x1={95 + i * 100} y1="75" x2={160 + i * 100} y2="75" stroke="#f59e0b" strokeWidth={4} strokeDasharray={mode==="expert"?"4,2":"none"}/>}
+              </g>
+            ))}
+          </g>
+        )}
+        
+        <text x="250" y="135" textAnchor="middle" fontSize="13" fill="#64748b">
+          {currentPhase === "tubule" ? "● Tubule" : currentPhase === "constricting" ? "◐ Constricting..." : "○ Pearled"}
+        </text>
+        {mode === "expert" && <text x="250" y="150" textAnchor="middle" fontSize="10" fill="#94a3b8">{currentPhaseData.expert}</text>}
+      </svg>
+
+      <label style={{display:"flex",alignItems:"center",gap:8,justifyContent:"center",margin:"12px 0",cursor:"pointer",fontSize:13,color:"#64748b"}}>
+        <input type="checkbox" checked={showCristae} onChange={e=>setShowCristae(e.target.checked)} style={{accentColor:"#3b82f6"}}/>
+        Show cristae structure
+      </label>
+
+      {selectedPhase && (
+        <div style={{background:"#f8fafc",border:"2px solid #e2e8f0",borderRadius:12,padding:16,marginBottom:16}}>
+          <h4 style={{margin:"0 0 8px",color:phases.find(p=>p.id===selectedPhase).color}}>{phases.find(p=>p.id===selectedPhase).label} Phase</h4>
+          <p style={{margin:0,color:"#374151"}}>{mode === "simple" ? phases.find(p=>p.id===selectedPhase).simple : mode === "expert" ? phases.find(p=>p.id===selectedPhase).expert : phases.find(p=>p.id===selectedPhase).description}</p>
+        </div>
+      )}
+
+      <div style={{display:"flex",gap:12,justifyContent:"center",marginBottom:20,flexWrap:"wrap"}}>
+        {measurements.map(m => (
+          <div key={m.id} onClick={() => setSelectedBadge(selectedBadge === m.id ? null : m.id)} style={{padding:"12px 16px",background:"white",borderRadius:12,border:"2px solid "+(selectedBadge===m.id?m.color:"#e2e8f0"),textAlign:"center",cursor:"pointer",minWidth:100,boxShadow:selectedBadge===m.id?"0 4px 12px rgba(0,0,0,0.1)":"0 2px 8px rgba(0,0,0,0.05)",transition:"all 0.2s"}}>
+            <div style={{fontSize:20,fontWeight:"bold",color:m.color}}>{m.value}<span style={{fontSize:12,fontWeight:400}}>{m.unit}</span></div>
+            {mode === "expert" && m.error && <div style={{fontSize:10,color:"#64748b"}}>{m.error}</div>}
+            <div style={{fontSize:10,color:"#64748b",textTransform:"uppercase",letterSpacing:0.5}}>{m.label}</div>
+            {mode === "expert" && <div style={{fontSize:9,color:"#94a3b8",marginTop:4}}>{m.citation} (n={m.n})</div>}
+          </div>
+        ))}
+      </div>
+
+      {selectedBadge && (
+        <div style={{background:measurements.find(m=>m.id===selectedBadge).color+"10",border:"2px solid "+measurements.find(m=>m.id===selectedBadge).color+"40",borderRadius:12,padding:16,marginBottom:16}}>
+          <h4 style={{margin:"0 0 8px",color:measurements.find(m=>m.id===selectedBadge).color}}>{measurements.find(m=>m.id===selectedBadge).label}</h4>
+          <p style={{margin:0,color:"#374151",fontSize:13}}>{mode === "simple" ? measurements.find(m=>m.id===selectedBadge).simple : measurements.find(m=>m.id===selectedBadge).expert}</p>
+        </div>
+      )}
+
+      <div style={{background:"#f0f9ff",border:"2px solid #bfdbfe",borderRadius:12,padding:16}}>
+        <h5 style={{margin:"0 0 8px",color:"#1e40af",fontSize:14}}>{mode === "simple" ? "Why does this matter?" : mode === "expert" ? "Biophysical Basis" : "Key Finding"}</h5>
+        <p style={{margin:0,color:"#374151",lineHeight:1.6}}>
+          {mode === "simple" 
+            ? "When mitochondria pearl, they might not work as well. Understanding this could help treat diseases like Alzheimers and Parkinsons where mitochondria get damaged."
+            : mode === "expert"
+            ? "Pearling is governed by Rayleigh-Plateau instability: when membrane tension (σ) exceeds κ/R², the cylindrical geometry becomes unstable. The critical wavelength λ = 2πR determines pearl spacing. This represents a reversible morphological state distinct from fission."
+            : "Pearling is driven by Rayleigh-Plateau instability - the same physics that makes water streams break into droplets. When membrane tension exceeds a threshold, tubules spontaneously transform into bead-like structures."
+          }
+        </p>
+      </div>
+
+      {mode === "expert" && (
+        <div style={{marginTop:16,background:"#f8fafc",borderRadius:12,padding:16}}>
+          <h5 style={{margin:"0 0 12px",color:"#1e40af",fontSize:14}}>Technical Parameters</h5>
+          <div style={{display:"grid",gridTemplateColumns:"repeat(4,1fr)",gap:8}}>
+            {[{l:"Membrane Tension",v:"0.01-0.1 mN/m"},{l:"Bending Modulus",v:"10-20 kᵦT"},{l:"Tubule Radius",v:"150-250 nm"},{l:"Critical λ",v:"2πR ≈ 1μm"}].map(x => (
+              <div key={x.l} style={{padding:8,background:"white",borderRadius:6,fontSize:11}}>
+                <div style={{color:"#64748b"}}>{x.l}</div>
+                <div style={{fontWeight:600,color:"#1e293b"}}>{x.v}</div>
+              </div>
+            ))}
+          </div>
+        </div>
+      )}
+
+      <div style={{marginTop:20,padding:12,background:"#f1f5f9",borderRadius:8,display:"flex",justifyContent:"space-between",alignItems:"center"}}>
+        <span style={{fontSize:12,color:"#64748b"}}>Next: Cell Type Comparison →</span>
+        <span style={{fontSize:11,color:"#94a3b8"}}>See how different cells pearl at different rates</span>
+      </div>
+    
+
+      {/* PAPER TAB - Flowing Prose */}
+      {infoTab === 'paper' && (
+        <div style={{ marginTop: '20px', padding: '16px', background: 'white', borderRadius: '12px', border: '1px solid #e2e8f0' }}>
+          <div style={{ marginBottom: '12px' }}>
+            <div style={{ fontSize: '16px', fontWeight: '700', color: '#1e293b' }}>📖 The Biophysical Basis of Pearling</div>
+            <div style={{ fontSize: '11px', color: '#64748b', marginTop: '2px' }}>Sturm et al., MBoC 2025 — Figure 1</div>
+          </div>
+          
+          <div style={{ padding: '10px 12px', background: '#fef3c7', borderRadius: '8px', border: '1px solid #fcd34d', marginBottom: '14px' }}>
+            <span style={{ fontSize: '10px', color: '#92400e' }}>💡 <strong>Tip:</strong> Hover or click <span style={{ color: '#3b82f6', fontWeight: '600', borderBottom: '2px solid #3b82f6' }}>highlighted terms</span> to see them in the visualization.</span>
+          </div>
+
+          <div style={{ fontSize: '12px', color: '#374151', lineHeight: '1.7', textAlign: 'justify' }}>
+            
+            <div style={{ fontSize: '11px', fontWeight: '700', color: '#0369a1', letterSpacing: '0.5px', marginBottom: '8px' }}>MORPHOLOGICAL CHARACTERIZATION</div>
+            <p style={{ margin: '0 0 14px 0' }}>
+              Mitochondria undergo a remarkable shape transition from cylindrical tubules to a "beads-on-a-string" morphology. 
+              The shape of these <Term color="#22c55e" type="width" setHovered={setHoveredTerm}>pearls</Term> across cell types is highly conserved, 
+              with an average width of <Term color="#22c55e" type="width" setHovered={setHoveredTerm}>320–480 nm</Term> and 
+              peak-to-peak <Term color="#3b82f6" type="spacing" setHovered={setHoveredTerm}>spacing of 0.8–1.3 μm</Term> (n=13-25 events per cell type).
+            </p>
+
+            <div style={{ fontSize: '11px', fontWeight: '700', color: '#ea580c', letterSpacing: '0.5px', marginTop: '16px', marginBottom: '8px' }}>TEMPORAL DYNAMICS</div>
+            <p style={{ margin: '0 0 14px 0' }}>
+              Using high-speed light-sheet microscopy at 2 Hz, full cylinder-pearl-cylinder transitions occurred in as little as <Term color="#f59e0b" type="duration" setHovered={setHoveredTerm}>2 seconds</Term>. 
+              Events typically last <Term color="#f59e0b" type="duration" setHovered={setHoveredTerm}>5 s to 2 min</Term>, with each mitochondrion having a 10–50% chance of pearling every 10 minutes, depending on cell type.
+              A typical confocal microscope (&lt;0.2 Hz) would miss up to <strong>27%</strong> of pearling events.
+            </p>
+
+            <div style={{ fontSize: '11px', fontWeight: '700', color: '#7c3aed', letterSpacing: '0.5px', marginTop: '16px', marginBottom: '8px' }}>RAYLEIGH-PLATEAU INSTABILITY</div>
+            <p style={{ margin: '0 0 14px 0' }}>
+              Pearling occurs when <Term color="#8b5cf6" type="tension" setHovered={setHoveredTerm}>membrane tension</Term> (σ) exceeds the 
+              <Term color="#8b5cf6" type="bending" setHovered={setHoveredTerm}>bending modulus</Term> (κ) divided by radius squared:
+            </p>
+            <div style={{ fontFamily: 'serif', fontSize: '16px', textAlign: 'center', margin: '12px 0', padding: '12px', background: '#f8fafc', borderRadius: '8px', color: '#1e293b' }}>
+              <strong>σ &gt; κ/R²</strong>
+            </div>
+            <p style={{ margin: '0 0 14px 0' }}>
+              The membrane can reach this threshold from: (1) increased internal <Term color="#ef4444" type="pressure" setHovered={setHoveredTerm}>osmotic pressure</Term>, 
+              (2) increased external <Term color="#8b5cf6" type="tension" setHovered={setHoveredTerm}>mechanical tension</Term>, or 
+              (3) reduced <Term color="#8b5cf6" type="bending" setHovered={setHoveredTerm}>bending elasticity</Term>.
+            </p>
+
+            <div style={{ padding: '12px', background: '#ecfdf5', borderRadius: '8px', marginTop: '16px', borderLeft: '4px solid #22c55e' }}>
+              <div style={{ fontSize: '10px', fontWeight: '700', color: '#166534', marginBottom: '6px' }}>📌 KEY FINDING</div>
+              <div style={{ fontSize: '11px', color: '#166534', lineHeight: '1.5' }}>
+                <strong>Any cylindrical tube of membranes</strong> will undergo a spontaneous shape transition when the energy stored by membrane stretching exceeds the elastic energy stored by membrane bending.
+              </div>
+            </div>
+          </div>
+
+          <div style={{ marginTop: '14px', padding: '10px', background: '#f8fafc', borderRadius: '6px', fontSize: '10px', color: '#64748b', borderLeft: '3px solid #3b82f6' }}>
+            <strong>Source:</strong> Sturm et al., Mol Biol Cell (2025) — <a href="https://doi.org/10.1091/mbc.E25-06-0302" target="_blank" rel="noopener noreferrer" style={{ color: '#3b82f6' }}>DOI</a>
+          </div>
+        </div>
+      )}
+
+      {/* Tab Selector */}
+      <div style={{ display: 'flex', gap: '8px', marginTop: '12px' }}>
+        <button 
+          onClick={() => setInfoTab('paper')} 
+          style={{ 
+            padding: '8px 16px', 
+            border: 'none', 
+            borderRadius: '8px', 
+            cursor: 'pointer',
+            fontSize: '12px',
+            fontWeight: '600',
+            background: infoTab === 'paper' ? '#3b82f6' : '#e2e8f0',
+            color: infoTab === 'paper' ? 'white' : '#64748b'
+          }}
+        >
+          📖 Paper
+        </button>
+        <button 
+          onClick={() => setInfoTab('data')} 
+          style={{ 
+            padding: '8px 16px', 
+            border: 'none', 
+            borderRadius: '8px', 
+            cursor: 'pointer',
+            fontSize: '12px',
+            fontWeight: '600',
+            background: infoTab === 'data' ? '#3b82f6' : '#e2e8f0',
+            color: infoTab === 'data' ? 'white' : '#64748b'
+          }}
+        >
+          📊 Data
+        </button>
+      </div>
+      </>
+  )
+}

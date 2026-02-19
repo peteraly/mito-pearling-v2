@@ -1,0 +1,38 @@
+{
+  "panelId": 8,
+  "title": "Genetic Requirements",
+  "paperFigure": "Figure 4G",
+  "knockouts": [
+    { "gene": "MIC10", "category": "MICOS", "function": "cristae junction", "delta": 18.4, "pValue": 0.0001, "significant": true },
+    { "gene": "MIC12", "category": "MICOS", "function": "cristae structure", "delta": 17.2, "pValue": 0.0001, "significant": true },
+    { "gene": "MIC19", "category": "MICOS", "function": "cristae organization", "delta": 15.8, "pValue": 0.0001, "significant": true },
+    { "gene": "MIC60", "category": "MICOS", "function": "cristae anchor", "delta": 13.6, "pValue": 0.0001, "significant": true },
+    { "gene": "TAZ1", "category": "lipid", "function": "cardiolipin synthesis", "delta": 9.4, "pValue": 0.001, "significant": true },
+    { "gene": "CRD1", "category": "lipid", "function": "cardiolipin synthesis", "delta": 6.7, "pValue": null, "significant": false },
+    { "gene": "DNM1", "category": "fission", "function": "mitochondrial fission", "delta": 3.3, "pValue": null, "significant": false },
+    { "gene": "FIS1", "category": "fission", "function": "fission recruitment", "delta": 1.5, "pValue": null, "significant": false }
+  ],
+  "content": {
+    "simple": {
+      "emoji": "🧬",
+      "headline": "Some genes protect against pearling",
+      "analogy": "Like removing rivets from a submarine hull—without MICOS genes, the membrane loses its structural anchors",
+      "keyNumber": { "value": "+18%", "label": "increase when MIC10 is deleted" }
+    },
+    "standard": {
+      "mechanism": "MICOS complex proteins anchor cristae junctions to the outer membrane. Deleting these genes weakens membrane structure, lowering the energy barrier for pearling.",
+      "findings": [
+        "MICOS knockouts (MIC10, MIC60) increase pearling 13-18%",
+        "Fission genes (DNM1, FIS1) have no effect",
+        "Cardiolipin genes show intermediate effects"
+      ],
+      "methods": "Yeast genetic knockouts, fluorescence microscopy"
+    },
+    "expert": {
+      "technicalDetail": "MICOS complex (MIC10, MIC12, MIC19, MIC26, MIC27, MIC60) maintains cristae junction architecture. Knockout reduces membrane bending rigidity (κ), shifting the Rayleigh-Plateau threshold.",
+      "statistics": "MIC10 Δ: +18.4% ± SEM, p<0.0001, n>100 cells per condition",
+      "caveats": "Yeast mitochondria; mammalian MICOS may differ. Secondary effects on respiratory complexes possible.",
+      "citation": "Figure 4G, Sturm et al."
+    }
+  }
+}

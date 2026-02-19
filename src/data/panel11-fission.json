@@ -1,0 +1,48 @@
+{
+  "panelId": 11,
+  "title": "Pearling vs Fission",
+  "paperFigure": "Figure 5",
+  "comparison": {
+    "pearling": {
+      "drp1Required": false,
+      "reversible": true,
+      "duration": "2-120s",
+      "matrixConnected": true,
+      "erInvolved": "67% of sites"
+    },
+    "fission": {
+      "drp1Required": true,
+      "reversible": false,
+      "duration": "permanent",
+      "matrixConnected": false,
+      "erInvolved": "99% of sites"
+    }
+  },
+  "frapData": {
+    "spontaneous": { "halfTime": 9.6, "unit": "s", "mobileFraction": 0.85 },
+    "laserInduced": { "halfTime": 7.1, "unit": "s", "mobileFraction": 0.82 }
+  },
+  "content": {
+    "simple": {
+      "emoji": "🔀",
+      "headline": "Pearling is NOT fission",
+      "analogy": "Pearling is like pinching a straw—it narrows but stays connected. Fission is cutting the straw in two.",
+      "keyNumber": { "value": "9.6s", "label": "matrix proteins flow between pearls" }
+    },
+    "standard": {
+      "mechanism": "Pearling and fission are distinct processes. Pearling is reversible, Drp1-independent, and maintains matrix connectivity (proven by FRAP). Fission requires Drp1 and ER contact.",
+      "findings": [
+        "Drp1 knockout INCREASES pearling",
+        "FRAP shows matrix flows between pearls (t½ = 9.6s)",
+        "ER marks only 67% of pearl constrictions vs 99% of fission sites"
+      ],
+      "methods": "FRAP imaging, Drp1-KO cells, ER-mito contact analysis"
+    },
+    "expert": {
+      "technicalDetail": "FRAP recovery (t½ ~9.6s spontaneous, ~7.1s laser-induced) demonstrates matrix protein diffusion between pearls, confirming lumen continuity. Drp1-KO paradoxically increases pearling, suggesting fission machinery normally resolves pearled states.",
+      "statistics": "FRAP t½: 9.6±0.8s (spont), 7.1±0.6s (laser). ER contact: 67% pearling vs 99% fission (p<0.001)",
+      "caveats": "FRAP measures bulk protein diffusion; local barriers may exist. ER involvement may be underestimated.",
+      "citation": "Figure 5, Sturm et al."
+    }
+  }
+}

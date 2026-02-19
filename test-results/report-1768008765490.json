@@ -1,0 +1,55 @@
+{
+  "timestamp": "2026-01-10T01:32:45.488Z",
+  "total": 1,
+  "passed": 1,
+  "warned": 0,
+  "failed": 0,
+  "avgDuration": 92178,
+  "results": [
+    {
+      "paperId": "nervous-system",
+      "status": "pass",
+      "duration": 92178,
+      "stages": {
+        "extract": {
+          "status": "pass",
+          "duration": 364,
+          "contentLength": 1955,
+          "sections": 3,
+          "figures": 2
+        },
+        "generate": {
+          "status": "pass",
+          "duration": 91814,
+          "panelCount": 6
+        },
+        "validate": {
+          "status": "pass",
+          "duration": 0,
+          "validPanels": 6,
+          "totalPanels": 6,
+          "errors": [],
+          "warnings": []
+        }
+      },
+      "panelCount": 6,
+      "errors": []
+    }
+  ],
+  "stageStats": {
+    "extract": {
+      "passed": 1,
+      "avgDuration": 364
+    },
+    "generate": {
+      "passed": 1,
+      "avgPanels": "6.0",
+      "avgDuration": 91814
+    },
+    "validate": {
+      "totalValid": 6,
+      "totalPanels": 6,
+      "totalWarnings": 0
+    }
+  }
+}

@@ -1,0 +1,17 @@
+Mitochondrial membrane dynamics and calcium signaling
+
+Abstract
+
+Mitochondria undergo continuous morphological changes through fission and fusion events. Under conditions of elevated intracellular calcium, mitochondrial tubules can undergo a distinctive "pearling" transformation, forming bead-like constrictions along their length. This study investigates the biophysical mechanisms underlying calcium-induced mitochondrial pearling.
+
+Key Findings
+
+We found that treatment with 10 µM calcium ionophore A23187 induced pearling in 87% of mitochondrial tubules (n=156 cells). The average pearl spacing was 2.3 ± 0.4 µm, consistent with Rayleigh-Plateau instability predictions for membrane tubes under surface tension.
+
+The pearling response required functional MICOS complex, as knockdown of MIC60 reduced pearling frequency to 23% (p < 0.001). Time-lapse imaging revealed that pearling onset occurred within 45 ± 12 seconds of calcium elevation.
+
+Mechanical probing using atomic force microscopy (AFM) demonstrated that local membrane deformation could trigger pearling in calcium-loaded mitochondria. Applied forces of 0.5-2 nN were sufficient to initiate constriction formation.
+
+Conclusion
+
+These results support a model where calcium-induced changes in membrane tension, combined with MICOS-dependent cristae remodeling, create conditions favorable for Rayleigh-Plateau instability and subsequent pearling morphology.

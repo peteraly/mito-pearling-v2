@@ -1,0 +1,140 @@
+import { useState, useEffect } from "react"
+const Term = ({ color, onClick, type, children, setHovered }) => (
+  <span 
+    onClick={onClick} 
+    onMouseEnter={() => setHovered && setHovered(type)}
+    onMouseLeave={() => setHovered && setHovered(null)}
+    style={{ 
+      color: color || '#3b82f6', 
+      fontWeight: '600', 
+      cursor: onClick ? 'pointer' : 'default', 
+      borderBottom: `2px solid ${color || '#3b82f6'}`,
+      padding: '0 2px',
+      borderRadius: '2px',
+      transition: 'all 0.2s'
+    }}
+  >
+    {children}
+  </span>
+)
+
+export default function CellTypesPanelEnhanced({ mode = "standard" }) {
+  const [selectedCell, setSelectedCell] = useState("U2OS")
+  const [showNetwork, setShowNetwork] = useState(false)
+  const [animationPhase, setAnimationPhase] = useState(0)
+  const [compareMode, setCompareMode] = useState(false)
+  const [compareCell, setCompareCell] = useState("Neurons")
+  const [hoveredTerm, setHoveredTerm] = useState(null)
+  const [infoTab, setInfoTab] = useState('paper')
+  useEffect(() => { const id = setInterval(() => setAnimationPhase(p => (p + 0.05) % (Math.PI * 2)), 50); return () => clearInterval(id) }, [])
+  const cells = [
+    { id: "U2OS", name: "U2OS", pearling: 22.3, error: 3.2, n: 847, type: "Osteosarcoma (Cancer)", color: "#ef4444", connectivity: 0.23, simple: "Cancer cells have broken-up power plants that pearl easily", expert: "Fragmented topology (2.3±0.4μm) reduces effective κ", mechanism: "Fragmented network lacks mechanical buffering" },
+    { id: "HEK293", name: "HEK293", pearling: 8.9, error: 1.8, n: 612, type: "Embryonic Kidney", color: "#f97316", connectivity: 0.54, simple: "Kidney cells have medium-connected power plants", expert: "Intermediate connectivity (4.1±0.6μm)", mechanism: "Partially connected network provides moderate stability" },
+    { id: "Neurons", name: "Neurons", pearling: 1.4, error: 0.4, n: 423, type: "Primary Culture", color: "#3b82f6", connectivity: 0.89, simple: "Brain cells have connected power plants - stress spreads out", expert: "Hyperfused morphology (12.7±2.1μm) with high MFN2", mechanism: "Highly fused network distributes mechanical stress" },
+    { id: "Fibroblasts", name: "Fibroblasts", pearling: 1.4, error: 0.5, n: 389, type: "Skin/Connective", color: "#22c55e", connectivity: 0.87, simple: "Skin cells also have connected power plants", expert: "Extended reticular network (11.2±1.8μm)", mechanism: "Extended networks resist pearling" }
+  ]
+  const selected = cells.find(c => c.id === selectedCell)
+  const compared = cells.find(c => c.id === compareCell)
+  const NetworkViz = ({ cell, size = 120 }) => {
+    const pearledCount = Math.floor((cell.pearling / 25) * 8)
+    return (
+      <svg viewBox="0 0 120 120" width={size} height={size}>
+        <ellipse cx="60" cy="60" rx="55" ry="50" fill={cell.color} opacity="0.15" stroke={cell.color} strokeWidth="2"/>
+        <ellipse cx="60" cy="60" rx="18" ry="15" fill={cell.color} opacity="0.3"/>
+        {cell.connectivity > 0.7 ? (
+          <path d={"M 25 45 Q 40 " + (35 + Math.sin(animationPhase) * 3) + " 55 40 Q 70 45 85 50 Q 95 60 85 75 Q 70 85 55 80 Q 40 75 30 70 Q 20 60 25 45"} fill="none" stroke="#22c55e" strokeWidth="6" opacity="0.8"/>
+        ) : cell.connectivity > 0.4 ? (
+          <g>{[0,1,2].map(i => <ellipse key={i} cx={30+i*25} cy={50+(i%2)*20} rx="15" ry="6" fill={i<pearledCount?"#f59e0b":"#22c55e"} transform={"rotate("+(30+i*20)+","+(30+i*25)+","+(50+(i%2)*20)+")"}/>)}</g>
+        ) : (
+          <g>{[...Array(8)].map((_,i) => { const a=(i/8)*Math.PI*2, r=30, x=60+Math.cos(a)*r, y=60+Math.sin(a)*r*0.8; return i<pearledCount ? <g key={i}><circle cx={x-6} cy={y} r="4" fill="#f59e0b"/><circle cx={x} cy={y} r="4" fill="#f59e0b"/><circle cx={x+6} cy={y} r="4" fill="#f59e0b"/></g> : <ellipse key={i} cx={x} cy={y} rx="10" ry="4" fill="#22c55e" transform={"rotate("+(a*180/Math.PI)+","+x+","+y+")"}/> })}</g>
+        )}
+        <text x="60" y="115" textAnchor="middle" fontSize="10" fill={cell.color} fontWeight="600">{cell.name}</text>
+      </svg>
+    )
+  }
+  const BarChart = () => (
+    <svg viewBox="0 0 320 220" style={{width:"100%",maxWidth:400,display:"block",margin:"0 auto"}}>
+      <line x1="50" y1="20" x2="50" y2="180" stroke="#94a3b8"/>
+      {[0,10,20,30].map(v=><g key={v}><line x1="45" y1={180-(v/30)*160} x2="50" y2={180-(v/30)*160} stroke="#94a3b8"/><text x="40" y={184-(v/30)*160} textAnchor="end" fontSize="10" fill="#64748b">{v}%</text></g>)}
+      {cells.map((cell,i) => { const h=(cell.pearling/30)*160, e=(cell.error/30)*160, x=70+i*65; return (
+        <g key={cell.id} style={{cursor:"pointer"}} onClick={() => setSelectedCell(cell.id)}>
+          <rect x={x} y={180-h} width="40" height={h} fill={cell.color} opacity={selectedCell===cell.id?1:0.7} rx="4"/>
+          <line x1={x+20} y1={180-h-e} x2={x+20} y2={180-h+e} stroke="#1e293b" strokeWidth="2"/>
+          <line x1={x+15} y1={180-h-e} x2={x+25} y2={180-h-e} stroke="#1e293b" strokeWidth="2"/>
+          <line x1={x+15} y1={180-h+e} x2={x+25} y2={180-h+e} stroke="#1e293b" strokeWidth="2"/>
+          <text x={x+20} y={170-h-e} textAnchor="middle" fontSize="11" fill="#1e293b" fontWeight="600">{cell.pearling}%</text>
+          <text x={x+20} y="195" textAnchor="middle" fontSize="9" fill="#64748b">{cell.name}</text>
+          {mode==="expert" && <text x={x+20} y="207" textAnchor="middle" fontSize="8" fill="#94a3b8">n={cell.n}</text>}
+        </g>
+      )})}
+      {mode==="expert" && <><line x1="90" y1="15" x2="285" y2="15" stroke="#64748b"/><text x="187" y="12" textAnchor="middle" fontSize="9" fill="#64748b">*** p &lt; 0.001</text></>}
+    </svg>
+  )
+  return (
+    <>
+      {mode==="simple" && <div style={{background:"linear-gradient(135deg,#dbeafe,#e0e7ff)",border:"2px solid #93c5fd",borderRadius:12,padding:16,marginBottom:20}}><h4 style={{margin:"0 0 8px",color:"#1e40af"}}>The Big Picture</h4><p style={{margin:0,color:"#374151"}}>Different cells have different pearling rates. <strong>Cancer cells pearl most</strong> (22%), <strong>brain cells least</strong> (1.4%). It is about how connected their mitochondria are!</p></div>}
+      <div style={{display:"flex",gap:12,marginBottom:20,flexWrap:"wrap"}}>
+        <button onClick={()=>setShowNetwork(!showNetwork)} style={{padding:"8px 16px",border:"2px solid #e2e8f0",borderRadius:8,background:showNetwork?"#3b82f6":"white",color:showNetwork?"white":"#374151",cursor:"pointer",fontSize:13}}>{showNetwork?"Show Chart":"Show Networks"}</button>
+        <button onClick={()=>setCompareMode(!compareMode)} style={{padding:"8px 16px",border:"2px solid #e2e8f0",borderRadius:8,background:compareMode?"#8b5cf6":"white",color:compareMode?"white":"#374151",cursor:"pointer",fontSize:13}}>{compareMode?"Single View":"Compare"}</button>
+        {compareMode && <select value={compareCell} onChange={e=>setCompareCell(e.target.value)} style={{padding:"8px 12px",border:"2px solid #e2e8f0",borderRadius:8,fontSize:13}}>{cells.filter(c=>c.id!==selectedCell).map(c=><option key={c.id} value={c.id}>{c.name}</option>)}</select>}
+      </div>
+      {compareMode ? (
+        <div style={{display:"grid",gridTemplateColumns:"1fr auto 1fr",gap:20,alignItems:"center",padding:20,background:"#f8fafc",borderRadius:12}}>
+          <div style={{textAlign:"center"}}><NetworkViz cell={selected} size={140}/><div style={{fontSize:28,fontWeight:"bold",color:selected.color,marginTop:8}}>{selected.pearling}%</div><div style={{fontSize:12,color:"#64748b"}}>+/-{selected.error}%</div></div>
+          <div style={{textAlign:"center"}}><div style={{fontSize:32,color:"#94a3b8"}}>vs</div><div style={{fontSize:24,fontWeight:"bold",color:selected.pearling>compared.pearling?"#ef4444":"#22c55e",marginTop:8}}>{(selected.pearling/compared.pearling).toFixed(1)}x</div></div>
+          <div style={{textAlign:"center"}}><NetworkViz cell={compared} size={140}/><div style={{fontSize:28,fontWeight:"bold",color:compared.color,marginTop:8}}>{compared.pearling}%</div><div style={{fontSize:12,color:"#64748b"}}>+/-{compared.error}%</div></div>
+        </div>
+      ) : showNetwork ? (
+        <div style={{display:"grid",gridTemplateColumns:"repeat(4,1fr)",gap:16}}>{cells.map(cell=><div key={cell.id} onClick={()=>setSelectedCell(cell.id)} style={{padding:16,background:selectedCell===cell.id?"#f8fafc":"white",border:"3px solid "+(selectedCell===cell.id?cell.color:"#e2e8f0"),borderRadius:16,cursor:"pointer",textAlign:"center",boxShadow:selectedCell===cell.id?"0 4px 12px rgba(0,0,0,0.1)":"none"}}><NetworkViz cell={cell} size={100}/><div style={{fontSize:24,fontWeight:"bold",color:cell.color,marginTop:8}}>{cell.pearling}%</div><div style={{fontSize:11,color:"#64748b"}}>{cell.type}</div></div>)}</div>
+      ) : <BarChart />}
+      <div style={{marginTop:20,padding:20,background:selected.color+"10",border:"2px solid "+selected.color+"40",borderRadius:12}}>
+        <div style={{display:"flex",justifyContent:"space-between",alignItems:"start",marginBottom:12}}><div><h3 style={{margin:0,color:selected.color}}>{selected.name}</h3><div style={{fontSize:13,color:"#64748b"}}>{selected.type}</div></div><div style={{textAlign:"right"}}><div style={{fontSize:28,fontWeight:"bold",color:selected.color}}>{selected.pearling}%</div><div style={{fontSize:11,color:"#64748b"}}>per 10 min</div></div></div>
+        {mode==="simple" ? <div style={{background:"white",borderRadius:8,padding:12}}><p style={{margin:0,color:"#374151"}}>{selected.simple}</p></div> : mode==="expert" ? <div style={{background:"white",borderRadius:8,padding:12}}><div style={{display:"grid",gridTemplateColumns:"1fr 1fr",gap:12,marginBottom:12}}><div><div style={{fontSize:11,color:"#64748b"}}>Sample Size</div><div style={{fontWeight:600}}>n={selected.n}</div></div><div><div style={{fontSize:11,color:"#64748b"}}>Std Error</div><div style={{fontWeight:600}}>+/-{selected.error}%</div></div><div><div style={{fontSize:11,color:"#64748b"}}>Connectivity</div><div style={{fontWeight:600}}>{(selected.connectivity*100).toFixed(0)}%</div></div><div><div style={{fontSize:11,color:"#64748b"}}>Citation</div><div style={{fontWeight:600}}>Fig 2A</div></div></div><p style={{margin:0,color:"#374151",fontSize:13}}>{selected.expert}</p></div> : <p style={{margin:0,color:"#374151"}}>{selected.mechanism}</p>}
+        <div style={{marginTop:16}}><div style={{display:"flex",justifyContent:"space-between",fontSize:12,color:"#64748b",marginBottom:4}}><span>Network Connectivity</span><span>{(selected.connectivity*100).toFixed(0)}%</span></div><div style={{height:8,background:"#e2e8f0",borderRadius:4,overflow:"hidden"}}><div style={{height:"100%",width:(selected.connectivity*100)+"%",background:"linear-gradient(90deg,#ef4444,#22c55e)",borderRadius:4}}/></div><div style={{display:"flex",justifyContent:"space-between",fontSize:10,color:"#94a3b8",marginTop:2}}><span>Fragmented</span><span>Connected</span></div></div>
+      </div>
+      <div style={{marginTop:20,padding:16,background:"#f0fdf4",border:"2px solid #bbf7d0",borderRadius:12}}><h4 style={{margin:"0 0 8px",color:"#166534"}}>Key Insight</h4><p style={{margin:0,color:"#374151"}}>{mode==="simple"?"More connected = more stable! Brain cells have linked mitochondria, so they rarely pearl. Cancer cells have fragmented mitochondria that pearl easily.":mode==="expert"?"Pearling frequency shows strong inverse correlation with connectivity (r=-0.94, p<0.001). Connected networks distribute tension, preventing local stress from exceeding threshold.":"Pearling correlates inversely with network connectivity. Fragmented networks cannot distribute stress, leading to higher local tension."}</p></div>
+    
+
+      {/* PAPER TAB */}
+      {infoTab === 'paper' && (
+        <div style={{ marginTop: '20px', padding: '16px', background: 'white', borderRadius: '12px', border: '1px solid #e2e8f0' }}>
+          <div style={{ marginBottom: '12px' }}>
+            <div style={{ fontSize: '16px', fontWeight: '700', color: '#1e293b' }}>📖 Cell Type-Specific Pearling</div>
+            <div style={{ fontSize: '11px', color: '#64748b', marginTop: '2px' }}>Sturm et al., MBoC 2025 — Figure 1D</div>
+          </div>
+          
+          <div style={{ fontSize: '12px', color: '#374151', lineHeight: '1.7', textAlign: 'justify' }}>
+            <div style={{ fontSize: '11px', fontWeight: '700', color: '#0369a1', letterSpacing: '0.5px', marginBottom: '8px' }}>FREQUENCY VARIES BY CELL TYPE</div>
+            <p style={{ margin: '0 0 14px 0' }}>
+              The probability of pearling varies widely: as low as <strong>1.4%</strong> in iPSC-derived neurons or as high as <strong>22.3%</strong> in U2OS cells per 10-minute interval (n=10-11 videos per group).
+            </p>
+
+            <div style={{ fontSize: '11px', fontWeight: '700', color: '#ea580c', letterSpacing: '0.5px', marginTop: '16px', marginBottom: '8px' }}>NETWORK CONNECTIVITY</div>
+            <p style={{ margin: '0 0 14px 0' }}>
+              Pearling frequency shows strong <strong>inverse correlation</strong> with mitochondrial network connectivity (r=-0.94, p&lt;0.001). Connected networks distribute stress, preventing local tension from exceeding threshold.
+            </p>
+
+            <div style={{ fontSize: '11px', fontWeight: '700', color: '#16a34a', letterSpacing: '0.5px', marginTop: '16px', marginBottom: '8px' }}>EVOLUTIONARY CONSERVATION</div>
+            <p style={{ margin: '0 0 14px 0' }}>
+              Transient pearling was observed in <strong>every cell type studied</strong>: mammalian cells and budding yeast (20.7%). This conservation suggests pearling is a fundamental biophysical property.
+            </p>
+
+            <div style={{ padding: '12px', background: '#ecfdf5', borderRadius: '8px', marginTop: '16px', borderLeft: '4px solid #22c55e' }}>
+              <div style={{ fontSize: '10px', fontWeight: '700', color: '#166534', marginBottom: '6px' }}>📌 KEY FINDING</div>
+              <div style={{ fontSize: '11px', color: '#166534' }}>
+                <strong>More connected = more stable.</strong> Brain cells have linked mitochondria that rarely pearl. Cancer cells have fragmented mitochondria that pearl easily.
+              </div>
+            </div>
+          </div>
+          <div style={{ marginTop: '14px', padding: '10px', background: '#f8fafc', borderRadius: '6px', fontSize: '10px', color: '#64748b', borderLeft: '3px solid #3b82f6' }}>
+            <strong>Source:</strong> Sturm et al., Mol Biol Cell (2025) — <a href="https://doi.org/10.1091/mbc.E25-06-0302" target="_blank" style={{ color: '#3b82f6' }}>DOI</a>
+          </div>
+        </div>
+      )}
+      <div style={{ display: 'flex', gap: '8px', marginTop: '12px' }}>
+        <button onClick={() => setInfoTab('paper')} style={{ padding: '8px 16px', border: 'none', borderRadius: '8px', cursor: 'pointer', fontSize: '12px', fontWeight: '600', background: infoTab === 'paper' ? '#3b82f6' : '#e2e8f0', color: infoTab === 'paper' ? 'white' : '#64748b' }}>📖 Paper</button>
+        <button onClick={() => setInfoTab('data')} style={{ padding: '8px 16px', border: 'none', borderRadius: '8px', cursor: 'pointer', fontSize: '12px', fontWeight: '600', background: infoTab === 'data' ? '#3b82f6' : '#e2e8f0', color: infoTab === 'data' ? 'white' : '#64748b' }}>📊 Data</button>
+      </div>
+      </>
+  )
+}
