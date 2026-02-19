@@ -1,6 +1,7 @@
 import { useState, useEffect, useRef } from 'react'
 import PaperTab from './components/PaperTab'
-import { useResponsive } from './hooks/useResponsive';
+import { useResponsive } from './hooks/useResponsive'
+import { PhysicsDisclaimer } from './components/ProvenanceProvider'
 
 const glossary = {
   sigma: "σ (sigma) — membrane surface tension, measured in mN/m",
@@ -129,6 +130,9 @@ export default function ModelPanelEnhanced() {
         <div style={{ display: 'flex', gap: '8px' }}>
           {[['σ > κ/R²', 'Threshold', '#7c3aed'], ['~20 kT', 'κ (rigidity)', '#8b5cf6'], ['100-200nm', 'R (radius)', '#a78bfa']].map(([v, l, c]) => <div key={l} style={{ flex: 1, padding: '10px', background: `${c}10`, borderRadius: '10px', border: `2px solid ${c}`, textAlign: 'center' }}><div style={{ fontSize: '14px', fontWeight: '700', color: c, fontFamily: l === 'Threshold' ? 'Georgia, serif' : 'inherit' }}>{v}</div><div style={{ fontSize: '8px', color: c }}>{l}</div></div>)}
         </div>
+
+        {/* Physics Disclaimer */}
+        <PhysicsDisclaimer />
       </div>
       <div style={{ width: '340px', display: 'flex', flexDirection: 'column' }}>
         <div style={{ flex: 1, background: 'white', borderRadius: '12px', border: '1px solid #e2e8f0', display: 'flex', flexDirection: 'column' }}>

@@ -3,6 +3,8 @@ import { useResponsive } from './hooks/useResponsive'
 import { MobileSidebar } from './components/MobileSidebar'
 import tokens from './design-system'
 import PlatformPage from './components/platform/PlatformPage'
+import { ProvenanceProvider, SourceQuotePanel } from './components/ProvenanceProvider'
+import { ScaleBar } from './components/ui/ScaleBar'
 import OverviewPanelEnhanced from './OverviewPanelEnhanced'
 import CellTypesPanelEnhanced from './CellTypesPanelEnhanced'
 import TwoClassesPanelEnhanced from './TwoClassesPanelEnhanced'
@@ -196,8 +198,9 @@ function App() {
 
   // Demo mode - show mito visualization
   return (
-    <div style={{ 
-      display: 'flex', 
+    <ProvenanceProvider>
+    <div style={{
+      display: 'flex',
       minHeight: '100vh',
       background: tokens.color.surface.secondary,
       fontFamily: tokens.font.sans,
@@ -366,6 +369,16 @@ function App() {
               <span>Read the Paper</span>
               <span style={{ marginLeft: 'auto', opacity: 0.5 }}>→</span>
             </a>
+
+            {/* Scale Reference */}
+            <div style={{ marginTop: '12px' }}>
+              <ScaleBar size="small" orientation="vertical" />
+            </div>
+
+            {/* Source Provenance Panel */}
+            <div style={{ marginTop: '12px' }}>
+              <SourceQuotePanel />
+            </div>
           </div>
         </aside>
       )}
@@ -512,6 +525,7 @@ function App() {
         )}
       </main>
     </div>
+    </ProvenanceProvider>
   )
 }
 
